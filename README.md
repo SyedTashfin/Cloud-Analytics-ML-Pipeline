@@ -1,4 +1,4 @@
-# E-Commerce Clickstream Analytics (PySpark)
+# Cloud Analytics ML Pipeline — E-Commerce Clickstream (PySpark)
 
 [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![PySpark](https://img.shields.io/badge/PySpark-3.x-E25A1C?logo=apache-spark&logoColor=white)](https://spark.apache.org/)
@@ -487,3 +487,12 @@ Option B: Bring your own dataset
 
 Note for private/custom buckets: authenticate first with `gcloud auth login` (and
 `gcloud auth application-default login` if using ADC-based tools).
+
+## Related work and links
+
+Part of a documented engineering portfolio; every claim here is checkable against the code.
+
+- **Case study:** [Cloud Analytics ML Pipeline — engineering case study](https://syedtashfin.com/case-studies/cloud-analytics-ml-pipeline)
+- **Other projects:** [OpsPilot](https://github.com/SyedTashfin/OpsPilot) · [LLM Council](https://github.com/SyedTashfin/Local-Multi-LLM-Orchestrator) · [Multi-Tenant GitOps Lab](https://github.com/SyedTashfin/Outsight-MultiTenant-GitOps-Lab) · [Thales Video Indexing](https://github.com/SyedTashfin/Thales-optronic-video-indexing)
+- **Profile:** [github.com/SyedTashfin](https://github.com/SyedTashfin) · [syedtashfin.com](https://syedtashfin.com)
+- **Upstream open source:** [contribution record](https://syedtashfin.com/open-source)
