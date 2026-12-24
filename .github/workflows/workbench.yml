@@ -41,6 +41,15 @@ jobs:
         run: npx playwright install --with-deps chromium
       - working-directory: web
         run: npm test
+      - name: Real browser against opt-in local registry
+        run: |
+          python -m pip install --require-hashes -r requirements.investigation-mcp.txt
+          python scripts/serve_investigation.py --registry examples/registry.frozen.json --port 8777 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8777/api/registry >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8777/api/registry >/dev/null
+          (cd web && METRIC_REAL_REGISTRY_URL=http://127.0.0.1:8777/ npx playwright test tests/registry-live.spec.js)
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         if: github.ref == 'refs/heads/main'
         with:

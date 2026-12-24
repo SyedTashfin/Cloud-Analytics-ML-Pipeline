@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
-import {registryDefinitions,validPack,downloadPack} from './registry.js';
+import {registryDefinitions,readPackResponse,downloadPack} from './registry.js';
 
 const modeText = { baseline:'Baseline', single:'Single analyst', multi:'Specialist pair' };
 const caseText = {'v2-01':'Stable conversion','v2-02':'Cohort reversal','v2-03':'Offsetting effects','v2-04':'Conversion improvement','v2-05':'Conversion decline','v2-06':'Zero conversion','v2-07':'Traffic-mix decline','v2-08':'Minimum sample','v2-09':'Missing after period','v2-10':'Duplicate session','v2-11':'Purchase count mismatch','v2-12':'Outside date windows'};
@@ -172,24 +172,25 @@ function RegistryEvidence({pack}){
   </div>;
 }
 function RegistryWorkspace({definitions,replay,onBack}){
-  const [selected,setSelected]=useState(definitions[0]?.id||''),[pack,setPack]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[tab,setTab]=useState('Overview');
+  const [selected,setSelected]=useState(definitions[0]?.id||''),[packEnvelope,setPackEnvelope]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[tab,setTab]=useState('Overview');
   const definition=definitions.find(d=>d.id===selected);
+  const pack=packEnvelope?.pack??null;
   const tabRefs=useRef({});
   const tabs=['Overview','Evidence'];
   const selectedPeriods=pack?.result.periods||definition?.periods||(definition?.source==='synthetic'?replay?.runs.baseline[definition.fixture_id]?.periods:null);
   const quality=pack?.result.evidence[0];
-  function choose(id){setSelected(id);setPack(null);setError('');setTab('Overview');}
+  function choose(id){setSelected(id);setPackEnvelope(null);setError('');setTab('Overview');}
   function selectTab(t,focus=false){setTab(t);if(focus)requestAnimationFrame(()=>tabRefs.current[t]?.focus());}
   function keyTab(e,t){if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();selectTab(e.key==='Home'?tabs[0]:e.key==='End'?tabs[1]:tabs[1-tabs.indexOf(t)],true);}
   async function run(){
     if(!definition||busy)return;
-    setBusy(true);setPack(null);setError('');setTab('Overview');
+    setBusy(true);setPackEnvelope(null);setError('');setTab('Overview');
     try{
       const response=await fetch('/api/registered-investigation',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({investigation_id:definition.id})});
       if(!response.ok){setError(response.status===409?'Another local investigation is running. Please try again when it completes.':'The saved investigation could not complete. No evidence pack was returned.');return;}
-      const data=await response.json();
-      if(!validPack(data,definition)){setError('The local server returned an unexpected evidence pack. Nothing was displayed or exported.');return;}
-      setPack(data);
+      const data=await readPackResponse(response,definition);
+      if(!data){setError('The local server returned an unexpected evidence pack. Nothing was displayed or exported.');return;}
+      setPackEnvelope(data);
     }catch{setError('The saved investigation could not complete. Check the local server and try again.');}
     finally{setBusy(false);}
   }
@@ -199,7 +200,7 @@ function RegistryWorkspace({definitions,replay,onBack}){
       <aside className="sidebar"><h2>Saved investigations</h2><p className="registry-side-note">Approved by the local operator</p><nav aria-label="Saved investigations" className="nav-section">{definitions.map(d=><button key={d.id} className={'case-button registry-item'+(selected===d.id?' selected':'')} aria-current={selected===d.id?'true':undefined} disabled={busy} onClick={()=>choose(d.id)}><span>{investigationLabel(d.id)}</span><small>{sourceLabel(d.source)}</small></button>)}</nav><div className="sidebar-footer">Local registry · Read-only</div></aside>
       <main className="main registry-main">
         <label className="mobile-case"><span className="sr-only">Saved investigation</span><select aria-label="Saved investigation" value={selected} disabled={busy||!definition} onChange={e=>choose(e.target.value)}>{definitions.length?definitions.map(d=><option key={d.id} value={d.id}>{investigationLabel(d.id)}</option>):<option value="">No approved investigations</option>}</select></label>
-        <header className="page-heading registry-heading"><div><h1>{definition?investigationLabel(definition.id):'Saved investigations'}</h1><p>Session conversion by daypart · Deterministic investigation</p></div><div className="registry-actions"><button className="control primary" disabled={!definition||busy} onClick={run}>{busy?'Running…':'Run investigation'}</button>{pack&&<button className="control" onClick={()=>downloadPack(pack)}>Download JSON</button>}</div></header>
+        <header className="page-heading registry-heading"><div><h1>{definition?investigationLabel(definition.id):'Saved investigations'}</h1><p>Session conversion by daypart · Deterministic investigation</p></div><div className="registry-actions"><button className="control primary" disabled={!definition||busy} onClick={run}>{busy?'Running…':'Run investigation'}</button>{pack&&<button className="control" onClick={()=>downloadPack(packEnvelope)}>Download JSON</button>}</div></header>
         <div className="registry-notice"><strong>Local-only workspace.</strong> The server reads only operator-approved definitions. No source rows are uploaded or displayed. Evidence packs contain aggregate counts that may still be sensitive; download deliberately.</div>
         {definition&&<div className="toolbar registry-toolbar">
           <div className="source-type"><span>Source</span><span className="source-label">{sourceLabel(definition.source)}{definition.fixture_id?' · '+definition.fixture_id:''}</span></div>

@@ -53,8 +53,53 @@ export function validPack(pack,definition){
   if(!exact(r,'case_id','source','mode','question','periods','status','reason','claims','evidence')||r.source!==d.source||r.mode!=='baseline'||!string(r.question)||!periods(r.periods)||!['verified','abstained'].includes(r.status)||r.case_id!==(d.source==='synthetic'?d.fixture_id:'local-session-features')||d.source!=='synthetic'&&!samePeriods(r.periods,d.periods))return false;
   return (r.status==='verified'?r.reason===null:string(r.reason))&&Array.isArray(r.claims)&&r.claims.every(validClaim)&&Array.isArray(r.evidence)&&r.evidence.length===2&&quality(r.evidence[0])&&comparison(r.evidence[1],r.status);
 }
-export function downloadPack(pack){
-  const blob=new Blob([JSON.stringify(pack,null,2)+'\n'],{type:'application/json'});
+// JSON.parse intentionally erases the original numeric lexemes (e.g. 0.0
+// vs 0) and accepts duplicate object keys. A pack is a byte-level artifact:
+// decode only for display checks, then keep and export the original bytes.
+// The local server remains the trusted source of cryptographic verification.
+function distinctObjectKeys(text){
+  const tokens=text.match(/"(?:[^"\\]|\\.)*"|[{}\[\]:]/g)||[];
+  const stack=[];
+  for(let i=0;i<tokens.length;i++){
+    const token=tokens[i];
+    if(token==='{')stack.push(new Set());
+    else if(token==='[')stack.push(null);
+    else if(token==='}'||token===']')stack.pop();
+    else if(token.startsWith('"')&&tokens[i+1]===':'){
+      const keys=stack.at(-1),key=JSON.parse(token);
+      if(!keys||keys.has(key))return false;
+      keys.add(key);
+    }
+    if(stack.length>64)return false;
+  }
+  return stack.length===0;
+}
+const MAX_PACK_BYTES=64*1024;
+export async function readPackResponse(response,definition){
+  if(!response.body)return null;
+  const reader=response.body.getReader(),chunks=[];
+  let length=0;
+  try{
+    while(true){
+      const {done,value}=await reader.read();
+      if(done)break;
+      length+=value.byteLength;
+      if(length>MAX_PACK_BYTES){await reader.cancel();return null;}
+      chunks.push(value);
+    }
+  }finally{reader.releaseLock();}
+  const bytes=new Uint8Array(length);
+  let offset=0;
+  for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.byteLength;}
+  try{
+    const text=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(bytes);
+    const pack=JSON.parse(text);
+    if(!distinctObjectKeys(text)||!validPack(pack,definition))return null;
+    return {pack,bytes};
+  }catch{return null;}
+}
+export function downloadPack({pack,bytes}){
+  const blob=new Blob([bytes],{type:'application/json'});
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
   a.href=url;

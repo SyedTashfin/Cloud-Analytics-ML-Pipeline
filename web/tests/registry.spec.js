@@ -1,7 +1,9 @@
 import {test,expect} from '@playwright/test';
 import {readFileSync} from 'node:fs';
-const verified=JSON.parse(readFileSync(new URL('./fixtures/registry-conversion-decline.json',import.meta.url),'utf8'));
-const withheld=JSON.parse(readFileSync(new URL('./fixtures/registry-duplicate-session.json',import.meta.url),'utf8'));
+const verifiedRaw=readFileSync(new URL('./fixtures/registry-conversion-decline.json',import.meta.url));
+const verified=JSON.parse(verifiedRaw.toString('utf8'));
+const withheldRaw=readFileSync(new URL('./fixtures/registry-duplicate-session.json',import.meta.url));
+const withheld=JSON.parse(withheldRaw.toString('utf8'));
 const localDefinition={id:'approved-local-session-comparison',metric:'session_conversion_daypart_v1',source:'local_session_features',periods:verified.result.periods};
 const entries=[verified.definition,withheld.definition,localDefinition];
 const origin='http://127.0.0.1:4176';
@@ -13,7 +15,7 @@ async function setup(page,{respond}={}){
    const payload=route.request().postDataJSON();requests.push(payload);
    expect(Object.keys(payload)).toEqual(['investigation_id']);
    if(respond)return respond(route,payload);
-   return route.fulfill({json:payload.investigation_id===verified.definition.id?verified:withheld});
+   return route.fulfill({body:payload.investigation_id===verified.definition.id?verifiedRaw:withheldRaw,contentType:'application/json'});
  });
  await page.goto('/');
  await expect(page.getByRole('button',{name:'Saved investigations'})).toBeVisible();
@@ -48,7 +50,10 @@ test('saved workspace is opt-in; verified pack renders actual metrics and exact 
  await page.getByRole('button',{name:'Download JSON'}).click();
  const file=await downloaded;
  expect(file.suggestedFilename()).toBe('conversion-decline-evidence-pack.json');
- expect(JSON.parse(readFileSync(await file.path(),'utf8'))).toEqual(verified);
+ const bytes=readFileSync(await file.path());
+ expect(bytes.equals(verifiedRaw)).toBe(true);
+ expect(bytes.toString('utf8')).toMatch(/"value": -10\.0/);
+ expect(JSON.parse(bytes.toString('utf8'))).toEqual(verified);
  await page.getByRole('button',{name:'Recorded demo'}).click();
  await expect(page.getByRole('button',{name:'Specialist pair'})).toBeVisible();
  expect(requests).toHaveLength(1);
@@ -81,9 +86,9 @@ test('failure or mismatched response clears old result and blocks export',async(
  let attempt=0;
  const requests=await setup(page,{respond:route=>{
    attempt++;
-   if(attempt===1)return route.fulfill({json:verified});
+   if(attempt===1)return route.fulfill({body:verifiedRaw,contentType:'application/json'});
    if(attempt===2)return route.fulfill({status:500,json:{error:'safe_failure'}});
-   return route.fulfill({json:withheld});
+   return route.fulfill({body:withheldRaw,contentType:'application/json'});
  }});
  await page.getByRole('button',{name:'Saved investigations'}).click();
  await page.getByRole('button',{name:'Run investigation'}).click();
@@ -146,4 +151,22 @@ test('malformed response with raw rows cannot be exported or rendered',async({pa
  await expect(page.getByRole('alert')).toContainText('unexpected evidence pack');
  await expect(page.getByRole('button',{name:'Download JSON'})).toHaveCount(0);
  await expect(page.getByText('private-row',{exact:false})).toHaveCount(0);
+});
+
+test('duplicate JSON keys and oversized raw responses cannot be exported',async({page})=>{
+ let attempt=0;
+ const raw=verifiedRaw.toString('utf8');
+ // This deliberately parses to the valid object under JSON.parse; the raw
+ // response still contains a hidden duplicate field that must not export.
+ const duplicate=raw.replace('{','{"\\u0072esult":{"rows":[{"session_id":"hidden-private-row"}]},');
+ expect(JSON.parse(duplicate)).toEqual(verified);
+ const oversized=raw+' '.repeat(64*1024);
+ await setup(page,{respond:route=>route.fulfill({body:++attempt===1?duplicate:oversized,contentType:'application/json'})});
+ await page.getByRole('button',{name:'Saved investigations'}).click();
+ for(let i=0;i<2;i++){
+   await page.getByRole('button',{name:'Run investigation'}).click();
+   await expect(page.getByRole('alert')).toContainText('unexpected evidence pack');
+   await expect(page.getByRole('button',{name:'Download JSON'})).toHaveCount(0);
+   await expect(page.locator('.metric-line,.waterfall,.cohort-table')).toHaveCount(0);
+ }
 });
