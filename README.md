@@ -1,5 +1,7 @@
 # Metric Evidence
 
+[Présentation et démarrage en français](README.fr.md)
+
 **A conversion rate changed. Can you verify the number before deciding what to do?**
 
 Metric Evidence investigates session conversion between approved periods. It separates changes within dayparts from changes in traffic composition, shows underlying counts, and withholds findings when the comparison is invalid. The output is a portable evidence pack that an analyst or another AI agent can check without asking a language model to calculate the numbers.
