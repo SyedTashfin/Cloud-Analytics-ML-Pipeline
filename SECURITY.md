@@ -11,6 +11,10 @@ Metric Evidence is a local engineering prototype. The public GitHub Pages demo o
 
 See the [design decision and threat model](docs/adr/0002-reusable-local-evidence-packs.md) and [input contract](docs/normalized-event-import.md).
 
+## Dependency and source limitations
+
+The archived benchmark runtime used PySpark 3.5.1. Published advisories include [Spark RPC authentication/encryption defaults](https://github.com/advisories/GHSA-6w46-j5rx-g56g) and [Spark History Server cross-site scripting](https://github.com/advisories/GHSA-6p6v-m64v-jx8q). Bundled codecs and serialization dependencies also have reported vulnerabilities; a dependency hash is not a vulnerability assessment. The product binds its Spark driver to loopback and does not start a History Server or expose a distributed Spark cluster, but these narrow deployment choices do not establish that the dependency graph is vulnerability-free. Use only a trusted, operator-produced local Parquet/CSV export. Do not feed untrusted files, accept remote uploads, or use the archived runtime as a production service. Historical measurements are preserved at their measured source versions; supported runtime changes require fresh compatibility checks.
+
 ## Reporting a vulnerability
 
 Use GitHub's [private vulnerability reporting](https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline/security/advisories/new) for suspected security issues. Include the affected commit or release and a minimal synthetic reproduction. Do not post private datasets, real access tokens, personal identifiers, or sensitive exploit details in public issues. Ordinary non-sensitive bugs can be reported through the issue tracker.

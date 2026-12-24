@@ -94,7 +94,7 @@ The pinned historical artifacts and their key metrics can be checked without Spa
 
 ## Boundaries
 
-This is a local engineering prototype, not a production analytics platform or evidence of adoption. The importer is bounded to 16 MiB, 100,000 events and 10,000 sessions. A digest and verifier establish checked internal consistency, not source authenticity; aggregates can still disclose sensitive business data. Keep real-data evidence private. No differential privacy or OS sandbox is provided.
+This is a local engineering prototype, not a production analytics platform or evidence of adoption. The importer is bounded to 16 MiB, 100,000 events and 10,000 sessions. A digest and verifier establish checked internal consistency, not source authenticity; aggregates can still disclose sensitive business data. Keep real-data evidence private. Use only trusted operator-produced exports, not untrusted Parquet files or a distributed/public Spark deployment. No differential privacy or OS sandbox is provided. See [security and dependency limits](SECURITY.md).
 
 [Product hypothesis and feedback plan](docs/product-hypothesis.md)
 
