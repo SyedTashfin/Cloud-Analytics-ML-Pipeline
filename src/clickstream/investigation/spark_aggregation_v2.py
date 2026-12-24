@@ -155,6 +155,19 @@ def calculate(counts: dict[str, dict[str, tuple[int, int]]]) -> dict:
             "cohorts": cohorts}
 
 
+def _release_frames(*frames: Any) -> None:
+    """Attempt every cache cleanup; do not skip later frames on a failure."""
+    failed = False
+    for frame in frames:
+        if frame is not None:
+            try:
+                frame.unpersist(blocking=True)
+            except Exception:
+                failed = True
+    if failed:
+        raise AggregationError("session_features_cleanup_failed") from None
+
+
 def aggregate(
     spark: Any, *, project_root: Path, periods: dict[str, list[str]],
     max_rows: int = MAX_SELECTED_ROWS, max_groups: int = MAX_GROUPS,
@@ -264,12 +277,4 @@ def aggregate(
     except Exception:
         raise AggregationError("session_features_read_failed") from None
     finally:
-        cleanup_failed = False
-        for frame_to_release in (grouped, selected):
-            if frame_to_release is not None:
-                try:
-                    frame_to_release.unpersist(blocking=True)
-                except Exception:
-                    cleanup_failed = True
-        if cleanup_failed:
-            raise AggregationError("session_features_cleanup_failed") from None
+        _release_frames(grouped, selected)

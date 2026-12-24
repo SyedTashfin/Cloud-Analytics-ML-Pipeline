@@ -257,3 +257,18 @@ class SparkAggregationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_release_frames_attempts_both_even_when_first_fails():
+    from unittest.mock import Mock
+    from clickstream.investigation.spark_aggregation_v2 import _release_frames, AggregationError
+    first, second = Mock(), Mock()
+    first.unpersist.side_effect = RuntimeError("synthetic failure")
+    try:
+        _release_frames(first, second)
+    except AggregationError as exc:
+        assert str(exc) == "session_features_cleanup_failed"
+    else:
+        raise AssertionError("cleanup failure must refuse result")
+    first.unpersist.assert_called_once_with(blocking=True)
+    second.unpersist.assert_called_once_with(blocking=True)
