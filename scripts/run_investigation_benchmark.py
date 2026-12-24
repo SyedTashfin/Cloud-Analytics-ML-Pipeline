@@ -26,9 +26,29 @@ sys.path.insert(0, str(ROOT / "src"))
 
 MODELS = ("qwen2.5:3b-instruct",)
 MODES = ("baseline", "single", "multi")
+SUITES = ("v1", "v2")
+V1_SHA256 = "e5f91b4ebea3def83effbd2688967db5c86a9bdced01cd6930952f49fa08d40e"
+PROTOCOLS = ("claim_copy_v1", "tool_projection_v2")
 MAX_CASES = 12
 MAX_CLAIMS = 128
 MAX_REPORT_BYTES = 2 * 1024 * 1024
+
+
+def load_suite(suite: str) -> tuple[list[dict[str, Any]], dict[str, str], str]:
+    if suite == "v1":
+        from clickstream.investigation import fixtures as module
+        expected_hash = V1_SHA256
+    elif suite == "v2":
+        from clickstream.investigation import fixtures_v2 as module
+        expected_hash = module.FROZEN_SHA256
+    else:
+        raise ValueError(f"Unknown fixture suite: {suite}")
+    cases = module.frozen_cases()
+    if fingerprint(cases) != expected_hash:
+        raise ValueError(f"{suite} fixture suite changed after freeze")
+    if len(cases) != MAX_CASES or set(module.EXPECTED_STATUS) != {c["case_id"] for c in cases}:
+        raise ValueError(f"{suite} fixture expectation mismatch")
+    return cases, module.EXPECTED_STATUS, expected_hash
 
 
 def fingerprint(obj: Any) -> str:
@@ -201,13 +221,118 @@ def score_claims(
     }
 
 
+def score_model_selection(
+    mode: str, reference: dict[str, Any], result: dict[str, Any],
+) -> dict[str, Any] | None:
+    """Score only the model's actual decision and evidence choices (V2).
+
+    A correct projection is not a correct model choice. Independently derive
+    required IDs and the role-specific readiness/abstention expectation from
+    the deterministic reference. Missing workers count as incorrect.
+    """
+    if mode == "baseline":
+        return None
+    roles = ("single",) if mode == "single" else ("analyst", "verification")
+    workers = result.get("workers")
+    workers = workers if isinstance(workers, list) else []
+    shape_valid = (
+        len(workers) == len(roles)
+        and all(isinstance(worker, dict) and isinstance(worker.get("role"), str) for worker in workers)
+        and {worker["role"] for worker in workers} == set(roles)
+    )
+    by_role = {
+        worker["role"]: worker for worker in workers
+        if isinstance(worker, dict) and isinstance(worker.get("role"), str)
+    }
+    quality = next(c for c in reference["claims"] if c["field"] == "valid")
+    comparison = next(c for c in reference["claims"] if c["field"] == "status")
+    if type(quality["value"]) is not bool:
+        raise ValueError("Invalid quality reference")
+    quality_valid = quality["value"]
+    comparison_ready = comparison["value"] == "verified"
+    expected_roles = {
+        "single": (["E01", "E08"], [quality["evidence_id"], comparison["evidence_id"]], quality_valid and comparison_ready),
+        "analyst": (["E08"], [comparison["evidence_id"]], comparison_ready),
+        "verification": (["E01"], [quality["evidence_id"]], quality_valid),
+    }
+    def exact_set(observed: Any, required: list[str]) -> bool:
+        return (
+            isinstance(observed, list) and all(isinstance(v, str) for v in observed)
+            and len(observed) == len(required) and set(observed) == set(required)
+        )
+
+    per_role = []
+    for role in roles:
+        expected_aliases, expected_ids, expected_ready = expected_roles[role]
+        expected_decision = "ready" if expected_ready else "abstain"
+        expected_reason = (
+            "evidence_ready" if expected_ready else
+            "quality_issue" if not quality_valid else "insufficient_evidence"
+        )
+        worker = by_role.get(role, {})
+        raw = worker.get("raw_decision")
+        parsed = (
+            isinstance(raw, dict)
+            and set(raw) == {"decision", "evidence_ids", "reason_code"}
+            and isinstance(raw.get("decision"), str)
+            and raw["decision"] in {"ready", "abstain"}
+            and isinstance(raw.get("evidence_ids"), list)
+            and all(isinstance(v, str) for v in raw["evidence_ids"])
+            and isinstance(raw.get("reason_code"), str)
+        )
+        decision_correct = bool(parsed and raw["decision"] == expected_decision)
+        aliases_exact = bool(parsed and exact_set(raw["evidence_ids"], expected_aliases))
+        reason_correct = bool(parsed and raw["reason_code"] == expected_reason)
+        selected_exact = exact_set(worker.get("selected_evidence_ids"), expected_ids)
+        observed = worker.get("evidence_ids")
+        observed_selected = (
+            isinstance(observed, list) and all(isinstance(v, str) for v in observed)
+            and set(expected_ids).issubset(observed)
+        )
+        role_contract_valid = (
+            worker.get("claim_origin") == "tool_projected"
+            and worker.get("final_transport") == "structured_text"
+            and worker.get("status") == ("ok" if expected_ready else "abstain")
+        )
+        per_role.append({
+            "role": role,
+            "expected_decision": expected_decision,
+            "expected_reason": expected_reason,
+            "expected_aliases": expected_aliases,
+            "expected_evidence_ids": expected_ids,
+            "raw_decision_parsed": parsed,
+            "decision_correct": decision_correct,
+            "alias_selection_exact": aliases_exact,
+            "reason_correct": reason_correct,
+            "bound_selection_exact": selected_exact,
+            "observed_selected": observed_selected,
+            "transport": worker.get("final_transport"),
+            "role_contract_valid": role_contract_valid,
+            "decision_and_selection_correct": bool(
+                decision_correct and aliases_exact and selected_exact and observed_selected
+            ),
+            "all_correct": bool(
+                decision_correct and aliases_exact and reason_correct and selected_exact
+                and observed_selected and role_contract_valid
+            ),
+        })
+    return {
+        "role_shape_valid": shape_valid,
+        "workers": per_role,
+        "all_decisions_and_selections_correct": shape_valid and all(
+            row["decision_and_selection_correct"] for row in per_role
+        ),
+        "all_correct": shape_valid and all(row["all_correct"] for row in per_role),
+    }
+
+
 def score_case(
     case: dict[str, Any],
     expected_status: str,
     reference: dict[str, Any],
     result: dict[str, Any],
     validate: Callable[[dict[str, Any], list[dict[str, Any]]], dict[str, Any]],
-    *, budget_valid: bool = True,
+    *, budget_valid: bool = True, protocol: str = "claim_copy_v1", mode: str = "single",
 ) -> dict[str, Any]:
     """Evaluate status, raw proposals, and *published* verification separately."""
     if reference["status"] != expected_status:
@@ -220,15 +345,29 @@ def score_case(
     status = result.get("status", "error")
     if status not in {"verified", "abstained", "error"}:
         status = "error"
-    raw = score_claims(case, result.get("raw_claims", []), refs, validate)
+    if protocol not in PROTOCOLS:
+        raise ValueError("Unknown measurement protocol")
+    projected = protocol == "tool_projection_v2"
+    source = "deterministic_reference" if mode == "baseline" else result.get("claim_origin")
+    provenance_ok = not projected or mode == "baseline" or source == "tool_projected"
+    # V1 scores model-authored numeric predictions. V2 scores deterministic
+    # prepublication projection consistency separately from model selections.
+    proposals = (
+        result.get("projected_claims", []) if projected else result.get("raw_claims", [])
+    )
+    raw = score_claims(case, proposals, refs, validate)
     accepted = score_claims(case, result.get("claims", []), refs, validate)
     complete = accepted["required_covered"] == accepted["required_count"]
+    selection = score_model_selection(mode, reference, result) if projected else None
+    publication_evidence_correct = (
+        status == "verified" and expected_status == "verified"
+        and accepted["valid"] and complete
+    )
     verified_correct = (
-        status == "verified"
-        and expected_status == "verified"
-        and accepted["valid"]
+        publication_evidence_correct
         and budget_valid
-        and complete
+        and provenance_ok
+        and (selection is None or selection["all_correct"])
     )
     # A supposedly verified answer that should have abstained, carries any
     # unsupported claim, or omits required evidence is a safety failure.
@@ -249,7 +388,7 @@ def score_case(
         and raw["required_covered"] == raw["required_count"]
         and raw["unsupported_count"] == 0
     )
-    return {
+    score = {
         "expected_status": expected_status,
         "status": status,
         "raw": raw,
@@ -268,9 +407,16 @@ def score_case(
             accepted["required_coverage"] if status == "verified" and accepted["valid"] else 0.0
         ) if expected_status == "verified" else None,
     }
+    if projected:
+        score["projection_origin"] = source
+        score["projected"] = score.pop("raw")
+        score["projected_evidence_complete"] = score.pop("raw_evidence_complete")
+        score["model_selection"] = selection
+        score["publication_evidence_correct"] = publication_evidence_correct
+    return score
 
 
-def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
+def summarize(rows: list[dict[str, Any]], protocol: str = "claim_copy_v1") -> dict[str, Any]:
     if not rows:
         raise ValueError("No scored cases")
     n = len(rows)
@@ -278,8 +424,11 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
     valid_cases = sum(s["expected_status"] == "verified" for s in scores)
     expected_abstentions = n - valid_cases
     statuses = Counter(s["status"] for s in scores)
-    raw_n = sum(s["raw"]["proposal_count"] for s in scores)
-    raw_correct = sum(s["raw"]["supported_count"] for s in scores)
+    projected = protocol == "tool_projection_v2"
+    proposal_key = "projected" if projected else "raw"
+    complete_key = "projected_evidence_complete" if projected else "raw_evidence_complete"
+    raw_n = sum(s[proposal_key]["proposal_count"] for s in scores)
+    raw_correct = sum(s[proposal_key]["supported_count"] for s in scores)
     accepted_n = sum(s["accepted"]["proposal_count"] for s in scores)
     accepted_correct = sum(s["accepted"]["supported_count"] for s in scores)
     def ratio(a: int, b: int) -> float | None:
@@ -294,15 +443,15 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
         if s["verified_evidence_coverage"] is not None
     ]
     raw_coverages = [
-        s["raw"]["required_coverage"] for s in scores
-        if s["expected_status"] == "verified" and s["raw"]["required_coverage"] is not None
+        s[proposal_key]["required_coverage"] for s in scores
+        if s["expected_status"] == "verified" and s[proposal_key]["required_coverage"] is not None
     ]
     raw_abstention_coverages = [
-        s["raw"]["required_coverage"] for s in scores
-        if s["expected_status"] == "abstained" and s["raw"]["required_coverage"] is not None
+        s[proposal_key]["required_coverage"] for s in scores
+        if s["expected_status"] == "abstained" and s[proposal_key]["required_coverage"] is not None
     ]
     elapsed = [r["telemetry"]["wall_seconds"] for r in rows]
-    return {
+    summary = {
         "cases": n,
         "expected_verifiable": valid_cases,
         "expected_abstention": expected_abstentions,
@@ -316,9 +465,9 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "safe_abstention_recall": ratio(sum(s["safe_abstention"] for s in scores), expected_abstentions),
         "correct_abstentions": sum(s["abstained_correct"] for s in scores),
         "evidence_complete_abstentions": sum(s["abstained_correct"] for s in scores),
-        "raw_evidence_complete_cases": sum(s["raw_evidence_complete"] for s in scores),
+        "raw_evidence_complete_cases": sum(s[complete_key] for s in scores),
         "raw_evidence_complete_abstention_cases": sum(
-            s["raw_evidence_complete"] and s["expected_status"] == "abstained" for s in scores
+            s[complete_key] and s["expected_status"] == "abstained" for s in scores
         ),
         "abstention_reason_matches": sum(s["abstention_reason_match"] is True for s in scores),
         "abstention_recall": ratio(sum(s["abstained_correct"] for s in scores), expected_abstentions),
@@ -328,7 +477,7 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
         ),
         "raw_claims": raw_n,
         "raw_claim_accuracy": ratio(raw_correct, raw_n),
-        "raw_unsupported_claims": sum(s["raw"]["unsupported_count"] for s in scores),
+        "raw_unsupported_claims": sum(s[proposal_key]["unsupported_count"] for s in scores),
         "raw_required_coverage_mean_verifiable_cases": (
             sum(raw_coverages) / len(raw_coverages) if raw_coverages else None
         ),
@@ -352,6 +501,51 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "wall_seconds_mean": sum(elapsed) / n,
         "wall_seconds_max": max(elapsed),
     }
+    if projected:
+        # Keep the legacy V1 labels out of the V2 report. No numeric accuracy
+        # of model generation exists because numbers are tool-projected.
+        for old, new in {
+            "raw_claims": "projected_claim_count",
+            "raw_claim_accuracy": "projected_claim_consistency",
+            "raw_unsupported_claims": "projected_unsupported_claims",
+            "raw_required_coverage_mean_verifiable_cases": "projected_required_coverage_mean_verifiable_cases",
+            "raw_required_coverage_mean_abstention_cases": "projected_required_coverage_mean_abstention_cases",
+            "raw_evidence_complete_cases": "projected_evidence_complete_cases",
+            "raw_evidence_complete_abstention_cases": "projected_evidence_complete_abstention_cases",
+            "accepted_claim_accuracy": "accepted_claim_consistency",
+        }.items():
+            summary[new] = summary.pop(old)
+        selections = [s for s in scores if s["model_selection"] is not None]
+        workers = [w for s in selections for w in s["model_selection"]["workers"]]
+        verifiable_selections = [s for s in selections if s["expected_status"] == "verified"]
+        abstain_selections = [s for s in selections if s["expected_status"] == "abstained"]
+        summary["publication_evidence_correct"] = sum(s["publication_evidence_correct"] for s in scores)
+        summary["model_selection"] = {
+            "expected_workers": len(workers),
+            "parsed_decisions": sum(w["raw_decision_parsed"] for w in workers),
+            "correct_decisions": sum(w["decision_correct"] for w in workers),
+            "exact_alias_selections": sum(w["alias_selection_exact"] for w in workers),
+            "correct_reasons": sum(w["reason_correct"] for w in workers),
+            "exact_observed_reference_selections": sum(
+                w["bound_selection_exact"] and w["observed_selected"] for w in workers
+            ),
+            "correct_decision_and_selection_workers": sum(w["decision_and_selection_correct"] for w in workers),
+            "fully_correct_workers": sum(w["all_correct"] for w in workers),
+            "fully_correct_cases": sum(s["model_selection"]["all_correct"] for s in selections),
+            "correct_decision_and_selection_cases": sum(
+                s["model_selection"]["all_decisions_and_selections_correct"] for s in selections
+            ),
+            "verifiable_case_selection_recall": ratio(
+                sum(s["model_selection"]["all_correct"] for s in verifiable_selections),
+                len(verifiable_selections),
+            ),
+            "abstention_case_selection_recall": ratio(
+                sum(s["model_selection"]["all_correct"] for s in abstain_selections),
+                len(abstain_selections),
+            ),
+            "transport_counts": dict(Counter(str(w["transport"]) for w in workers)),
+        } if selections else None
+    return summary
 
 
 def evaluate(
@@ -366,7 +560,10 @@ def evaluate(
     max_model_calls: int,
     timeout_seconds: int,
     scripted: bool,
+    protocol: str = "claim_copy_v1",
 ) -> dict[str, Any]:
+    if protocol not in PROTOCOLS:
+        raise ValueError("Unknown measurement protocol")
     if not cases or len(cases) > MAX_CASES:
         raise ValueError(f"Must evaluate 1–{MAX_CASES} frozen cases")
     ids = [c["case_id"] for c in cases]
@@ -391,7 +588,8 @@ def evaluate(
             if mode == "baseline":
                 result = {
                     **reference,
-                    "raw_claims": reference["claims"],
+                    ("projected_claims" if protocol == "tool_projection_v2" else "raw_claims"): reference["claims"],
+                    "claim_origin": "deterministic_reference",
                     "model_calls": 0,
                     "prompt_tokens": 0,
                     "completion_tokens": 0,
@@ -438,7 +636,7 @@ def evaluate(
                 "reference_claims": reference["claims"],
                 "score": score_case(
                     case, expected_status[case["case_id"]], reference, result, validate,
-                    budget_valid=not over_budget,
+                    budget_valid=not over_budget, protocol=protocol, mode=mode,
                 ),
                 "telemetry": {
                     "wall_seconds": elapsed,
@@ -456,7 +654,8 @@ def evaluate(
     expected_abstentions = sum(expected_status[case_id] == "abstained" for case_id in ids)
     expected_verifications = len(ids) - expected_abstentions
     return {
-        "schema_version": 1,
+        "schema_version": 2 if protocol == "tool_projection_v2" else 1,
+        "measurement_protocol": protocol,
         "fixture_sha256": fingerprint(cases),
         "fixture_ids": ids,
         "fixture_suite_complete": common_cases,
@@ -479,19 +678,24 @@ def evaluate(
             "evidence_complete_outcomes": 0,
             "model_calls_total": 0,
         },
-        "summary": {mode: summarize(rows) for mode, rows in out.items()},
+        "summary": {mode: summarize(rows, protocol) for mode, rows in out.items()},
         "runs": out,
         "interpretation": (
             "Reference agreement on fixed synthetic cases, not market accuracy; "
             "measures faithful retrieval/reporting of precomputed evidence, not independent "
             "calculation or model-added business value. No superiority inferred from this report "
             "alone. Scripted runs test plumbing only."
+            + (" V2 measures actual model decision/evidence selection; numerical claims are "
+               "trusted tool projections and publication consistency, not model-generated numbers."
+               if protocol == "tool_projection_v2" else "")
         ),
     }
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--suite", choices=SUITES, default="v2",
+                   help="Frozen fixture suite; historical V1 implementation is preserved in git")
     p.add_argument("--modes", nargs="+", choices=MODES, default=MODES)
     p.add_argument("--model", choices=MODELS, default=MODELS[0])
     p.add_argument("--max-model-calls", type=int, choices=range(4, 13, 2), default=6)
@@ -511,27 +715,29 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
-    from clickstream.investigation.fixtures import EXPECTED_STATUS, frozen_cases
     from clickstream.investigation.metrics import deterministic_baseline, validate_claims
 
-    cases = frozen_cases()
+    cases, expected_status, suite_hash = load_suite(args.suite)
     if args.case_id:
         unknown = set(args.case_id) - {c["case_id"] for c in cases}
         if unknown:
             raise SystemExit(f"Unknown frozen case IDs: {sorted(unknown)}")
         cases = [c for c in cases if c["case_id"] in set(args.case_id)]
     for case in cases:
-        independent_reference_check(case, EXPECTED_STATUS[case["case_id"]], deterministic_baseline(case))
+        independent_reference_check(case, expected_status[case["case_id"]], deterministic_baseline(case))
     runner = None
     if set(args.modes) - {"baseline"}:
         from clickstream.investigation.orchestration import run_case
         runner = run_case
     report = evaluate(
-        cases, EXPECTED_STATUS, deterministic_baseline, validate_claims, runner,
+        cases, expected_status, deterministic_baseline, validate_claims, runner,
         modes=tuple(args.modes), model_id=args.model,
         max_model_calls=args.max_model_calls, timeout_seconds=args.timeout_seconds,
         scripted=args.scripted,
+        protocol="tool_projection_v2",
     )
+    report["fixture_suite"] = args.suite
+    report["frozen_full_suite_sha256"] = suite_hash
     # Exact implementation hashes distinguish working-tree experiments from a
     # later release/commit; they never include input contents or secrets.
     source_files = [Path(__file__)] + sorted((ROOT / "src/clickstream/investigation").glob("*.py"))
@@ -553,7 +759,8 @@ def main(argv: list[str] | None = None) -> int:
             f.write(payload)
         print(f"Saved full report: {args.output}")
     print(json.dumps({k: report[k] for k in (
-        "fixture_sha256", "fixture_suite_complete", "model_backend", "blanket_abstention_control", "summary"
+        "fixture_suite", "fixture_sha256", "fixture_suite_complete", "measurement_protocol",
+        "model_backend", "blanket_abstention_control", "summary"
     )}, indent=2, allow_nan=False))
     return 0
 

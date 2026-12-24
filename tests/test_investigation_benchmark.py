@@ -174,6 +174,92 @@ class ScoreTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "reference arithmetic mismatch"):
             benchmark.independent_reference_check(case, "verified", wrong)
 
+    def _v2_reference(self, ready=True, quality_valid=True):
+        return {"status": "verified" if ready else "abstained",
+                "reason": None if ready else "invalid_data" if not quality_valid else "insufficient_sessions",
+                "claims": [
+                    {"evidence_id": "quality:case", "field": "valid", "value": quality_valid},
+                    {"evidence_id": "comparison:case", "field": "status", "value": "verified" if ready else "abstained"},
+                ]}
+
+    def _v2_worker(self, role, aliases, ids, ready=True, reason=None):
+        return {"role": role, "status": "ok" if ready else "abstain",
+                "raw_decision": {"decision": "ready" if ready else "abstain", "evidence_ids": aliases,
+                                 "reason_code": reason or ("evidence_ready" if ready else "quality_issue")},
+                "selected_evidence_ids": ids, "evidence_ids": ids,
+                "claim_origin": "tool_projected", "final_transport": "structured_text"}
+
+    def test_v2_worker_role_and_exact_selection(self):
+        ref = self._v2_reference()
+        analyst = self._v2_worker("analyst", ["E08"], ["comparison:case"])
+        qa = self._v2_worker("verification", ["E01"], ["quality:case"])
+        score = benchmark.score_model_selection("multi", ref, {"workers": [analyst, qa]})
+        self.assertTrue(score["all_correct"])
+        analyst["selected_evidence_ids"] = ["forged"]
+        score = benchmark.score_model_selection("multi", ref, {"workers": [analyst, qa]})
+        self.assertFalse(score["all_correct"])
+        self.assertTrue(score["workers"][0]["decision_correct"])
+
+    def test_v2_quality_ready_when_comparison_insufficient(self):
+        ref = self._v2_reference(ready=False, quality_valid=True)
+        analyst = self._v2_worker("analyst", ["E08"], ["comparison:case"], ready=False,
+                                  reason="insufficient_evidence")
+        qa = self._v2_worker("verification", ["E01"], ["quality:case"])
+        self.assertTrue(benchmark.score_model_selection("multi", ref, {"workers": [qa, analyst]})["all_correct"])
+
+    def test_v2_missing_worker_and_unhashable_role_fail_closed(self):
+        ref = self._v2_reference()
+        missing = benchmark.score_model_selection("multi", ref, {"workers": []})
+        self.assertFalse(missing["all_correct"])
+        self.assertEqual(len(missing["workers"]), 2)
+        malformed = benchmark.score_model_selection("single", ref, {"workers": [{"role": []}]})
+        self.assertFalse(malformed["all_correct"])
+
+    def test_v2_projection_cannot_masquerade_as_model_selection(self):
+        ref = self._v2_reference()
+        claims = ref["claims"]
+        def validate(_, proposals):
+            return {"valid": all(c in claims for c in proposals)}
+        result = {"status": "verified", "claims": claims, "projected_claims": claims,
+                  "claim_origin": "tool_projected", "workers": []}
+        score = benchmark.score_case(CASE, "verified", ref, result, validate,
+                                     protocol="tool_projection_v2", mode="multi")
+        self.assertTrue(score["publication_evidence_correct"])
+        self.assertTrue(score["false_verification"])
+        self.assertNotIn("raw", score)
+        self.assertTrue(score["projected_evidence_complete"])
+
+    def test_v2_report_has_no_raw_numeric_accuracy_metric(self):
+        ref = self._v2_reference()
+        claims = ref["claims"]
+        worker = self._v2_worker("single", ["E01", "E08"], ["quality:case", "comparison:case"])
+        def validate(_, proposals):
+            return {"valid": all(c in claims for c in proposals)}
+        def run(*args, **kwargs):
+            return {"status": "verified", "claims": claims, "projected_claims": claims,
+                    "claim_origin": "tool_projected", "workers": [worker], "model_calls": 2}
+        report = benchmark.evaluate(
+            [CASE], {CASE["case_id"]: "verified"}, lambda _: ref, validate, run,
+            modes=("single",), model_id=benchmark.MODELS[0], max_model_calls=6,
+            timeout_seconds=30, scripted=True, protocol="tool_projection_v2",
+        )
+        self.assertEqual(report["measurement_protocol"], "tool_projection_v2")
+        summary = report["summary"]["single"]
+        self.assertNotIn("raw_claim_accuracy", summary)
+        self.assertEqual(summary["projected_claim_consistency"], 1.0)
+        self.assertEqual(summary["model_selection"]["fully_correct_cases"], 1)
+        self.assertEqual(summary["verification_recall"], 1.0)
+
+    def test_v2_frozen_hash_and_independent_oracle(self):
+        from clickstream.investigation.metrics import deterministic_baseline
+        cases, expectations, frozen_hash = benchmark.load_suite("v2")
+        self.assertEqual(frozen_hash, "dcb3f2beb263650483fe22803757663199388fced9345ed0cb733163809fc44f")
+        self.assertEqual(benchmark.fingerprint(cases), frozen_hash)
+        self.assertEqual(sum(value == "verified" for value in expectations.values()), 8)
+        for case in cases:
+            benchmark.independent_reference_check(case, expectations[case["case_id"]], deterministic_baseline(case))
+        self.assertEqual(benchmark.parse_args([]).suite, "v2")
+
     def test_cli_rejects_nonlocal_model(self):
         with self.assertRaises(SystemExit):
             benchmark.parse_args(["--model", "gpt-4"])
