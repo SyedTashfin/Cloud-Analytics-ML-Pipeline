@@ -151,7 +151,8 @@ test('public overview and handoff remain readable in the selected palette',async
    await textContrast(page,width+' product overview');
    await page.goto('/handoff.html');
    await textContrast(page,width+' invalid handoff');
-   await page.getByRole('radio',{name:'Valid data'}).check();
+   await page.getByRole('radio',{name:'Valid data',exact:true}).check();
+   await expect(page.locator('#tool-status')).toHaveText('Comparison verified');
    await textContrast(page,width+' valid handoff');
  }
 });
