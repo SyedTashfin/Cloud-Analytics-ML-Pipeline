@@ -42,6 +42,18 @@ jobs:
         run: |
           python scripts/run_evidence_pack_acceptance.py --output "$RUNNER_TEMP/registry-acceptance.json"
           python -c 'import json,sys;r=json.load(open(sys.argv[1]));assert r["status"]=="passed" and len(r["investigations"])==3 and all(c["identical"] for c in r["investigations"].values()) and r["verification"]["changed_source_rejected"]' "$RUNNER_TEMP/registry-acceptance.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          historical = json.loads(Path("reports/evidence-packs/acceptance-2026-12-24/run.json").read_bytes())
+          current = json.loads((Path(os.environ["RUNNER_TEMP"]) / "registry-acceptance.json").read_bytes())
+          assert set(current["investigations"]) == set(historical["investigations"])
+          for name, result in historical["investigations"].items():
+              for transport in ("cli", "mcp", "http"):
+                  assert current["investigations"][name][transport]["pack"] == result[transport]["pack"], name
+          assert current["verification"]["changed_pack"] == historical["verification"]["changed_pack"]
+          print("Historical pack parity: exact across all three transports and mutation")
+          PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: registry-acceptance

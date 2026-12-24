@@ -81,6 +81,12 @@ Acceptance additionally pins the old MCP lock SHA-256
 `751ad34338d34adca76bde211d1bbaca65004e452085eba910209de2199c93ee`.
 These values must not be reinterpreted as candidate runtime hashes.
 
+## Actual candidate distribution security check
+
+The exact 317,942,231-byte PySpark 3.5.10 public source distribution was retrieved in a disposable cloud environment, verified against the official SHA-256 above, and inspected for bundled Maven metadata without executing it or installing it on the operator's machine. The scan identified 196 of 252 JARs, matching the historical scan coverage. Exact-version OSV checks returned advisories for 18 identified packages (versus 23 in the measured 3.5.1 distribution). Spark core/network 3.5.10 had no direct hits, and Avro 1.11.5 removed the old 1.11.2 findings. This is narrower than a full distribution security assessment: 56 JARs were not matched, shaded code and reachability were not proven, and packages with advisories remain.
+
+For example, Aircompressor 0.27 retains [CVE-2025-67721](https://github.com/advisories/GHSA-vx9q-rhv9-3jvg) concerning malformed compressed data; Jackson and commons-compress have residual published advisories ([Jackson core](https://github.com/advisories/GHSA-72hv-8253-57qq), [Jackson databind](https://github.com/advisories/GHSA-3pjw-73gf-8qr5), [commons-compress](https://github.com/advisories/GHSA-4265-ccf5-phj5)). Keep the trusted-input local-only boundary; the dependency change reduces known exposure, but does not make untrusted Parquet safe or establish production readiness. No package or user data was sent to an inference provider.
+
 ## Compatibility validation gate
 
 Run the existing investigation/MCP CI workflows with hash-checked candidate
@@ -94,9 +100,7 @@ locks on isolated Ubuntu workers using Java 17 and Python 3.11. Verify:
    remain byte-identical.
 4. Actual mixed synthetic/local batch parity, private atomic output, timeout and
    source-change fail-closed paths.
-5. Extract the newly installed Spark JAR Maven metadata and requery exact
-   versions. Record scan coverage and residual advisories. Do not assume the
-   PyPI-level result covers shaded or unrecognized JARs.
+5. Recheck the exact distribution identity against the candidate archive scanned above. Record residual advisories and limits; the PyPI-level result does not cover shaded or unrecognized JARs.
 
 A compatibility failure blocks changing the current runtime recommendation.
 Performance timings, token counts, and old study lock hashes are not retested
@@ -110,8 +114,7 @@ Server issues ([CVE-2025-55039](https://github.com/advisories/GHSA-6p6v-m64v-jx8
 [CVE-2025-54920](https://github.com/advisories/GHSA-jwp6-cvj8-fw65),
 [CVE-2026-32773](https://github.com/advisories/GHSA-9437-39hj-3c93)). The patch-level
 version is newer than their stated fixes. Historical embedded Maven packages
-also carried compression/parser advisories; a candidate transitive scan is
-still required. The product is a local, trusted-operator-data workflow:
+also carried compression/parser advisories; the actual candidate archive scan above found residual advisories. The product is a local, trusted-operator-data workflow:
 use only operator-generated and trusted CSV/Parquet, do not accept public
 uploads or untrusted schemas, do not expose Spark/History UI, do not deploy
 as a distributed or public multitenant service. Loopback and bounded row counts
