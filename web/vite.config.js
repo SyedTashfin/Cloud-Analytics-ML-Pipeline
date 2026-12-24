@@ -10,6 +10,7 @@ export default defineConfig({
       input: {
         landing: resolve(root, 'index.html'),
         workbench: resolve(root, 'workbench.html'),
+        handoff: resolve(root, 'handoff.html'),
       },
     },
   },
