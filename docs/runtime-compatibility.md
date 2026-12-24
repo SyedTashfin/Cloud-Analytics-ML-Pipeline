@@ -1,12 +1,12 @@
-# Patched-runtime compatibility proposal
+# Runtime compatibility and historical measurements
 
-**Compatibility has not yet been measured.** The current proposed dependency
+The patch-level dependency
 pins target the same Spark 3.5 release line, rather than a Spark 4 migration.
 Historical reports retain their original source, environment, timings, locks and
 raw bytes. A successful CI run is a compatibility result, not a replication of
 the original performance measurements.
 
-## Candidate pinned dependencies
+## Current patch-level pins
 
 - [PySpark 3.5.10](https://pypi.org/project/pyspark/3.5.10/) is the newest stable
   3.5.x release in the official PyPI release listing checked for this proposal.
@@ -27,7 +27,7 @@ the original performance measurements.
 The review queried the official exact-release PyPI JSON endpoints and the OSV
 exact-version API. No advisories were returned for these three proposed PyPI
 versions at query time; that alone does **not** establish vulnerability-free
-runtime behavior, particularly for embedded JVM libraries. The proposal does
+runtime behavior, particularly for embedded JVM libraries. The lock update does
 not change [Pillow 13.0.0](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9):
 the advisory has no fixed release listed and concerns ImageMath applied to
 untrusted integer image data; image upload/math is not part of this product.
@@ -37,9 +37,7 @@ untrusted integer image data; image upload/math is not part of this product.
 The original lockfiles were generated with uv's hash-pinning command. The
 compatibility-only diff replaces version/hash pairs with exact non-yanked
 distribution hashes from official PyPI, preserving other pinned dependencies.
-No source archive was downloaded to do the metadata review. No new resolver
-execution or installation has been performed for the Spark candidate;
-full hash-checked installation in CI is the proposed next validation.
+No source archive was downloaded to do the metadata review. No new resolver execution was performed for this narrow pin update; full hash-checked installation and actual integration tests in CI are required before merging.
 
 To regenerate from the checked-in inputs (with the existing lock present to
 retain unrelated resolutions):
@@ -83,7 +81,7 @@ Acceptance additionally pins the old MCP lock SHA-256
 `751ad34338d34adca76bde211d1bbaca65004e452085eba910209de2199c93ee`.
 These values must not be reinterpreted as candidate runtime hashes.
 
-## Proposed validation gate (before release)
+## Compatibility validation gate
 
 Run the existing investigation/MCP CI workflows with hash-checked candidate
 locks on isolated Ubuntu workers using Java 17 and Python 3.11. Verify:
@@ -110,7 +108,7 @@ revision. No paid inference or large local downloads are needed for this stage.
 The historical Spark 3.5.1 distribution had known RPC encryption and History
 Server issues ([CVE-2025-55039](https://github.com/advisories/GHSA-6p6v-m64v-jx8q),
 [CVE-2025-54920](https://github.com/advisories/GHSA-jwp6-cvj8-fw65),
-[CVE-2026-32773](https://github.com/advisories/GHSA-9437-39hj-3c93)). The proposed
+[CVE-2026-32773](https://github.com/advisories/GHSA-9437-39hj-3c93)). The patch-level
 version is newer than their stated fixes. Historical embedded Maven packages
 also carried compression/parser advisories; a candidate transitive scan is
 still required. The product is a local, trusted-operator-data workflow:

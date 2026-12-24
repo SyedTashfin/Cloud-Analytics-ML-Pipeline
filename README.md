@@ -25,7 +25,7 @@ The example shows 41/100 converted sessions before and 22/100 after: a 19-percen
 
 ## Run the complete local demo
 
-The integration path is tested with Python 3.11, Java 17, PySpark 3.5.1, MCP Python SDK 1.30.0 and Node 24. Check `python3.11 --version`, `java -version` and `node --version` first. Use an installed Java 17 runtime for Spark, not a different default JDK; the frozen CLI above needs neither Java nor Node. Install the pinned requirements in an isolated environment:
+The current integration lock uses Python 3.11, Java 17, PySpark 3.5.10, MCP Python SDK 1.30.0 and Node 24. Compatibility is gated by CI; the archived benchmarks measured PySpark 3.5.1. See [runtime compatibility and source tags](docs/runtime-compatibility.md). Check `python3.11 --version`, `java -version` and `node --version` first. Use an installed Java 17 runtime for Spark, not a different default JDK; the frozen CLI above needs neither Java nor Node. Install the pinned requirements in an isolated environment:
 
 ```bash
 python3.11 -m venv .venv-investigation-mcp
