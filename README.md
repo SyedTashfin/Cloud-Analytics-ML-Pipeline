@@ -43,9 +43,12 @@ python3.11 -m venv .venv-investigation
 source .venv-investigation/bin/activate
 python -m pip install --require-hashes -r requirements.investigation.txt
 PYTHONPATH=src python -m pytest -q tests
+python scripts/investigate_conversion.py --case-id case-02
 python scripts/run_investigation_benchmark.py --modes baseline --output /tmp/conversion-baseline.json
 python scripts/run_investigation_benchmark.py --scripted --output /tmp/conversion-scripted.json
 ```
+
+The operator CLI defaults to verified deterministic findings and accepts synthetic case IDs or explicitly selected project-local features. The `--mode single` and `--mode multi` options invoke local agent workers; use only for experiments. Install `requirements.investigation-spark.txt` in the same environment for the optional local Parquet adapter (Java 17 required). See `python scripts/investigate_conversion.py --help`.
 
 Scripted evaluation tests the actual agent runtime plumbing without model calls. The live comparison is opt-in and uses an existing local `qwen2.5:3b-instruct` model. See the protocol for reproduction and interpretation.
 
