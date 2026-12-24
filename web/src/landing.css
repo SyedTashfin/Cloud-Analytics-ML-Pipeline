@@ -185,3 +185,13 @@ figcaption {font-size:11px;line-height:1.4;background:#f8f7fa;color:#625e69;bord
   .button {gap:7px;padding-inline:12px}
 }
 @media (prefers-reduced-motion:reduce) {*,*::before,*::after {scroll-behavior:auto !important}}
+
+.handoff-nudge {border-top:1px solid var(--line);padding:19px 0;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.handoff-nudge>div {display:flex;align-items:baseline;gap:8px 17px;flex-wrap:wrap}
+.handoff-nudge strong {font-size:16px;font-weight:650;letter-spacing:-.02em}
+.handoff-nudge p {margin:0;font-size:14px;color:var(--muted);line-height:1.5}
+.handoff-nudge>a {flex:none}
+@media (max-width:760px) {
+  .handoff-nudge {align-items:flex-start;flex-direction:column;gap:3px;padding:12px 0}
+  .handoff-nudge>a {min-height:36px}
+}

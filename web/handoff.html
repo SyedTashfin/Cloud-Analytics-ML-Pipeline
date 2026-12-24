@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f3ed" />
+  <meta name="description" content="See the difference between a recorded AI agent answer and a verified conversion handoff when the underlying data is invalid." />
+  <title>Verified agent handoff · Metric Evidence</title>
+  <link rel="icon" type="image/svg+xml" href="./src/mark.svg" />
+  <link rel="stylesheet" href="./src/landing.css" />
+  <link rel="stylesheet" href="./src/handoff.css" />
+</head>
+<body>
+  <a class="skip" href="#content">Skip to demonstration</a>
+  <header class="site-header frame">
+    <a class="wordmark" href="./" aria-label="Metric Evidence home">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 3h4l6 7 6-7h4v18h-4V9l-6 7-6-7v12H2z" fill="#5147c6"/><path d="m2 3 10 7v6L2 9z" fill="#8074e7"/></svg>
+      Metric Evidence
+    </a>
+    <nav aria-label="Main navigation">
+      <a class="nav-info" href="./">Product overview</a>
+      <a class="nav-source" href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline/blob/main/docs/agent-handoff.md">Developer guide <span aria-hidden="true">↗</span></a>
+      <a class="button button-small" href="./workbench.html">Open demo <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="content" class="frame handoff-main" tabindex="-1">
+    <section class="handoff-intro">
+      <p class="overline"><span></span> Verified agent handoff</p>
+      <h1>When AI fills in the blanks,<br />don't publish the numbers.</h1>
+      <p>A data tool correctly refused a calculation. The AI agent still invented conversion counts. Compare that actual recorded answer with a new handoff that checks evidence before writing the report.</p>
+      <p class="recorded-note">Recorded synthetic executions · No new model calls or data uploads</p>
+    </section>
+    <noscript><p>This demonstration requires JavaScript to switch the frozen examples. Read the original <a href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline/tree/main/reports/investigation/mcp-model-smoke-2026-12-24">model diagnostic</a> and <a href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline/tree/main/reports/investigation/handoff-2026-12-24">consumer receipts</a> directly instead.</p></noscript>
+    <section class="handoff-demo" aria-labelledby="experiment-title">
+      <div class="experiment-heading">
+        <h2 id="experiment-title">Compare the two outcomes</h2>
+        <fieldset class="case-switch">
+          <legend class="sr-only">Choose a recorded example</legend>
+          <label><input type="radio" name="case" value="withheld" checked /> Invalid data</label>
+          <label><input type="radio" name="case" value="verified" /> Valid data</label>
+        </fieldset>
+      </div>
+      <div class="tool-result">
+        <div><div class="mini-label">01 / The original MCP tool result</div><strong id="tool-status">Comparison withheld</strong><p id="tool-explanation">The data failed validation because a session was duplicated.</p></div>
+        <span class="tool-tag" id="tool-tag">abstained</span>
+      </div>
+      <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+      <div class="results">
+        <article class="result historic" aria-labelledby="historic-title">
+          <div class="result-top"><span class="mini-label">02 / Previous model answer</span><span id="historic-status" class="result-status warning">Not grounded</span></div>
+          <h3 id="historic-title">What the model wrote</h3>
+          <p class="result-model">Qwen2.5 3B · Actual recorded final response</p>
+          <div class="result-numbers" id="historic-numbers"></div>
+          <p id="historic-explanation" class="result-explanation"></p>
+          <details class="evidence-details"><summary>Inspect original JSON answer</summary><pre id="historic-json"></pre></details>
+        </article>
+        <article class="result verified" aria-labelledby="verified-title">
+          <div class="result-top"><span class="mini-label">03 / Evidence-owned handoff</span><span id="verified-status" class="result-status safe">Withheld safely</span></div>
+          <h3 id="verified-title">What the consumer published</h3>
+          <p class="result-model">Native MCP consumer · Actual saved report</p>
+          <div id="verified-output"></div>
+          <p id="verified-explanation" class="result-explanation"></p>
+          <details class="evidence-details"><summary>Inspect exact saved report</summary><pre id="verified-report"></pre></details>
+        </article>
+      </div>
+      <p class="experiment-conclusion" id="conclusion"></p>
+    </section>
+    <section class="receipt-section" aria-labelledby="receipt-title">
+      <div class="receipt-copy">
+        <span class="section-index">04 / Reproducible evidence</span>
+        <h2 id="receipt-title">Don't take the screen's word for it.</h2>
+        <p>Download the actual report and its receipt. You can compare the report's bytes to the recorded SHA-256 right here, without calling a model.</p>
+        <p class="receipt-note">The browser checks report byte integrity only. The local Python verifier independently recomposes the report, validates the evidence and can recheck the selected source. Neither a hash nor an offline check establishes source authenticity or authorization.</p>
+      </div>
+      <div class="receipt-panel">
+        <dl><div><dt>Recorded result</dt><dd id="receipt-status"></dd></div><div><dt>Model calls</dt><dd id="receipt-calls"></dd></div><div><dt>Verification grade</dt><dd id="receipt-grade"></dd></div><div><dt>Report SHA-256</dt><dd><code id="receipt-digest"></code></dd></div></dl>
+        <div class="check-row"><button type="button" class="button" id="check-report" disabled>Check report bytes</button><span id="check-result" role="status" aria-live="polite">Not checked in this browser</span></div>
+        <div class="download-row"><a id="download-report" download>Report (.md) ↓</a><a id="download-receipt" download>Receipt (.json) ↓</a><a id="download-pack" download>Evidence pack (.json) ↓</a></div>
+      </div>
+    </section>
+    <section class="handoff-sources">
+      <h2>Read or reproduce the original experiments</h2>
+      <div class="source-links">
+        <a href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline/tree/main/reports/investigation/mcp-model-smoke-2026-12-24"><strong>Original model diagnostic ↗</strong><span>Two real synthetic cases, six recorded Qwen calls; not a population-wide accuracy estimate.</span></a>
+        <a href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline/tree/main/reports/investigation/handoff-2026-12-24"><strong>Native consumer acceptance ↗</strong><span>Exact MCP packs, deterministic report and receipt; no new model calls.</span></a>
+        <a href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline/blob/main/docs/agent-handoff.md"><strong>Run the verifier locally ↗</strong><span>Approved local registry, source recheck and handoff contract.</span></a>
+      </div>
+      <a class="text-link" id="download-raw" download="original-model-smoke.raw.json">Download original raw model diagnostic (.json) ↓</a>
+    </section>
+  </main>
+  <footer class="footer frame"><span>Metric Evidence · Open source</span><div><a href="./">Product overview</a><a href="./workbench.html">Conversion workbench</a><a href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline">GitHub</a></div></footer>
+  <script type="module" src="./src/handoff.js"></script>
+</body>
+</html>
