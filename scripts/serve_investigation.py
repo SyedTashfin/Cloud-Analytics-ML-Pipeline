@@ -2,8 +2,10 @@
 """Loopback-only operator UI, with explicit synthetic runs and safe evidence.
 
 Build the front end first (`cd web && npm ci && npm run build`). The HTTP
-interface intentionally cannot query private data, choose a model, or upload
-files. Static replay is deployable independently of this local-only server.
+interface supports synthetic scenarios by default. An explicit operator
+registry enables only approved deterministic aggregate investigations.
+No arbitrary data paths, queries, or uploads are accepted. Static replay
+is deployable independently of this local-only server.
 """
 
 from __future__ import annotations
@@ -399,7 +401,9 @@ def run_live(case_id: str, mode: str) -> dict[str, Any]:
 class InvestigationServer(ThreadingHTTPServer):
     daemon_threads = True
 
-    def __init__(self, port: int = 8765, static_root: Path = STATIC):
+    def __init__(
+        self, port: int = 8765, static_root: Path = STATIC, *, registry_path: Path | None = None
+    ):
         if static_root.is_symlink() or static_root.parent.is_symlink():
             raise ValueError("unsafe web output")
         self.static_root = static_root.resolve(strict=True)
@@ -408,6 +412,14 @@ class InvestigationServer(ThreadingHTTPServer):
             or not (self.static_root / "index.html").is_file()
         ):
             raise ValueError("build web/dist first")
+        self.registry: dict[str, dict] | None = None
+        if registry_path is not None:
+            from clickstream.investigation.registry import definition_contract, load_registry
+
+            self.registry = {
+                name: definition_contract(definition)
+                for name, definition in load_registry(registry_path).items()
+            }
         self.run_lock = Lock()
         super().__init__(("127.0.0.1", port), Handler)
 
@@ -526,6 +538,15 @@ class Handler(BaseHTTPRequestHandler):
                 },
                 head=head,
             )
+        elif self.path == "/api/registry" and self.server.registry is not None:
+            self._json(
+                200,
+                {
+                    "investigations": [self.server.registry[key] for key in sorted(self.server.registry)],
+                    "local_available": True,
+                },
+                head=head,
+            )
         elif self.path.startswith("/api/"):
             self._error(404, "not_found")
         else:
@@ -541,7 +562,8 @@ class Handler(BaseHTTPRequestHandler):
         if not self._permitted():
             self._error(403, "origin_or_host_rejected")
             return
-        if self.path != "/api/run":
+        registered = self.path == "/api/registered-investigation"
+        if self.path != "/api/run" and (not registered or self.server.registry is None):
             self._error(404, "not_found")
             return
         if self.headers.get_all("Transfer-Encoding"):
@@ -567,16 +589,23 @@ class Handler(BaseHTTPRequestHandler):
             if not size or len(raw) != size:
                 raise ValueError("incomplete body")
             payload = strict_json(raw)
-            if not isinstance(payload, dict) or set(payload) != {"case_id", "mode"}:
-                raise ValueError("invalid payload")
-            case_id, mode = payload["case_id"], payload["mode"]
-            if (
-                not isinstance(case_id, str)
-                or case_id not in EXPECTED_STATUS
-                or not isinstance(mode, str)
-                or mode not in MODES
-            ):
-                raise ValueError("invalid selection")
+            if registered:
+                if not isinstance(payload, dict) or set(payload) != {"investigation_id"}:
+                    raise ValueError("invalid payload")
+                investigation_id = payload["investigation_id"]
+                if not isinstance(investigation_id, str) or investigation_id not in self.server.registry:
+                    raise ValueError("invalid selection")
+            else:
+                if not isinstance(payload, dict) or set(payload) != {"case_id", "mode"}:
+                    raise ValueError("invalid payload")
+                case_id, mode = payload["case_id"], payload["mode"]
+                if (
+                    not isinstance(case_id, str)
+                    or case_id not in EXPECTED_STATUS
+                    or not isinstance(mode, str)
+                    or mode not in MODES
+                ):
+                    raise ValueError("invalid selection")
         except (ValueError, UnicodeError, OSError, RecursionError):
             self._error(400, "invalid_request")
             return
@@ -584,7 +613,23 @@ class Handler(BaseHTTPRequestHandler):
             self._error(409, "run_in_progress")
             return
         try:
-            report = run_live(case_id, mode)
+            if registered:
+                # The optional MCP dependency is not loaded by the default UI.
+                # Use the same fixed child process and parent validation as MCP.
+                if __package__:
+                    from .serve_investigation_mcp import AdapterError, run_registered
+                else:
+                    from serve_investigation_mcp import AdapterError, run_registered
+                try:
+                    report = run_registered(self.server.registry[investigation_id])
+                except AdapterError as exc:
+                    if str(exc) == "comparison_timeout":
+                        self._error(504, "investigation_timeout")
+                    else:
+                        self._error(500, "investigation_failed")
+                    return
+            else:
+                report = run_live(case_id, mode)
             # Worker errors remain structured abstentions, not successful facts.
             self._json(200, report)
         except Exception:
@@ -603,11 +648,12 @@ class Handler(BaseHTTPRequestHandler):
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--registry", type=Path, help="opt in to a fixed local investigation registry")
     args = parser.parse_args(argv)
     if not 1024 <= args.port <= 65535:
         parser.error("port must be 1024–65535")
     try:
-        with InvestigationServer(args.port) as httpd:
+        with InvestigationServer(args.port, registry_path=args.registry) as httpd:
             print(f"Investigation UI: http://127.0.0.1:{httpd.server_port}", flush=True)
             try:
                 httpd.serve_forever()
@@ -615,7 +661,7 @@ def main(argv: list[str] | None = None) -> int:
                 pass
     except (OSError, ValueError):
         print(
-            "Could not start local UI; build web/dist first and select an available loopback port.",
+            "Could not start local UI; check web/dist, loopback port, and optional registry.",
             file=sys.stderr,
         )
         return 2
