@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
+import {registryDefinitions,readPackResponse,downloadPack} from './registry.js';
 
 const modeText = { baseline:'Baseline', single:'Single analyst', multi:'Specialist pair' };
 const caseText = {'v2-01':'Stable conversion','v2-02':'Cohort reversal','v2-03':'Offsetting effects','v2-04':'Conversion improvement','v2-05':'Conversion decline','v2-06':'Zero conversion','v2-07':'Traffic-mix decline','v2-08':'Minimum sample','v2-09':'Missing after period','v2-10':'Duplicate session','v2-11':'Purchase count mismatch','v2-12':'Outside date windows'};
@@ -130,17 +131,102 @@ function Benchmark({replay}){
       {['baseline','single','multi'].map(m=>{const x=replay.summary[m];return <tr key={m}><th scope="row">{modeText[m]}</th><td>{x.correct_outcomes}/{x.cases}</td><td>{x.model_selection?x.model_selection.correct_decision_and_selection_cases+'/'+x.cases:'—'}</td><td>{x.model_calls_total}</td><td>{fmt(x.wall_seconds_total,3)} s</td></tr>})}
     </tbody></table></div>
     <p>The specialist pair produced complete model selections more consistently than the single analyst, but made twice as many calls. Published numeric accuracy did not improve.</p>
-    <a href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline/tree/main/reports/investigation/v2" target="_blank" rel="noreferrer">Read the benchmark methodology and raw report <Icon name="external"/></a></section>
+    <a href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline/tree/main/reports/investigation/v2" target="_blank" rel="noreferrer">Read the benchmark methodology and raw report <Icon name="external"/></a>
+    <div className="benchmark-secondary"><a href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline/tree/main/reports/evidence-packs/synthetic" target="_blank" rel="noreferrer">Inspect sample evidence packs <Icon name="external"/></a><span>·</span><a href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline/blob/main/docs/local-evidence-packs.md" target="_blank" rel="noreferrer">Local integration guide <Icon name="external"/></a></div></section>
     <section className="panel benchmark-panel"><h2>Frozen report fingerprint</h2><code className="hash">{replay.report_sha256}</code></section>
   </div>;
 }
+const sourceLabel = src=>src==='synthetic'?'Synthetic fixture':'Local session features';
+const investigationLabel = id=>id.charAt(0).toUpperCase()+id.slice(1).replaceAll('-',' ');
+function RegistryEvidence({pack}){
+  const report=pack.result,q=report.evidence[0];
+  return <div className="evidence-page">
+    <section className="panel evidence-panel"><div className="panel-header"><h2>Evidence pack</h2><span className={'status '+(report.status==='verified'?'valid':'withheld')}>{report.status==='verified'?'Verified report':'Report withheld'}</span></div>
+      <dl className="fact-grid">
+        <div><dt>Investigation</dt><dd>{pack.definition.id}</dd></div>
+        <div><dt>Source</dt><dd>{sourceLabel(report.source)}</dd></div>
+        <div><dt>Execution</dt><dd>Local deterministic comparison</dd></div>
+        <div><dt>Metric</dt><dd>Session conversion by daypart</dd></div>
+        <div><dt>Selected source rows</dt><dd>{pack.snapshot.row_count}</dd></div>
+        <div><dt>Data quality</dt><dd>{q.valid?'Accepted':'Rejected'}</dd></div>
+      </dl>
+      {Object.keys(q.issues).length>0&&<div className="findings"><h3>Quality findings</h3>{Object.entries(q.issues).map(([k,v])=><div key={k}><span>{reason(k)}</span><strong>{v}</strong></div>)}</div>}
+    </section>
+    <section className="panel evidence-panel">
+      <div className="panel-header"><h2>Pack fingerprints</h2><span className="subtle">SHA-256</span></div>
+      <p className="subtle">The local runner validated the pack before returning it. Digests bind content for consistency checks; they do not prove source authenticity or guarantee a transactional snapshot.</p>
+      <dl className="fingerprint-list">
+        <div><dt>Selected input</dt><dd><code>{pack.snapshot.selected_input_sha256}</code></dd></div>
+        <div><dt>Investigation definition</dt><dd><code>{pack.definition_sha256}</code></dd></div>
+        <div><dt>Evidence pack</dt><dd><code>{pack.pack_sha256}</code></dd></div>
+      </dl>
+      <details className="ledger"><summary><span>Calculation provenance</span><span>Version {pack.calculation.version}</span></summary>
+        <dl className="fingerprint-list">{Object.entries(pack.calculation.source_hashes).map(([name,digest])=><div key={name}><dt>{name}</dt><dd><code>{digest}</code></dd></div>)}</dl>
+      </details>
+      <p className="subtle">The browser displays the server's validation result. It does not independently recompute the source or verify these hashes.</p>
+    </section>
+    <section className="panel evidence-panel"><div className="panel-header"><h2>Published evidence ledger ({report.claims.length})</h2></div>
+      <p className="subtle">These claims are deterministically derived from the validated aggregate evidence. No model was called.</p>
+      <ul className="claim-list">{report.claims.map((c,i)=><li key={i}><strong>{c.field}</strong><span>{typeof c.value==='number'?fmt(c.value,8):String(c.value)}</span><code>{c.evidence_id}</code></li>)}</ul>
+    </section>
+  </div>;
+}
+function RegistryWorkspace({definitions,replay,onBack}){
+  const [selected,setSelected]=useState(definitions[0]?.id||''),[packEnvelope,setPackEnvelope]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[tab,setTab]=useState('Overview');
+  const definition=definitions.find(d=>d.id===selected);
+  const pack=packEnvelope?.pack??null;
+  const tabRefs=useRef({});
+  const tabs=['Overview','Evidence'];
+  const selectedPeriods=pack?.result.periods||definition?.periods||(definition?.source==='synthetic'?replay?.runs.baseline[definition.fixture_id]?.periods:null);
+  const quality=pack?.result.evidence[0];
+  function choose(id){setSelected(id);setPackEnvelope(null);setError('');setTab('Overview');}
+  function selectTab(t,focus=false){setTab(t);if(focus)requestAnimationFrame(()=>tabRefs.current[t]?.focus());}
+  function keyTab(e,t){if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();selectTab(e.key==='Home'?tabs[0]:e.key==='End'?tabs[1]:tabs[1-tabs.indexOf(t)],true);}
+  async function run(){
+    if(!definition||busy)return;
+    setBusy(true);setPackEnvelope(null);setError('');setTab('Overview');
+    try{
+      const response=await fetch('/api/registered-investigation',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({investigation_id:definition.id})});
+      if(!response.ok){setError(response.status===409?'Another local investigation is running. Please try again when it completes.':'The saved investigation could not complete. No evidence pack was returned.');return;}
+      const data=await readPackResponse(response,definition);
+      if(!data){setError('The local server returned an unexpected evidence pack. Nothing was displayed or exported.');return;}
+      setPackEnvelope(data);
+    }catch{setError('The saved investigation could not complete. Check the local server and try again.');}
+    finally{setBusy(false);}
+  }
+  return <div className="app registry-app">
+    <header className="top"><div className="brand"><Mark/>Metric Evidence</div><span className="execution">Local workspace</span><button className="workspace-switch" onClick={onBack} disabled={busy}>Recorded demo <Icon name="external"/></button><a className="github" href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline" target="_blank" rel="noreferrer">GitHub <Icon name="external"/></a></header>
+    <div className="workspace">
+      <aside className="sidebar"><h2>Saved investigations</h2><p className="registry-side-note">Approved by the local operator</p><nav aria-label="Saved investigations" className="nav-section">{definitions.map(d=><button key={d.id} className={'case-button registry-item'+(selected===d.id?' selected':'')} aria-current={selected===d.id?'true':undefined} disabled={busy} onClick={()=>choose(d.id)}><span>{investigationLabel(d.id)}</span><small>{sourceLabel(d.source)}</small></button>)}</nav><div className="sidebar-footer">Local registry · Read-only</div></aside>
+      <main className="main registry-main">
+        <label className="mobile-case"><span className="sr-only">Saved investigation</span><select aria-label="Saved investigation" value={selected} disabled={busy||!definition} onChange={e=>choose(e.target.value)}>{definitions.length?definitions.map(d=><option key={d.id} value={d.id}>{investigationLabel(d.id)}</option>):<option value="">No approved investigations</option>}</select></label>
+        <header className="page-heading registry-heading"><div><h1>{definition?investigationLabel(definition.id):'Saved investigations'}</h1><p>Session conversion by daypart · Deterministic investigation</p></div><div className="registry-actions"><button className="control primary" disabled={!definition||busy} onClick={run}>{busy?'Running…':'Run investigation'}</button>{pack&&<button className="control" onClick={()=>downloadPack(packEnvelope)}>Download JSON</button>}</div></header>
+        <div className="registry-notice"><strong>Local-only workspace.</strong> The server reads only operator-approved definitions. No source rows are uploaded or displayed. Evidence packs contain aggregate counts that may still be sensitive; download deliberately.</div>
+        {definition&&<div className="toolbar registry-toolbar">
+          <div className="source-type"><span>Source</span><span className="source-label">{sourceLabel(definition.source)}{definition.fixture_id?' · '+definition.fixture_id:''}</span></div>
+          {selectedPeriods?<div className="periods"><div><span>Before</span><span className="date-box"><Icon name="calendar"/>{dateRange(selectedPeriods.before,true)}</span></div><div><span>After</span><span className="date-box"><Icon name="calendar"/>{dateRange(selectedPeriods.after,true)}</span></div></div>:<span className="subtle">Date windows will appear in the evidence pack.</span>}
+        </div>}
+        <div className="tab-rail"><div className="tabs" role="tablist" aria-label="Saved investigation report">{tabs.map(t=><button key={t} id={'registry-tab-'+t} role="tab" ref={el=>tabRefs.current[t]=el} aria-selected={tab===t} aria-controls={'registry-panel-'+t} tabIndex={tab===t?0:-1} disabled={!pack&&t==='Evidence'} onClick={()=>selectTab(t)} onKeyDown={e=>{if(pack)keyTab(e,t)}}>{t}</button>)}</div>{quality&&<div className="quality-indicator"><span>Data quality</span><span className={'status '+(quality.valid?'valid':'withheld')}><Icon name={quality.valid?'check':'warning'}/>{quality.valid?'Valid':'Invalid'}</span></div>}</div>
+        {error&&<div role="alert" className="error">{error}</div>}
+        {busy&&<div role="status" className="run-status">Running the selected approved investigation locally. No previous results are shown while it runs.</div>}
+        {pack?<div role="tabpanel" className="tab-content" aria-labelledby={'registry-tab-'+tab} id={'registry-panel-'+tab} tabIndex={0}>{tab==='Overview'?<><Overview report={pack.result} showEvidence={()=>selectTab('Evidence',true)}/><section className="panel registry-digest"><h2>Evidence pack fingerprint</h2><code>{pack.pack_sha256}</code><p className="subtle">Content consistency, not source authenticity. See Evidence for input and calculation fingerprints.</p></section></>:<RegistryEvidence pack={pack}/>}</div>:<section className="panel registry-ready" aria-live="polite">
+          <h2>{busy?'Investigation in progress':definition?'Ready to investigate':'No approved investigations'}</h2><p>{busy?'The local server is calculating and validating this pack.':definition?'Run this saved definition to compare its two date windows. Nothing is read until you choose Run investigation.':'Ask the local operator to configure an approved registry, then restart the local server.'}</p><p className="subtle">No model calls are required. If source quality or sample size does not meet the verification rules, the comparison is withheld.</p>
+        </section>}
+        {pack&&<footer className="run-footer"><span>Local deterministic comparison · 0 model calls</span><span>{pack.result.status==='verified'?'Verified report':'Report withheld'} · {pack.definition.id}</span></footer>}
+      </main>
+    </div>
+  </div>;
+}
 function App(){
- const [replay,setReplay]=useState(null),[error,setError]=useState(''),[caseId,setCaseId]=useState('v2-05'),[mode,setMode]=useState('multi'),[local,setLocal]=useState(false),[live,setLive]=useState(null),[busy,setBusy]=useState(false),[tab,setTab]=useState('Overview');
+ const [replay,setReplay]=useState(null),[error,setError]=useState(''),[caseId,setCaseId]=useState('v2-05'),[mode,setMode]=useState('multi'),[local,setLocal]=useState(false),[live,setLive]=useState(null),[busy,setBusy]=useState(false),[tab,setTab]=useState('Overview'),[registry,setRegistry]=useState(null),[workspace,setWorkspace]=useState('replay');
  const tabRefs=useRef({});
  useEffect(()=>{
   let cancelled=false;
   fetch(import.meta.env.BASE_URL+'replay.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Replay file unavailable');return r.json()}).then(d=>{if(!cancelled)setReplay(d)}).catch(()=>{if(!cancelled)setError('The recorded evidence could not be loaded. Please reload the page.')});
-  if(['localhost','127.0.0.1','[::1]'].includes(location.hostname))fetch('/api/scenarios',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!cancelled&&d?.local_available===true&&Array.isArray(d.scenarios)&&Array.isArray(d.modes))setLocal(true)}).catch(()=>{});
+  if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)){
+    fetch('/api/scenarios',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!cancelled&&d?.local_available===true&&Array.isArray(d.scenarios)&&Array.isArray(d.modes))setLocal(true)}).catch(()=>{});
+    fetch('/api/registry',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{const definitions=registryDefinitions(data);if(!cancelled&&definitions!==null)setRegistry(definitions)}).catch(()=>{});
+  }
   return()=>{cancelled=true};
  },[]);
  const report=live??replay?.runs?.[mode]?.[caseId];
@@ -159,8 +245,9 @@ function App(){
  const scenarios=replay?.scenarios||[];
  const valid=scenarios.filter(x=>x.expected_status==='verified'),invalid=scenarios.filter(x=>x.expected_status==='abstained');
  function caseList(items){return items.map(x=><button key={x.case_id} disabled={busy} className={'case-button'+(x.case_id===caseId?' selected':'')} aria-current={x.case_id===caseId?'true':undefined} onClick={()=>changeCase(x.case_id)}>{caseText[x.case_id]||x.label}</button>)}
- return <div className="app">
-   <header className="top"><div className="brand"><Mark/>Metric Evidence</div><span className="execution">{live?'Local run':'Recorded demo'}</span><a className="github" href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline" target="_blank" rel="noreferrer">GitHub <Icon name="external"/></a></header>
+ if(workspace==='registry'&&registry!==null)return <RegistryWorkspace definitions={registry} replay={replay} onBack={()=>setWorkspace('replay')}/>;
+ return <div className={'app'+(registry!==null?' registry-enabled':'')}>
+   <header className="top"><div className="brand"><Mark/>Metric Evidence</div><span className="execution">{live?'Local run':'Recorded demo'}</span>{registry!==null&&<button className="workspace-switch" disabled={busy} onClick={()=>setWorkspace('registry')}>Saved investigations <Icon name="external"/></button>}<a className="github" href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline" target="_blank" rel="noreferrer">GitHub <Icon name="external"/></a></header>
    <div className="workspace">
    <aside className="sidebar"><h2>Investigations</h2><nav aria-label="Investigation scenarios"><div className="nav-section">{caseList(valid)}</div><h3>Data quality</h3><div className="nav-section">{caseList(invalid)}</div></nav><div className="sidebar-footer">Synthetic clickstream · v2</div></aside>
    <main className="main">

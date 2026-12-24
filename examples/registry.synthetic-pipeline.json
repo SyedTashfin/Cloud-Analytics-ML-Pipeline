@@ -1,0 +1,35 @@
+{
+  "registry_version": 1,
+  "investigations": [
+    {
+      "id": "week-1-vs-2",
+      "title": "Synthetic Jan 4–10 versus Jan 11–17",
+      "metric": "session_conversion_daypart_v1",
+      "source": "local_session_features",
+      "periods": {
+        "before": ["2027-01-04", "2027-01-10"],
+        "after": ["2027-01-11", "2027-01-17"]
+      }
+    },
+    {
+      "id": "week-2-vs-3",
+      "title": "Synthetic Jan 11–17 versus Jan 18–24",
+      "metric": "session_conversion_daypart_v1",
+      "source": "local_session_features",
+      "periods": {
+        "before": ["2027-01-11", "2027-01-17"],
+        "after": ["2027-01-18", "2027-01-24"]
+      }
+    },
+    {
+      "id": "fortnight-compare",
+      "title": "Synthetic January comparison across two fortnights",
+      "metric": "session_conversion_daypart_v1",
+      "source": "local_session_features",
+      "periods": {
+        "before": ["2027-01-04", "2027-01-17"],
+        "after": ["2027-01-18", "2027-01-31"]
+      }
+    }
+  ]
+}

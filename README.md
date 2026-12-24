@@ -1,10 +1,35 @@
-# Cloud Analytics ML Pipeline — E-Commerce Clickstream (PySpark)
+# Metric Evidence — conversion investigations
 
-[![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![PySpark](https://img.shields.io/badge/PySpark-3.x-E25A1C?logo=apache-spark&logoColor=white)](https://spark.apache.org/)
 [![GCP Dataproc](https://img.shields.io/badge/GCP-Dataproc-4285F4?logo=googlecloud&logoColor=white)](https://cloud.google.com/dataproc)
 [![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+**A conversion rate changed. Can you verify the number before deciding what to do?**
+
+Metric Evidence turns session-level data into a bounded conversion investigation. It separates changes within dayparts from changes in traffic composition, reports the underlying counts, and withholds unsupported findings. A reusable named investigation can return a portable, verifiable evidence pack through a local CLI or MCP client without making a model call.
+
+- [**Try the recorded workbench**](https://syedtashfin.github.io/Cloud-Analytics-ML-Pipeline/) — inspect 12 frozen synthetic cases and the measured local agent experiment.
+- [**Run and verify an evidence pack**](docs/local-evidence-packs.md) — a practical, repeatable CLI/MCP workflow with approved local PySpark session features.
+- [**Inspect three sample packs**](reports/evidence-packs/synthetic/) — reproducible examples of verified and withheld results.
+- [**Architecture and threat model**](docs/adr/0002-reusable-local-evidence-packs.md) — trust boundaries, deterministic arithmetic, provenance and explicit limitations.
+
+The [end-to-end acceptance report](reports/evidence-packs/acceptance-2026-12-24/) records 959 synthetic raw events processed into 400 Spark sessions, three saved comparisons, nine matching packs across CLI/MCP/HTTP, and a source-change check.
+
+An agent can discover approved named investigations and request verified aggregate evidence. No arbitrary SQL, caller-supplied paths, nested model calls or public inference service. The public website uses recorded synthetic results; this is a local engineering prototype, not proof of customer adoption or production-scale reliability.
+
+```bash
+python3.11 scripts/investigation_pack.py list --registry examples/registry.frozen.json
+mkdir -p .investigation-runs
+python3.11 scripts/investigation_pack.py run --registry examples/registry.frozen.json \
+  --investigation conversion-decline --export .investigation-runs/decline.evidence-pack.json
+python3.11 scripts/investigation_pack.py verify .investigation-runs/decline.evidence-pack.json
+```
+
+The example verifies a synthetic conversion drop from 41% to 22%, with −10 percentage points within dayparts and −9 from traffic mix. This is arithmetic decomposition, not causal inference. A pack hash establishes consistency, not source authenticity; source-aware verification is available locally.
+
+## Original Cloud Analytics ML Pipeline
 
 Case study docs: [EN](docs/case-study.md) • [FR](docs/case-study.fr.md)  
 Quick one‑pager: [EN](docs/one-pager.md) • [FR](docs/one-pager.fr.md)
@@ -69,11 +94,6 @@ An external local agent can also call the deterministic baseline through the opt
 
 Scripted evaluation tests the actual agent runtime plumbing without model calls. The live comparison is opt-in and uses an existing local `qwen2.5:3b-instruct` model. See the protocol for reproduction and interpretation.
 
-## Recruiter snapshot
-- Shows end-to-end data engineering maturity: ingestion, feature engineering, model training, reporting, and dashboard export
-- Strong cloud parity story with local and GCP execution paths driven by config
-- Good signal for analytics engineering, data platform, and ML pipeline roles
-
 ## Highlights
 
 - Spark-based ingestion with schema enforcement and parquet partitioning
@@ -89,7 +109,7 @@ Scripted evaluation tests the actual agent runtime plumbing without model calls.
 - [Case study (FR)](docs/case-study.fr.md)
 - [Demo script](docs/demo-script.md)
 - [Architecture & data flow](#architecture--data-flow)
-- [What to review (for recruiters)](#what-to-review-for-recruiters)
+- [Implementation map](#implementation-map)
 - [Reproducibility contract](#reproducibility-contract)
 - [Dataset strategy](#dataset-strategy)
 - [Local vs GCP parity](#local-vs-gcp-parity)
@@ -104,7 +124,7 @@ make rerun_all_force
 make dashboard
 ```
 
-## What to review (for recruiters)
+## Implementation map
 
 - [`src/clickstream/pipelines/to_parquet.py`](src/clickstream/pipelines/to_parquet.py) — schema enforcement + parquet partitioning
 - [`src/clickstream/pipelines/build_features.py`](src/clickstream/pipelines/build_features.py) — sessionization + features + labels
