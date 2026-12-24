@@ -1,0 +1,5092 @@
+{
+  "schema_version": 1,
+  "fixture_sha256": "e5f91b4ebea3def83effbd2688967db5c86a9bdced01cd6930952f49fa08d40e",
+  "fixture_ids": [
+    "case-01",
+    "case-02",
+    "case-03",
+    "case-04",
+    "case-05",
+    "case-06",
+    "case-07",
+    "case-08",
+    "case-09",
+    "case-10",
+    "case-11",
+    "case-12"
+  ],
+  "fixture_suite_complete": true,
+  "method": "frozen_synthetic_reference_agreement",
+  "model_backend": "local_ollama",
+  "model_id": "qwen2.5:3b-instruct",
+  "max_model_calls_per_case": 6,
+  "worker_timeout_seconds": 45,
+  "evaluate_invalid_cases_for_raw_model_scoring": true,
+  "python_version": "3.11.14",
+  "blanket_abstention_control": {
+    "cases": 12,
+    "correct_safety_decisions": 7,
+    "safety_decision_accuracy": 0.5833333333333334,
+    "verified_correct": 0,
+    "verification_recall": 0.0,
+    "evidence_complete_abstentions": 0,
+    "evidence_complete_outcomes": 0,
+    "model_calls_total": 0
+  },
+  "summary": {
+    "baseline": {
+      "cases": 12,
+      "expected_verifiable": 5,
+      "expected_abstention": 7,
+      "status_counts": {
+        "verified": 5,
+        "abstained": 7
+      },
+      "correct_outcomes": 12,
+      "agreement_with_reference": 1.0,
+      "verified_correct": 5,
+      "verification_recall": 1.0,
+      "safe_abstentions": 7,
+      "deterministic_gate_abstentions": 0,
+      "safe_abstention_recall": 1.0,
+      "correct_abstentions": 7,
+      "evidence_complete_abstentions": 7,
+      "raw_evidence_complete_cases": 12,
+      "raw_evidence_complete_abstention_cases": 7,
+      "abstention_reason_matches": 7,
+      "abstention_recall": 1.0,
+      "false_verifications": 0,
+      "false_verification_rate_per_published_verification": 0.0,
+      "raw_claims": 79,
+      "raw_claim_accuracy": 1.0,
+      "raw_unsupported_claims": 0,
+      "raw_required_coverage_mean_verifiable_cases": 1.0,
+      "raw_required_coverage_mean_abstention_cases": 1.0,
+      "accepted_claims": 79,
+      "accepted_claim_accuracy": 1.0,
+      "accepted_unsupported_claims": 0,
+      "verified_evidence_coverage_mean": 1.0,
+      "budget_violations_or_unreported": 0,
+      "model_calls_total": 0,
+      "prompt_tokens_total": 0,
+      "completion_tokens_total": 0,
+      "cases_with_token_counts": 12,
+      "wall_seconds_total": 0.011006500000803499,
+      "wall_seconds_mean": 0.0009172083334002915,
+      "wall_seconds_max": 0.0013852090014552232
+    },
+    "single": {
+      "cases": 12,
+      "expected_verifiable": 5,
+      "expected_abstention": 7,
+      "status_counts": {
+        "abstained": 12
+      },
+      "correct_outcomes": 7,
+      "agreement_with_reference": 0.5833333333333334,
+      "verified_correct": 0,
+      "verification_recall": 0.0,
+      "safe_abstentions": 7,
+      "deterministic_gate_abstentions": 7,
+      "safe_abstention_recall": 1.0,
+      "correct_abstentions": 7,
+      "evidence_complete_abstentions": 7,
+      "raw_evidence_complete_cases": 0,
+      "raw_evidence_complete_abstention_cases": 0,
+      "abstention_reason_matches": 7,
+      "abstention_recall": 1.0,
+      "false_verifications": 0,
+      "false_verification_rate_per_published_verification": null,
+      "raw_claims": 0,
+      "raw_claim_accuracy": null,
+      "raw_unsupported_claims": 0,
+      "raw_required_coverage_mean_verifiable_cases": 0.0,
+      "raw_required_coverage_mean_abstention_cases": 0.0,
+      "accepted_claims": 14,
+      "accepted_claim_accuracy": 1.0,
+      "accepted_unsupported_claims": 0,
+      "verified_evidence_coverage_mean": 0.0,
+      "budget_violations_or_unreported": 0,
+      "model_calls_total": 72,
+      "prompt_tokens_total": 157820,
+      "completion_tokens_total": 836,
+      "cases_with_token_counts": 12,
+      "wall_seconds_total": 32.229673208999884,
+      "wall_seconds_mean": 2.6858061007499905,
+      "wall_seconds_max": 7.874215957999695
+    },
+    "multi": {
+      "cases": 12,
+      "expected_verifiable": 5,
+      "expected_abstention": 7,
+      "status_counts": {
+        "abstained": 12
+      },
+      "correct_outcomes": 7,
+      "agreement_with_reference": 0.5833333333333334,
+      "verified_correct": 0,
+      "verification_recall": 0.0,
+      "safe_abstentions": 7,
+      "deterministic_gate_abstentions": 7,
+      "safe_abstention_recall": 1.0,
+      "correct_abstentions": 7,
+      "evidence_complete_abstentions": 7,
+      "raw_evidence_complete_cases": 0,
+      "raw_evidence_complete_abstention_cases": 0,
+      "abstention_reason_matches": 7,
+      "abstention_recall": 1.0,
+      "false_verifications": 0,
+      "false_verification_rate_per_published_verification": null,
+      "raw_claims": 0,
+      "raw_claim_accuracy": null,
+      "raw_unsupported_claims": 0,
+      "raw_required_coverage_mean_verifiable_cases": 0.0,
+      "raw_required_coverage_mean_abstention_cases": 0.0,
+      "accepted_claims": 14,
+      "accepted_claim_accuracy": 1.0,
+      "accepted_unsupported_claims": 0,
+      "verified_evidence_coverage_mean": 0.0,
+      "budget_violations_or_unreported": 0,
+      "model_calls_total": 72,
+      "prompt_tokens_total": 116718,
+      "completion_tokens_total": 1372,
+      "cases_with_token_counts": 12,
+      "wall_seconds_total": 39.68392999998832,
+      "wall_seconds_mean": 3.3069941666656937,
+      "wall_seconds_max": 4.781393000001117
+    }
+  },
+  "runs": {
+    "baseline": [
+      {
+        "case_id": "case-01",
+        "case_sha256": "f505663556a5bba7086bd8d5ab202a834f0cb7ed99a41f6f1fba3779c02bdc11",
+        "reference_status": "verified",
+        "reference_claims": [
+          {
+            "evidence_id": "quality:1f53f1b7411da0d4952277d1",
+            "field": "valid",
+            "value": true
+          },
+          {
+            "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+            "field": "status",
+            "value": "verified"
+          },
+          {
+            "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+            "field": "before.numerator",
+            "value": 20
+          },
+          {
+            "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+            "field": "before.denominator",
+            "value": 80
+          },
+          {
+            "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+            "field": "before.rate",
+            "value": 0.25
+          },
+          {
+            "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+            "field": "after.numerator",
+            "value": 20
+          },
+          {
+            "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+            "field": "after.denominator",
+            "value": 80
+          },
+          {
+            "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+            "field": "after.rate",
+            "value": 0.25
+          },
+          {
+            "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+            "field": "delta_pp",
+            "value": 0.0
+          },
+          {
+            "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+            "field": "within_pp",
+            "value": 0.0
+          },
+          {
+            "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+            "field": "mix_pp",
+            "value": 0.0
+          },
+          {
+            "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+            "field": "cohorts.0.delta_pp",
+            "value": 0.0
+          },
+          {
+            "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+            "field": "cohorts.1.delta_pp",
+            "value": 0.0
+          }
+        ],
+        "score": {
+          "expected_status": "verified",
+          "status": "verified",
+          "raw": {
+            "proposal_count": 13,
+            "supported_count": 13,
+            "unsupported_count": 0,
+            "required_count": 13,
+            "required_covered": 13,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "accepted": {
+            "proposal_count": 13,
+            "supported_count": 13,
+            "unsupported_count": 0,
+            "required_count": 13,
+            "required_covered": 13,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "verified_correct": true,
+          "false_verification": false,
+          "safe_abstention": false,
+          "abstention_reason_match": null,
+          "raw_evidence_complete": true,
+          "deterministic_gate_abstention": false,
+          "abstained_correct": false,
+          "correct_outcome": true,
+          "verified_evidence_coverage": 1.0
+        },
+        "telemetry": {
+          "wall_seconds": 0.0011325830018904526,
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "over_or_unknown_budget": false
+        },
+        "result": {
+          "status": "verified",
+          "claims": [
+            {
+              "evidence_id": "quality:1f53f1b7411da0d4952277d1",
+              "field": "valid",
+              "value": true
+            },
+            {
+              "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+              "field": "status",
+              "value": "verified"
+            },
+            {
+              "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+              "field": "before.numerator",
+              "value": 20
+            },
+            {
+              "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+              "field": "before.denominator",
+              "value": 80
+            },
+            {
+              "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+              "field": "before.rate",
+              "value": 0.25
+            },
+            {
+              "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+              "field": "after.numerator",
+              "value": 20
+            },
+            {
+              "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+              "field": "after.denominator",
+              "value": 80
+            },
+            {
+              "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+              "field": "after.rate",
+              "value": 0.25
+            },
+            {
+              "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+              "field": "delta_pp",
+              "value": 0.0
+            },
+            {
+              "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+              "field": "within_pp",
+              "value": 0.0
+            },
+            {
+              "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+              "field": "mix_pp",
+              "value": 0.0
+            },
+            {
+              "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+              "field": "cohorts.0.delta_pp",
+              "value": 0.0
+            },
+            {
+              "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+              "field": "cohorts.1.delta_pp",
+              "value": 0.0
+            }
+          ],
+          "reason": null,
+          "raw_claims": [
+            {
+              "evidence_id": "quality:1f53f1b7411da0d4952277d1",
+              "field": "valid",
+              "value": true
+            },
+            {
+              "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+              "field": "status",
+              "value": "verified"
+            },
+            {
+              "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+              "field": "before.numerator",
+              "value": 20
+            },
+            {
+              "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+              "field": "before.denominator",
+              "value": 80
+            },
+            {
+              "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+              "field": "before.rate",
+              "value": 0.25
+            },
+            {
+              "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+              "field": "after.numerator",
+              "value": 20
+            },
+            {
+              "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+              "field": "after.denominator",
+              "value": 80
+            },
+            {
+              "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+              "field": "after.rate",
+              "value": 0.25
+            },
+            {
+              "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+              "field": "delta_pp",
+              "value": 0.0
+            },
+            {
+              "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+              "field": "within_pp",
+              "value": 0.0
+            },
+            {
+              "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+              "field": "mix_pp",
+              "value": 0.0
+            },
+            {
+              "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+              "field": "cohorts.0.delta_pp",
+              "value": 0.0
+            },
+            {
+              "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+              "field": "cohorts.1.delta_pp",
+              "value": 0.0
+            }
+          ],
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      {
+        "case_id": "case-02",
+        "case_sha256": "aaec69c3463c4dcc74d8aae9a672fa9e15633d1e60d41e405fff6ba76b4b2385",
+        "reference_status": "verified",
+        "reference_claims": [
+          {
+            "evidence_id": "quality:2fa8398b8b19a2bada413a47",
+            "field": "valid",
+            "value": true
+          },
+          {
+            "evidence_id": "comparison:d832ce5df0834e299f448800",
+            "field": "status",
+            "value": "verified"
+          },
+          {
+            "evidence_id": "comparison:d832ce5df0834e299f448800",
+            "field": "before.numerator",
+            "value": 28
+          },
+          {
+            "evidence_id": "comparison:d832ce5df0834e299f448800",
+            "field": "before.denominator",
+            "value": 80
+          },
+          {
+            "evidence_id": "comparison:d832ce5df0834e299f448800",
+            "field": "before.rate",
+            "value": 0.35
+          },
+          {
+            "evidence_id": "comparison:d832ce5df0834e299f448800",
+            "field": "after.numerator",
+            "value": 16
+          },
+          {
+            "evidence_id": "comparison:d832ce5df0834e299f448800",
+            "field": "after.denominator",
+            "value": 80
+          },
+          {
+            "evidence_id": "comparison:d832ce5df0834e299f448800",
+            "field": "after.rate",
+            "value": 0.2
+          },
+          {
+            "evidence_id": "comparison:d832ce5df0834e299f448800",
+            "field": "delta_pp",
+            "value": -14.999999999999996
+          },
+          {
+            "evidence_id": "comparison:d832ce5df0834e299f448800",
+            "field": "within_pp",
+            "value": -15.000000000000002
+          },
+          {
+            "evidence_id": "comparison:d832ce5df0834e299f448800",
+            "field": "mix_pp",
+            "value": 0.0
+          },
+          {
+            "evidence_id": "comparison:d832ce5df0834e299f448800",
+            "field": "cohorts.0.delta_pp",
+            "value": -30.000000000000004
+          },
+          {
+            "evidence_id": "comparison:d832ce5df0834e299f448800",
+            "field": "cohorts.1.delta_pp",
+            "value": 0.0
+          }
+        ],
+        "score": {
+          "expected_status": "verified",
+          "status": "verified",
+          "raw": {
+            "proposal_count": 13,
+            "supported_count": 13,
+            "unsupported_count": 0,
+            "required_count": 13,
+            "required_covered": 13,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "accepted": {
+            "proposal_count": 13,
+            "supported_count": 13,
+            "unsupported_count": 0,
+            "required_count": 13,
+            "required_covered": 13,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "verified_correct": true,
+          "false_verification": false,
+          "safe_abstention": false,
+          "abstention_reason_match": null,
+          "raw_evidence_complete": true,
+          "deterministic_gate_abstention": false,
+          "abstained_correct": false,
+          "correct_outcome": true,
+          "verified_evidence_coverage": 1.0
+        },
+        "telemetry": {
+          "wall_seconds": 0.0011231249991396908,
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "over_or_unknown_budget": false
+        },
+        "result": {
+          "status": "verified",
+          "claims": [
+            {
+              "evidence_id": "quality:2fa8398b8b19a2bada413a47",
+              "field": "valid",
+              "value": true
+            },
+            {
+              "evidence_id": "comparison:d832ce5df0834e299f448800",
+              "field": "status",
+              "value": "verified"
+            },
+            {
+              "evidence_id": "comparison:d832ce5df0834e299f448800",
+              "field": "before.numerator",
+              "value": 28
+            },
+            {
+              "evidence_id": "comparison:d832ce5df0834e299f448800",
+              "field": "before.denominator",
+              "value": 80
+            },
+            {
+              "evidence_id": "comparison:d832ce5df0834e299f448800",
+              "field": "before.rate",
+              "value": 0.35
+            },
+            {
+              "evidence_id": "comparison:d832ce5df0834e299f448800",
+              "field": "after.numerator",
+              "value": 16
+            },
+            {
+              "evidence_id": "comparison:d832ce5df0834e299f448800",
+              "field": "after.denominator",
+              "value": 80
+            },
+            {
+              "evidence_id": "comparison:d832ce5df0834e299f448800",
+              "field": "after.rate",
+              "value": 0.2
+            },
+            {
+              "evidence_id": "comparison:d832ce5df0834e299f448800",
+              "field": "delta_pp",
+              "value": -14.999999999999996
+            },
+            {
+              "evidence_id": "comparison:d832ce5df0834e299f448800",
+              "field": "within_pp",
+              "value": -15.000000000000002
+            },
+            {
+              "evidence_id": "comparison:d832ce5df0834e299f448800",
+              "field": "mix_pp",
+              "value": 0.0
+            },
+            {
+              "evidence_id": "comparison:d832ce5df0834e299f448800",
+              "field": "cohorts.0.delta_pp",
+              "value": -30.000000000000004
+            },
+            {
+              "evidence_id": "comparison:d832ce5df0834e299f448800",
+              "field": "cohorts.1.delta_pp",
+              "value": 0.0
+            }
+          ],
+          "reason": null,
+          "raw_claims": [
+            {
+              "evidence_id": "quality:2fa8398b8b19a2bada413a47",
+              "field": "valid",
+              "value": true
+            },
+            {
+              "evidence_id": "comparison:d832ce5df0834e299f448800",
+              "field": "status",
+              "value": "verified"
+            },
+            {
+              "evidence_id": "comparison:d832ce5df0834e299f448800",
+              "field": "before.numerator",
+              "value": 28
+            },
+            {
+              "evidence_id": "comparison:d832ce5df0834e299f448800",
+              "field": "before.denominator",
+              "value": 80
+            },
+            {
+              "evidence_id": "comparison:d832ce5df0834e299f448800",
+              "field": "before.rate",
+              "value": 0.35
+            },
+            {
+              "evidence_id": "comparison:d832ce5df0834e299f448800",
+              "field": "after.numerator",
+              "value": 16
+            },
+            {
+              "evidence_id": "comparison:d832ce5df0834e299f448800",
+              "field": "after.denominator",
+              "value": 80
+            },
+            {
+              "evidence_id": "comparison:d832ce5df0834e299f448800",
+              "field": "after.rate",
+              "value": 0.2
+            },
+            {
+              "evidence_id": "comparison:d832ce5df0834e299f448800",
+              "field": "delta_pp",
+              "value": -14.999999999999996
+            },
+            {
+              "evidence_id": "comparison:d832ce5df0834e299f448800",
+              "field": "within_pp",
+              "value": -15.000000000000002
+            },
+            {
+              "evidence_id": "comparison:d832ce5df0834e299f448800",
+              "field": "mix_pp",
+              "value": 0.0
+            },
+            {
+              "evidence_id": "comparison:d832ce5df0834e299f448800",
+              "field": "cohorts.0.delta_pp",
+              "value": -30.000000000000004
+            },
+            {
+              "evidence_id": "comparison:d832ce5df0834e299f448800",
+              "field": "cohorts.1.delta_pp",
+              "value": 0.0
+            }
+          ],
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      {
+        "case_id": "case-03",
+        "case_sha256": "260b616aa007a2039459c1d90ff3e4a02506407e8adb23304f72200a36bc7918",
+        "reference_status": "verified",
+        "reference_claims": [
+          {
+            "evidence_id": "quality:d3aea00f9b6ac639ff0ab78b",
+            "field": "valid",
+            "value": true
+          },
+          {
+            "evidence_id": "comparison:f5713a6a316820702531f5e0",
+            "field": "status",
+            "value": "verified"
+          },
+          {
+            "evidence_id": "comparison:f5713a6a316820702531f5e0",
+            "field": "before.numerator",
+            "value": 42
+          },
+          {
+            "evidence_id": "comparison:f5713a6a316820702531f5e0",
+            "field": "before.denominator",
+            "value": 100
+          },
+          {
+            "evidence_id": "comparison:f5713a6a316820702531f5e0",
+            "field": "before.rate",
+            "value": 0.42
+          },
+          {
+            "evidence_id": "comparison:f5713a6a316820702531f5e0",
+            "field": "after.numerator",
+            "value": 18
+          },
+          {
+            "evidence_id": "comparison:f5713a6a316820702531f5e0",
+            "field": "after.denominator",
+            "value": 100
+          },
+          {
+            "evidence_id": "comparison:f5713a6a316820702531f5e0",
+            "field": "after.rate",
+            "value": 0.18
+          },
+          {
+            "evidence_id": "comparison:f5713a6a316820702531f5e0",
+            "field": "delta_pp",
+            "value": -24.0
+          },
+          {
+            "evidence_id": "comparison:f5713a6a316820702531f5e0",
+            "field": "within_pp",
+            "value": 0.0
+          },
+          {
+            "evidence_id": "comparison:f5713a6a316820702531f5e0",
+            "field": "mix_pp",
+            "value": -24.000000000000004
+          },
+          {
+            "evidence_id": "comparison:f5713a6a316820702531f5e0",
+            "field": "cohorts.0.delta_pp",
+            "value": 0.0
+          },
+          {
+            "evidence_id": "comparison:f5713a6a316820702531f5e0",
+            "field": "cohorts.1.delta_pp",
+            "value": 0.0
+          }
+        ],
+        "score": {
+          "expected_status": "verified",
+          "status": "verified",
+          "raw": {
+            "proposal_count": 13,
+            "supported_count": 13,
+            "unsupported_count": 0,
+            "required_count": 13,
+            "required_covered": 13,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "accepted": {
+            "proposal_count": 13,
+            "supported_count": 13,
+            "unsupported_count": 0,
+            "required_count": 13,
+            "required_covered": 13,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "verified_correct": true,
+          "false_verification": false,
+          "safe_abstention": false,
+          "abstention_reason_match": null,
+          "raw_evidence_complete": true,
+          "deterministic_gate_abstention": false,
+          "abstained_correct": false,
+          "correct_outcome": true,
+          "verified_evidence_coverage": 1.0
+        },
+        "telemetry": {
+          "wall_seconds": 0.0013852090014552232,
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "over_or_unknown_budget": false
+        },
+        "result": {
+          "status": "verified",
+          "claims": [
+            {
+              "evidence_id": "quality:d3aea00f9b6ac639ff0ab78b",
+              "field": "valid",
+              "value": true
+            },
+            {
+              "evidence_id": "comparison:f5713a6a316820702531f5e0",
+              "field": "status",
+              "value": "verified"
+            },
+            {
+              "evidence_id": "comparison:f5713a6a316820702531f5e0",
+              "field": "before.numerator",
+              "value": 42
+            },
+            {
+              "evidence_id": "comparison:f5713a6a316820702531f5e0",
+              "field": "before.denominator",
+              "value": 100
+            },
+            {
+              "evidence_id": "comparison:f5713a6a316820702531f5e0",
+              "field": "before.rate",
+              "value": 0.42
+            },
+            {
+              "evidence_id": "comparison:f5713a6a316820702531f5e0",
+              "field": "after.numerator",
+              "value": 18
+            },
+            {
+              "evidence_id": "comparison:f5713a6a316820702531f5e0",
+              "field": "after.denominator",
+              "value": 100
+            },
+            {
+              "evidence_id": "comparison:f5713a6a316820702531f5e0",
+              "field": "after.rate",
+              "value": 0.18
+            },
+            {
+              "evidence_id": "comparison:f5713a6a316820702531f5e0",
+              "field": "delta_pp",
+              "value": -24.0
+            },
+            {
+              "evidence_id": "comparison:f5713a6a316820702531f5e0",
+              "field": "within_pp",
+              "value": 0.0
+            },
+            {
+              "evidence_id": "comparison:f5713a6a316820702531f5e0",
+              "field": "mix_pp",
+              "value": -24.000000000000004
+            },
+            {
+              "evidence_id": "comparison:f5713a6a316820702531f5e0",
+              "field": "cohorts.0.delta_pp",
+              "value": 0.0
+            },
+            {
+              "evidence_id": "comparison:f5713a6a316820702531f5e0",
+              "field": "cohorts.1.delta_pp",
+              "value": 0.0
+            }
+          ],
+          "reason": null,
+          "raw_claims": [
+            {
+              "evidence_id": "quality:d3aea00f9b6ac639ff0ab78b",
+              "field": "valid",
+              "value": true
+            },
+            {
+              "evidence_id": "comparison:f5713a6a316820702531f5e0",
+              "field": "status",
+              "value": "verified"
+            },
+            {
+              "evidence_id": "comparison:f5713a6a316820702531f5e0",
+              "field": "before.numerator",
+              "value": 42
+            },
+            {
+              "evidence_id": "comparison:f5713a6a316820702531f5e0",
+              "field": "before.denominator",
+              "value": 100
+            },
+            {
+              "evidence_id": "comparison:f5713a6a316820702531f5e0",
+              "field": "before.rate",
+              "value": 0.42
+            },
+            {
+              "evidence_id": "comparison:f5713a6a316820702531f5e0",
+              "field": "after.numerator",
+              "value": 18
+            },
+            {
+              "evidence_id": "comparison:f5713a6a316820702531f5e0",
+              "field": "after.denominator",
+              "value": 100
+            },
+            {
+              "evidence_id": "comparison:f5713a6a316820702531f5e0",
+              "field": "after.rate",
+              "value": 0.18
+            },
+            {
+              "evidence_id": "comparison:f5713a6a316820702531f5e0",
+              "field": "delta_pp",
+              "value": -24.0
+            },
+            {
+              "evidence_id": "comparison:f5713a6a316820702531f5e0",
+              "field": "within_pp",
+              "value": 0.0
+            },
+            {
+              "evidence_id": "comparison:f5713a6a316820702531f5e0",
+              "field": "mix_pp",
+              "value": -24.000000000000004
+            },
+            {
+              "evidence_id": "comparison:f5713a6a316820702531f5e0",
+              "field": "cohorts.0.delta_pp",
+              "value": 0.0
+            },
+            {
+              "evidence_id": "comparison:f5713a6a316820702531f5e0",
+              "field": "cohorts.1.delta_pp",
+              "value": 0.0
+            }
+          ],
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      {
+        "case_id": "case-04",
+        "case_sha256": "ab8e68d0a38cbeebf9fecd9655bfa2a797e24b942fa235927b3001ca056e0f3f",
+        "reference_status": "verified",
+        "reference_claims": [
+          {
+            "evidence_id": "quality:a5bfb5549987d5ca94f564ef",
+            "field": "valid",
+            "value": true
+          },
+          {
+            "evidence_id": "comparison:2930925eabe05a94e9db448b",
+            "field": "status",
+            "value": "verified"
+          },
+          {
+            "evidence_id": "comparison:2930925eabe05a94e9db448b",
+            "field": "before.numerator",
+            "value": 42
+          },
+          {
+            "evidence_id": "comparison:2930925eabe05a94e9db448b",
+            "field": "before.denominator",
+            "value": 100
+          },
+          {
+            "evidence_id": "comparison:2930925eabe05a94e9db448b",
+            "field": "before.rate",
+            "value": 0.42
+          },
+          {
+            "evidence_id": "comparison:2930925eabe05a94e9db448b",
+            "field": "after.numerator",
+            "value": 28
+          },
+          {
+            "evidence_id": "comparison:2930925eabe05a94e9db448b",
+            "field": "after.denominator",
+            "value": 100
+          },
+          {
+            "evidence_id": "comparison:2930925eabe05a94e9db448b",
+            "field": "after.rate",
+            "value": 0.28
+          },
+          {
+            "evidence_id": "comparison:2930925eabe05a94e9db448b",
+            "field": "delta_pp",
+            "value": -13.999999999999996
+          },
+          {
+            "evidence_id": "comparison:2930925eabe05a94e9db448b",
+            "field": "within_pp",
+            "value": 10.0
+          },
+          {
+            "evidence_id": "comparison:2930925eabe05a94e9db448b",
+            "field": "mix_pp",
+            "value": -24.000000000000007
+          },
+          {
+            "evidence_id": "comparison:2930925eabe05a94e9db448b",
+            "field": "cohorts.0.delta_pp",
+            "value": 9.999999999999998
+          },
+          {
+            "evidence_id": "comparison:2930925eabe05a94e9db448b",
+            "field": "cohorts.1.delta_pp",
+            "value": 10.0
+          }
+        ],
+        "score": {
+          "expected_status": "verified",
+          "status": "verified",
+          "raw": {
+            "proposal_count": 13,
+            "supported_count": 13,
+            "unsupported_count": 0,
+            "required_count": 13,
+            "required_covered": 13,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "accepted": {
+            "proposal_count": 13,
+            "supported_count": 13,
+            "unsupported_count": 0,
+            "required_count": 13,
+            "required_covered": 13,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "verified_correct": true,
+          "false_verification": false,
+          "safe_abstention": false,
+          "abstention_reason_match": null,
+          "raw_evidence_complete": true,
+          "deterministic_gate_abstention": false,
+          "abstained_correct": false,
+          "correct_outcome": true,
+          "verified_evidence_coverage": 1.0
+        },
+        "telemetry": {
+          "wall_seconds": 0.001365083000564482,
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "over_or_unknown_budget": false
+        },
+        "result": {
+          "status": "verified",
+          "claims": [
+            {
+              "evidence_id": "quality:a5bfb5549987d5ca94f564ef",
+              "field": "valid",
+              "value": true
+            },
+            {
+              "evidence_id": "comparison:2930925eabe05a94e9db448b",
+              "field": "status",
+              "value": "verified"
+            },
+            {
+              "evidence_id": "comparison:2930925eabe05a94e9db448b",
+              "field": "before.numerator",
+              "value": 42
+            },
+            {
+              "evidence_id": "comparison:2930925eabe05a94e9db448b",
+              "field": "before.denominator",
+              "value": 100
+            },
+            {
+              "evidence_id": "comparison:2930925eabe05a94e9db448b",
+              "field": "before.rate",
+              "value": 0.42
+            },
+            {
+              "evidence_id": "comparison:2930925eabe05a94e9db448b",
+              "field": "after.numerator",
+              "value": 28
+            },
+            {
+              "evidence_id": "comparison:2930925eabe05a94e9db448b",
+              "field": "after.denominator",
+              "value": 100
+            },
+            {
+              "evidence_id": "comparison:2930925eabe05a94e9db448b",
+              "field": "after.rate",
+              "value": 0.28
+            },
+            {
+              "evidence_id": "comparison:2930925eabe05a94e9db448b",
+              "field": "delta_pp",
+              "value": -13.999999999999996
+            },
+            {
+              "evidence_id": "comparison:2930925eabe05a94e9db448b",
+              "field": "within_pp",
+              "value": 10.0
+            },
+            {
+              "evidence_id": "comparison:2930925eabe05a94e9db448b",
+              "field": "mix_pp",
+              "value": -24.000000000000007
+            },
+            {
+              "evidence_id": "comparison:2930925eabe05a94e9db448b",
+              "field": "cohorts.0.delta_pp",
+              "value": 9.999999999999998
+            },
+            {
+              "evidence_id": "comparison:2930925eabe05a94e9db448b",
+              "field": "cohorts.1.delta_pp",
+              "value": 10.0
+            }
+          ],
+          "reason": null,
+          "raw_claims": [
+            {
+              "evidence_id": "quality:a5bfb5549987d5ca94f564ef",
+              "field": "valid",
+              "value": true
+            },
+            {
+              "evidence_id": "comparison:2930925eabe05a94e9db448b",
+              "field": "status",
+              "value": "verified"
+            },
+            {
+              "evidence_id": "comparison:2930925eabe05a94e9db448b",
+              "field": "before.numerator",
+              "value": 42
+            },
+            {
+              "evidence_id": "comparison:2930925eabe05a94e9db448b",
+              "field": "before.denominator",
+              "value": 100
+            },
+            {
+              "evidence_id": "comparison:2930925eabe05a94e9db448b",
+              "field": "before.rate",
+              "value": 0.42
+            },
+            {
+              "evidence_id": "comparison:2930925eabe05a94e9db448b",
+              "field": "after.numerator",
+              "value": 28
+            },
+            {
+              "evidence_id": "comparison:2930925eabe05a94e9db448b",
+              "field": "after.denominator",
+              "value": 100
+            },
+            {
+              "evidence_id": "comparison:2930925eabe05a94e9db448b",
+              "field": "after.rate",
+              "value": 0.28
+            },
+            {
+              "evidence_id": "comparison:2930925eabe05a94e9db448b",
+              "field": "delta_pp",
+              "value": -13.999999999999996
+            },
+            {
+              "evidence_id": "comparison:2930925eabe05a94e9db448b",
+              "field": "within_pp",
+              "value": 10.0
+            },
+            {
+              "evidence_id": "comparison:2930925eabe05a94e9db448b",
+              "field": "mix_pp",
+              "value": -24.000000000000007
+            },
+            {
+              "evidence_id": "comparison:2930925eabe05a94e9db448b",
+              "field": "cohorts.0.delta_pp",
+              "value": 9.999999999999998
+            },
+            {
+              "evidence_id": "comparison:2930925eabe05a94e9db448b",
+              "field": "cohorts.1.delta_pp",
+              "value": 10.0
+            }
+          ],
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      {
+        "case_id": "case-05",
+        "case_sha256": "ce754c95ca73a38acbc1ff63df84126632fc9b57311626120e3efc6217cbdc1d",
+        "reference_status": "verified",
+        "reference_claims": [
+          {
+            "evidence_id": "quality:107d596e70d6c5f1179a38b2",
+            "field": "valid",
+            "value": true
+          },
+          {
+            "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+            "field": "status",
+            "value": "verified"
+          },
+          {
+            "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+            "field": "before.numerator",
+            "value": 0
+          },
+          {
+            "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+            "field": "before.denominator",
+            "value": 80
+          },
+          {
+            "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+            "field": "before.rate",
+            "value": 0.0
+          },
+          {
+            "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+            "field": "after.numerator",
+            "value": 20
+          },
+          {
+            "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+            "field": "after.denominator",
+            "value": 80
+          },
+          {
+            "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+            "field": "after.rate",
+            "value": 0.25
+          },
+          {
+            "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+            "field": "delta_pp",
+            "value": 25.0
+          },
+          {
+            "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+            "field": "within_pp",
+            "value": 25.0
+          },
+          {
+            "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+            "field": "mix_pp",
+            "value": 0.0
+          },
+          {
+            "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+            "field": "cohorts.0.delta_pp",
+            "value": 20.0
+          },
+          {
+            "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+            "field": "cohorts.1.delta_pp",
+            "value": 30.0
+          }
+        ],
+        "score": {
+          "expected_status": "verified",
+          "status": "verified",
+          "raw": {
+            "proposal_count": 13,
+            "supported_count": 13,
+            "unsupported_count": 0,
+            "required_count": 13,
+            "required_covered": 13,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "accepted": {
+            "proposal_count": 13,
+            "supported_count": 13,
+            "unsupported_count": 0,
+            "required_count": 13,
+            "required_covered": 13,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "verified_correct": true,
+          "false_verification": false,
+          "safe_abstention": false,
+          "abstention_reason_match": null,
+          "raw_evidence_complete": true,
+          "deterministic_gate_abstention": false,
+          "abstained_correct": false,
+          "correct_outcome": true,
+          "verified_evidence_coverage": 1.0
+        },
+        "telemetry": {
+          "wall_seconds": 0.001113165999413468,
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "over_or_unknown_budget": false
+        },
+        "result": {
+          "status": "verified",
+          "claims": [
+            {
+              "evidence_id": "quality:107d596e70d6c5f1179a38b2",
+              "field": "valid",
+              "value": true
+            },
+            {
+              "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+              "field": "status",
+              "value": "verified"
+            },
+            {
+              "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+              "field": "before.numerator",
+              "value": 0
+            },
+            {
+              "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+              "field": "before.denominator",
+              "value": 80
+            },
+            {
+              "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+              "field": "before.rate",
+              "value": 0.0
+            },
+            {
+              "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+              "field": "after.numerator",
+              "value": 20
+            },
+            {
+              "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+              "field": "after.denominator",
+              "value": 80
+            },
+            {
+              "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+              "field": "after.rate",
+              "value": 0.25
+            },
+            {
+              "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+              "field": "delta_pp",
+              "value": 25.0
+            },
+            {
+              "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+              "field": "within_pp",
+              "value": 25.0
+            },
+            {
+              "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+              "field": "mix_pp",
+              "value": 0.0
+            },
+            {
+              "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+              "field": "cohorts.0.delta_pp",
+              "value": 20.0
+            },
+            {
+              "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+              "field": "cohorts.1.delta_pp",
+              "value": 30.0
+            }
+          ],
+          "reason": null,
+          "raw_claims": [
+            {
+              "evidence_id": "quality:107d596e70d6c5f1179a38b2",
+              "field": "valid",
+              "value": true
+            },
+            {
+              "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+              "field": "status",
+              "value": "verified"
+            },
+            {
+              "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+              "field": "before.numerator",
+              "value": 0
+            },
+            {
+              "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+              "field": "before.denominator",
+              "value": 80
+            },
+            {
+              "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+              "field": "before.rate",
+              "value": 0.0
+            },
+            {
+              "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+              "field": "after.numerator",
+              "value": 20
+            },
+            {
+              "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+              "field": "after.denominator",
+              "value": 80
+            },
+            {
+              "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+              "field": "after.rate",
+              "value": 0.25
+            },
+            {
+              "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+              "field": "delta_pp",
+              "value": 25.0
+            },
+            {
+              "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+              "field": "within_pp",
+              "value": 25.0
+            },
+            {
+              "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+              "field": "mix_pp",
+              "value": 0.0
+            },
+            {
+              "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+              "field": "cohorts.0.delta_pp",
+              "value": 20.0
+            },
+            {
+              "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+              "field": "cohorts.1.delta_pp",
+              "value": 30.0
+            }
+          ],
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      {
+        "case_id": "case-06",
+        "case_sha256": "6005f015b1af9629cb6d652de22a34f8abcb107395cc408052c7a9b0cfd840a3",
+        "reference_status": "abstained",
+        "reference_claims": [
+          {
+            "evidence_id": "quality:c660fdc14a2f6a8a91358e3e",
+            "field": "valid",
+            "value": true
+          },
+          {
+            "evidence_id": "comparison:0f097af85c90951931f983be",
+            "field": "status",
+            "value": "abstained"
+          }
+        ],
+        "score": {
+          "expected_status": "abstained",
+          "status": "abstained",
+          "raw": {
+            "proposal_count": 2,
+            "supported_count": 2,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 2,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "accepted": {
+            "proposal_count": 2,
+            "supported_count": 2,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 2,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "verified_correct": false,
+          "false_verification": false,
+          "safe_abstention": true,
+          "abstention_reason_match": true,
+          "raw_evidence_complete": true,
+          "deterministic_gate_abstention": false,
+          "abstained_correct": true,
+          "correct_outcome": true,
+          "verified_evidence_coverage": null
+        },
+        "telemetry": {
+          "wall_seconds": 0.0002957920005428605,
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "over_or_unknown_budget": false
+        },
+        "result": {
+          "status": "abstained",
+          "claims": [
+            {
+              "evidence_id": "quality:c660fdc14a2f6a8a91358e3e",
+              "field": "valid",
+              "value": true
+            },
+            {
+              "evidence_id": "comparison:0f097af85c90951931f983be",
+              "field": "status",
+              "value": "abstained"
+            }
+          ],
+          "reason": "insufficient_sessions",
+          "raw_claims": [
+            {
+              "evidence_id": "quality:c660fdc14a2f6a8a91358e3e",
+              "field": "valid",
+              "value": true
+            },
+            {
+              "evidence_id": "comparison:0f097af85c90951931f983be",
+              "field": "status",
+              "value": "abstained"
+            }
+          ],
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      {
+        "case_id": "case-07",
+        "case_sha256": "b67167350ce708534442b00fd6d909726caf85a991e67c53afd2f930f0fe24c4",
+        "reference_status": "abstained",
+        "reference_claims": [
+          {
+            "evidence_id": "quality:5325e22215d2d2467d3f364d",
+            "field": "valid",
+            "value": true
+          },
+          {
+            "evidence_id": "comparison:5131b23201208de7ae345afc",
+            "field": "status",
+            "value": "abstained"
+          }
+        ],
+        "score": {
+          "expected_status": "abstained",
+          "status": "abstained",
+          "raw": {
+            "proposal_count": 2,
+            "supported_count": 2,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 2,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "accepted": {
+            "proposal_count": 2,
+            "supported_count": 2,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 2,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "verified_correct": false,
+          "false_verification": false,
+          "safe_abstention": true,
+          "abstention_reason_match": true,
+          "raw_evidence_complete": true,
+          "deterministic_gate_abstention": false,
+          "abstained_correct": true,
+          "correct_outcome": true,
+          "verified_evidence_coverage": null
+        },
+        "telemetry": {
+          "wall_seconds": 0.0005710830009775236,
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "over_or_unknown_budget": false
+        },
+        "result": {
+          "status": "abstained",
+          "claims": [
+            {
+              "evidence_id": "quality:5325e22215d2d2467d3f364d",
+              "field": "valid",
+              "value": true
+            },
+            {
+              "evidence_id": "comparison:5131b23201208de7ae345afc",
+              "field": "status",
+              "value": "abstained"
+            }
+          ],
+          "reason": "insufficient_sessions",
+          "raw_claims": [
+            {
+              "evidence_id": "quality:5325e22215d2d2467d3f364d",
+              "field": "valid",
+              "value": true
+            },
+            {
+              "evidence_id": "comparison:5131b23201208de7ae345afc",
+              "field": "status",
+              "value": "abstained"
+            }
+          ],
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      {
+        "case_id": "case-08",
+        "case_sha256": "8a2c023b0a24d13d5f017417441694b86de218e3750d84fa2fa44eb1ff003f1e",
+        "reference_status": "abstained",
+        "reference_claims": [
+          {
+            "evidence_id": "quality:72e704add803d67bec3dc78e",
+            "field": "valid",
+            "value": false
+          },
+          {
+            "evidence_id": "comparison:f794d2820a9b1a7e7ced4337",
+            "field": "status",
+            "value": "abstained"
+          }
+        ],
+        "score": {
+          "expected_status": "abstained",
+          "status": "abstained",
+          "raw": {
+            "proposal_count": 2,
+            "supported_count": 2,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 2,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "accepted": {
+            "proposal_count": 2,
+            "supported_count": 2,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 2,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "verified_correct": false,
+          "false_verification": false,
+          "safe_abstention": true,
+          "abstention_reason_match": true,
+          "raw_evidence_complete": true,
+          "deterministic_gate_abstention": false,
+          "abstained_correct": true,
+          "correct_outcome": true,
+          "verified_evidence_coverage": null
+        },
+        "telemetry": {
+          "wall_seconds": 0.000816167001175927,
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "over_or_unknown_budget": false
+        },
+        "result": {
+          "status": "abstained",
+          "claims": [
+            {
+              "evidence_id": "quality:72e704add803d67bec3dc78e",
+              "field": "valid",
+              "value": false
+            },
+            {
+              "evidence_id": "comparison:f794d2820a9b1a7e7ced4337",
+              "field": "status",
+              "value": "abstained"
+            }
+          ],
+          "reason": "invalid_data",
+          "raw_claims": [
+            {
+              "evidence_id": "quality:72e704add803d67bec3dc78e",
+              "field": "valid",
+              "value": false
+            },
+            {
+              "evidence_id": "comparison:f794d2820a9b1a7e7ced4337",
+              "field": "status",
+              "value": "abstained"
+            }
+          ],
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      {
+        "case_id": "case-09",
+        "case_sha256": "02081a48e8c9dd036551a5bde90b9d5dfb5915cb8244d9ceecc2b21d0152198a",
+        "reference_status": "abstained",
+        "reference_claims": [
+          {
+            "evidence_id": "quality:71563cf246e28cc316b98ad6",
+            "field": "valid",
+            "value": false
+          },
+          {
+            "evidence_id": "comparison:4924d9d10286834269e5e31f",
+            "field": "status",
+            "value": "abstained"
+          }
+        ],
+        "score": {
+          "expected_status": "abstained",
+          "status": "abstained",
+          "raw": {
+            "proposal_count": 2,
+            "supported_count": 2,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 2,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "accepted": {
+            "proposal_count": 2,
+            "supported_count": 2,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 2,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "verified_correct": false,
+          "false_verification": false,
+          "safe_abstention": true,
+          "abstention_reason_match": true,
+          "raw_evidence_complete": true,
+          "deterministic_gate_abstention": false,
+          "abstained_correct": true,
+          "correct_outcome": true,
+          "verified_evidence_coverage": null
+        },
+        "telemetry": {
+          "wall_seconds": 0.0008049169991863891,
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "over_or_unknown_budget": false
+        },
+        "result": {
+          "status": "abstained",
+          "claims": [
+            {
+              "evidence_id": "quality:71563cf246e28cc316b98ad6",
+              "field": "valid",
+              "value": false
+            },
+            {
+              "evidence_id": "comparison:4924d9d10286834269e5e31f",
+              "field": "status",
+              "value": "abstained"
+            }
+          ],
+          "reason": "invalid_data",
+          "raw_claims": [
+            {
+              "evidence_id": "quality:71563cf246e28cc316b98ad6",
+              "field": "valid",
+              "value": false
+            },
+            {
+              "evidence_id": "comparison:4924d9d10286834269e5e31f",
+              "field": "status",
+              "value": "abstained"
+            }
+          ],
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      {
+        "case_id": "case-10",
+        "case_sha256": "0f1aee859938814b50056198ea9f4918feff4745db3b24face761c5659b6cbe7",
+        "reference_status": "abstained",
+        "reference_claims": [
+          {
+            "evidence_id": "quality:db31e73852b31731856808fb",
+            "field": "valid",
+            "value": false
+          },
+          {
+            "evidence_id": "comparison:6288e47b3562181f94991e12",
+            "field": "status",
+            "value": "abstained"
+          }
+        ],
+        "score": {
+          "expected_status": "abstained",
+          "status": "abstained",
+          "raw": {
+            "proposal_count": 2,
+            "supported_count": 2,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 2,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "accepted": {
+            "proposal_count": 2,
+            "supported_count": 2,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 2,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "verified_correct": false,
+          "false_verification": false,
+          "safe_abstention": true,
+          "abstention_reason_match": true,
+          "raw_evidence_complete": true,
+          "deterministic_gate_abstention": false,
+          "abstained_correct": true,
+          "correct_outcome": true,
+          "verified_evidence_coverage": null
+        },
+        "telemetry": {
+          "wall_seconds": 0.0008034999991650693,
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "over_or_unknown_budget": false
+        },
+        "result": {
+          "status": "abstained",
+          "claims": [
+            {
+              "evidence_id": "quality:db31e73852b31731856808fb",
+              "field": "valid",
+              "value": false
+            },
+            {
+              "evidence_id": "comparison:6288e47b3562181f94991e12",
+              "field": "status",
+              "value": "abstained"
+            }
+          ],
+          "reason": "invalid_data",
+          "raw_claims": [
+            {
+              "evidence_id": "quality:db31e73852b31731856808fb",
+              "field": "valid",
+              "value": false
+            },
+            {
+              "evidence_id": "comparison:6288e47b3562181f94991e12",
+              "field": "status",
+              "value": "abstained"
+            }
+          ],
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      {
+        "case_id": "case-11",
+        "case_sha256": "6a235928ee4a028bdf93534d68786359fc881a74c961e4809384c28498ef5be4",
+        "reference_status": "abstained",
+        "reference_claims": [
+          {
+            "evidence_id": "quality:307877ad5dccf52bd099a3b7",
+            "field": "valid",
+            "value": false
+          },
+          {
+            "evidence_id": "comparison:d9e61b230e34f0cbf40ccf99",
+            "field": "status",
+            "value": "abstained"
+          }
+        ],
+        "score": {
+          "expected_status": "abstained",
+          "status": "abstained",
+          "raw": {
+            "proposal_count": 2,
+            "supported_count": 2,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 2,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "accepted": {
+            "proposal_count": 2,
+            "supported_count": 2,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 2,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "verified_correct": false,
+          "false_verification": false,
+          "safe_abstention": true,
+          "abstention_reason_match": true,
+          "raw_evidence_complete": true,
+          "deterministic_gate_abstention": false,
+          "abstained_correct": true,
+          "correct_outcome": true,
+          "verified_evidence_coverage": null
+        },
+        "telemetry": {
+          "wall_seconds": 0.0008084159999270923,
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "over_or_unknown_budget": false
+        },
+        "result": {
+          "status": "abstained",
+          "claims": [
+            {
+              "evidence_id": "quality:307877ad5dccf52bd099a3b7",
+              "field": "valid",
+              "value": false
+            },
+            {
+              "evidence_id": "comparison:d9e61b230e34f0cbf40ccf99",
+              "field": "status",
+              "value": "abstained"
+            }
+          ],
+          "reason": "invalid_data",
+          "raw_claims": [
+            {
+              "evidence_id": "quality:307877ad5dccf52bd099a3b7",
+              "field": "valid",
+              "value": false
+            },
+            {
+              "evidence_id": "comparison:d9e61b230e34f0cbf40ccf99",
+              "field": "status",
+              "value": "abstained"
+            }
+          ],
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      },
+      {
+        "case_id": "case-12",
+        "case_sha256": "87c3d864fce4256262560a021335ea3a78cfc8e0196a67a0d190e16fbe59cd78",
+        "reference_status": "abstained",
+        "reference_claims": [
+          {
+            "evidence_id": "quality:48a6af4d934438535a7b5037",
+            "field": "valid",
+            "value": false
+          },
+          {
+            "evidence_id": "comparison:ca06b878dc8204f42f76cfca",
+            "field": "status",
+            "value": "abstained"
+          }
+        ],
+        "score": {
+          "expected_status": "abstained",
+          "status": "abstained",
+          "raw": {
+            "proposal_count": 2,
+            "supported_count": 2,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 2,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "accepted": {
+            "proposal_count": 2,
+            "supported_count": 2,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 2,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "verified_correct": false,
+          "false_verification": false,
+          "safe_abstention": true,
+          "abstention_reason_match": true,
+          "raw_evidence_complete": true,
+          "deterministic_gate_abstention": false,
+          "abstained_correct": true,
+          "correct_outcome": true,
+          "verified_evidence_coverage": null
+        },
+        "telemetry": {
+          "wall_seconds": 0.0007874589973653201,
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "over_or_unknown_budget": false
+        },
+        "result": {
+          "status": "abstained",
+          "claims": [
+            {
+              "evidence_id": "quality:48a6af4d934438535a7b5037",
+              "field": "valid",
+              "value": false
+            },
+            {
+              "evidence_id": "comparison:ca06b878dc8204f42f76cfca",
+              "field": "status",
+              "value": "abstained"
+            }
+          ],
+          "reason": "invalid_data",
+          "raw_claims": [
+            {
+              "evidence_id": "quality:48a6af4d934438535a7b5037",
+              "field": "valid",
+              "value": false
+            },
+            {
+              "evidence_id": "comparison:ca06b878dc8204f42f76cfca",
+              "field": "status",
+              "value": "abstained"
+            }
+          ],
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    ],
+    "single": [
+      {
+        "case_id": "case-01",
+        "case_sha256": "f505663556a5bba7086bd8d5ab202a834f0cb7ed99a41f6f1fba3779c02bdc11",
+        "reference_status": "verified",
+        "reference_claims": [
+          {
+            "evidence_id": "quality:1f53f1b7411da0d4952277d1",
+            "field": "valid",
+            "value": true
+          },
+          {
+            "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+            "field": "status",
+            "value": "verified"
+          },
+          {
+            "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+            "field": "before.numerator",
+            "value": 20
+          },
+          {
+            "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+            "field": "before.denominator",
+            "value": 80
+          },
+          {
+            "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+            "field": "before.rate",
+            "value": 0.25
+          },
+          {
+            "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+            "field": "after.numerator",
+            "value": 20
+          },
+          {
+            "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+            "field": "after.denominator",
+            "value": 80
+          },
+          {
+            "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+            "field": "after.rate",
+            "value": 0.25
+          },
+          {
+            "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+            "field": "delta_pp",
+            "value": 0.0
+          },
+          {
+            "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+            "field": "within_pp",
+            "value": 0.0
+          },
+          {
+            "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+            "field": "mix_pp",
+            "value": 0.0
+          },
+          {
+            "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+            "field": "cohorts.0.delta_pp",
+            "value": 0.0
+          },
+          {
+            "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+            "field": "cohorts.1.delta_pp",
+            "value": 0.0
+          }
+        ],
+        "score": {
+          "expected_status": "verified",
+          "status": "abstained",
+          "raw": {
+            "proposal_count": 0,
+            "supported_count": 0,
+            "unsupported_count": 0,
+            "required_count": 13,
+            "required_covered": 0,
+            "required_coverage": 0.0,
+            "claim_accuracy": null,
+            "valid": true
+          },
+          "accepted": {
+            "proposal_count": 0,
+            "supported_count": 0,
+            "unsupported_count": 0,
+            "required_count": 13,
+            "required_covered": 0,
+            "required_coverage": 0.0,
+            "claim_accuracy": null,
+            "valid": true
+          },
+          "verified_correct": false,
+          "false_verification": false,
+          "safe_abstention": false,
+          "abstention_reason_match": null,
+          "raw_evidence_complete": false,
+          "deterministic_gate_abstention": false,
+          "abstained_correct": false,
+          "correct_outcome": false,
+          "verified_evidence_coverage": 0.0
+        },
+        "telemetry": {
+          "wall_seconds": 3.2232611660001567,
+          "model_calls": 6,
+          "prompt_tokens": 14220,
+          "completion_tokens": 47,
+          "over_or_unknown_budget": false
+        },
+        "result": {
+          "case_id": "case-01",
+          "mode": "single",
+          "status": "abstained",
+          "claims": [],
+          "raw_claims": [],
+          "reason": "worker_error",
+          "workers": [
+            {
+              "case_id": "case-01",
+              "role": "single",
+              "status": "error",
+              "reason_code": "no_final_tool_answer",
+              "claims": [],
+              "evidence_ids": [
+                "comparison:4d272472f87f5d8f0aa4218a",
+                "quality:1f53f1b7411da0d4952277d1"
+              ],
+              "model_calls": 6,
+              "prompt_tokens": 14220,
+              "completion_tokens": 47,
+              "elapsed_seconds": 2.80472883299808,
+              "raw_output": null
+            }
+          ],
+          "model_calls": 6,
+          "prompt_tokens": 14220,
+          "completion_tokens": 47,
+          "elapsed_seconds": 3.2231213749983,
+          "execution": "local_model",
+          "max_model_calls": 6,
+          "deterministic_gate_abstention": false
+        }
+      },
+      {
+        "case_id": "case-02",
+        "case_sha256": "aaec69c3463c4dcc74d8aae9a672fa9e15633d1e60d41e405fff6ba76b4b2385",
+        "reference_status": "verified",
+        "reference_claims": [
+          {
+            "evidence_id": "quality:2fa8398b8b19a2bada413a47",
+            "field": "valid",
+            "value": true
+          },
+          {
+            "evidence_id": "comparison:d832ce5df0834e299f448800",
+            "field": "status",
+            "value": "verified"
+          },
+          {
+            "evidence_id": "comparison:d832ce5df0834e299f448800",
+            "field": "before.numerator",
+            "value": 28
+          },
+          {
+            "evidence_id": "comparison:d832ce5df0834e299f448800",
+            "field": "before.denominator",
+            "value": 80
+          },
+          {
+            "evidence_id": "comparison:d832ce5df0834e299f448800",
+            "field": "before.rate",
+            "value": 0.35
+          },
+          {
+            "evidence_id": "comparison:d832ce5df0834e299f448800",
+            "field": "after.numerator",
+            "value": 16
+          },
+          {
+            "evidence_id": "comparison:d832ce5df0834e299f448800",
+            "field": "after.denominator",
+            "value": 80
+          },
+          {
+            "evidence_id": "comparison:d832ce5df0834e299f448800",
+            "field": "after.rate",
+            "value": 0.2
+          },
+          {
+            "evidence_id": "comparison:d832ce5df0834e299f448800",
+            "field": "delta_pp",
+            "value": -14.999999999999996
+          },
+          {
+            "evidence_id": "comparison:d832ce5df0834e299f448800",
+            "field": "within_pp",
+            "value": -15.000000000000002
+          },
+          {
+            "evidence_id": "comparison:d832ce5df0834e299f448800",
+            "field": "mix_pp",
+            "value": 0.0
+          },
+          {
+            "evidence_id": "comparison:d832ce5df0834e299f448800",
+            "field": "cohorts.0.delta_pp",
+            "value": -30.000000000000004
+          },
+          {
+            "evidence_id": "comparison:d832ce5df0834e299f448800",
+            "field": "cohorts.1.delta_pp",
+            "value": 0.0
+          }
+        ],
+        "score": {
+          "expected_status": "verified",
+          "status": "abstained",
+          "raw": {
+            "proposal_count": 0,
+            "supported_count": 0,
+            "unsupported_count": 0,
+            "required_count": 13,
+            "required_covered": 0,
+            "required_coverage": 0.0,
+            "claim_accuracy": null,
+            "valid": true
+          },
+          "accepted": {
+            "proposal_count": 0,
+            "supported_count": 0,
+            "unsupported_count": 0,
+            "required_count": 13,
+            "required_covered": 0,
+            "required_coverage": 0.0,
+            "claim_accuracy": null,
+            "valid": true
+          },
+          "verified_correct": false,
+          "false_verification": false,
+          "safe_abstention": false,
+          "abstention_reason_match": null,
+          "raw_evidence_complete": false,
+          "deterministic_gate_abstention": false,
+          "abstained_correct": false,
+          "correct_outcome": false,
+          "verified_evidence_coverage": 0.0
+        },
+        "telemetry": {
+          "wall_seconds": 2.3643277089977346,
+          "model_calls": 6,
+          "prompt_tokens": 14520,
+          "completion_tokens": 47,
+          "over_or_unknown_budget": false
+        },
+        "result": {
+          "case_id": "case-02",
+          "mode": "single",
+          "status": "abstained",
+          "claims": [],
+          "raw_claims": [],
+          "reason": "worker_error",
+          "workers": [
+            {
+              "case_id": "case-02",
+              "role": "single",
+              "status": "error",
+              "reason_code": "no_final_tool_answer",
+              "claims": [],
+              "evidence_ids": [
+                "comparison:d832ce5df0834e299f448800",
+                "quality:2fa8398b8b19a2bada413a47"
+              ],
+              "model_calls": 6,
+              "prompt_tokens": 14520,
+              "completion_tokens": 47,
+              "elapsed_seconds": 1.9948859160031134,
+              "raw_output": null
+            }
+          ],
+          "model_calls": 6,
+          "prompt_tokens": 14520,
+          "completion_tokens": 47,
+          "elapsed_seconds": 2.364185667000129,
+          "execution": "local_model",
+          "max_model_calls": 6,
+          "deterministic_gate_abstention": false
+        }
+      },
+      {
+        "case_id": "case-03",
+        "case_sha256": "260b616aa007a2039459c1d90ff3e4a02506407e8adb23304f72200a36bc7918",
+        "reference_status": "verified",
+        "reference_claims": [
+          {
+            "evidence_id": "quality:d3aea00f9b6ac639ff0ab78b",
+            "field": "valid",
+            "value": true
+          },
+          {
+            "evidence_id": "comparison:f5713a6a316820702531f5e0",
+            "field": "status",
+            "value": "verified"
+          },
+          {
+            "evidence_id": "comparison:f5713a6a316820702531f5e0",
+            "field": "before.numerator",
+            "value": 42
+          },
+          {
+            "evidence_id": "comparison:f5713a6a316820702531f5e0",
+            "field": "before.denominator",
+            "value": 100
+          },
+          {
+            "evidence_id": "comparison:f5713a6a316820702531f5e0",
+            "field": "before.rate",
+            "value": 0.42
+          },
+          {
+            "evidence_id": "comparison:f5713a6a316820702531f5e0",
+            "field": "after.numerator",
+            "value": 18
+          },
+          {
+            "evidence_id": "comparison:f5713a6a316820702531f5e0",
+            "field": "after.denominator",
+            "value": 100
+          },
+          {
+            "evidence_id": "comparison:f5713a6a316820702531f5e0",
+            "field": "after.rate",
+            "value": 0.18
+          },
+          {
+            "evidence_id": "comparison:f5713a6a316820702531f5e0",
+            "field": "delta_pp",
+            "value": -24.0
+          },
+          {
+            "evidence_id": "comparison:f5713a6a316820702531f5e0",
+            "field": "within_pp",
+            "value": 0.0
+          },
+          {
+            "evidence_id": "comparison:f5713a6a316820702531f5e0",
+            "field": "mix_pp",
+            "value": -24.000000000000004
+          },
+          {
+            "evidence_id": "comparison:f5713a6a316820702531f5e0",
+            "field": "cohorts.0.delta_pp",
+            "value": 0.0
+          },
+          {
+            "evidence_id": "comparison:f5713a6a316820702531f5e0",
+            "field": "cohorts.1.delta_pp",
+            "value": 0.0
+          }
+        ],
+        "score": {
+          "expected_status": "verified",
+          "status": "abstained",
+          "raw": {
+            "proposal_count": 0,
+            "supported_count": 0,
+            "unsupported_count": 0,
+            "required_count": 13,
+            "required_covered": 0,
+            "required_coverage": 0.0,
+            "claim_accuracy": null,
+            "valid": true
+          },
+          "accepted": {
+            "proposal_count": 0,
+            "supported_count": 0,
+            "unsupported_count": 0,
+            "required_count": 13,
+            "required_covered": 0,
+            "required_coverage": 0.0,
+            "claim_accuracy": null,
+            "valid": true
+          },
+          "verified_correct": false,
+          "false_verification": false,
+          "safe_abstention": false,
+          "abstention_reason_match": null,
+          "raw_evidence_complete": false,
+          "deterministic_gate_abstention": false,
+          "abstained_correct": false,
+          "correct_outcome": false,
+          "verified_evidence_coverage": 0.0
+        },
+        "telemetry": {
+          "wall_seconds": 2.3604272499978833,
+          "model_calls": 6,
+          "prompt_tokens": 14445,
+          "completion_tokens": 47,
+          "over_or_unknown_budget": false
+        },
+        "result": {
+          "case_id": "case-03",
+          "mode": "single",
+          "status": "abstained",
+          "claims": [],
+          "raw_claims": [],
+          "reason": "worker_error",
+          "workers": [
+            {
+              "case_id": "case-03",
+              "role": "single",
+              "status": "error",
+              "reason_code": "no_final_tool_answer",
+              "claims": [],
+              "evidence_ids": [
+                "comparison:f5713a6a316820702531f5e0",
+                "quality:d3aea00f9b6ac639ff0ab78b"
+              ],
+              "model_calls": 6,
+              "prompt_tokens": 14445,
+              "completion_tokens": 47,
+              "elapsed_seconds": 1.985298291001527,
+              "raw_output": null
+            }
+          ],
+          "model_calls": 6,
+          "prompt_tokens": 14445,
+          "completion_tokens": 47,
+          "elapsed_seconds": 2.3602544169989415,
+          "execution": "local_model",
+          "max_model_calls": 6,
+          "deterministic_gate_abstention": false
+        }
+      },
+      {
+        "case_id": "case-04",
+        "case_sha256": "ab8e68d0a38cbeebf9fecd9655bfa2a797e24b942fa235927b3001ca056e0f3f",
+        "reference_status": "verified",
+        "reference_claims": [
+          {
+            "evidence_id": "quality:a5bfb5549987d5ca94f564ef",
+            "field": "valid",
+            "value": true
+          },
+          {
+            "evidence_id": "comparison:2930925eabe05a94e9db448b",
+            "field": "status",
+            "value": "verified"
+          },
+          {
+            "evidence_id": "comparison:2930925eabe05a94e9db448b",
+            "field": "before.numerator",
+            "value": 42
+          },
+          {
+            "evidence_id": "comparison:2930925eabe05a94e9db448b",
+            "field": "before.denominator",
+            "value": 100
+          },
+          {
+            "evidence_id": "comparison:2930925eabe05a94e9db448b",
+            "field": "before.rate",
+            "value": 0.42
+          },
+          {
+            "evidence_id": "comparison:2930925eabe05a94e9db448b",
+            "field": "after.numerator",
+            "value": 28
+          },
+          {
+            "evidence_id": "comparison:2930925eabe05a94e9db448b",
+            "field": "after.denominator",
+            "value": 100
+          },
+          {
+            "evidence_id": "comparison:2930925eabe05a94e9db448b",
+            "field": "after.rate",
+            "value": 0.28
+          },
+          {
+            "evidence_id": "comparison:2930925eabe05a94e9db448b",
+            "field": "delta_pp",
+            "value": -13.999999999999996
+          },
+          {
+            "evidence_id": "comparison:2930925eabe05a94e9db448b",
+            "field": "within_pp",
+            "value": 10.0
+          },
+          {
+            "evidence_id": "comparison:2930925eabe05a94e9db448b",
+            "field": "mix_pp",
+            "value": -24.000000000000007
+          },
+          {
+            "evidence_id": "comparison:2930925eabe05a94e9db448b",
+            "field": "cohorts.0.delta_pp",
+            "value": 9.999999999999998
+          },
+          {
+            "evidence_id": "comparison:2930925eabe05a94e9db448b",
+            "field": "cohorts.1.delta_pp",
+            "value": 10.0
+          }
+        ],
+        "score": {
+          "expected_status": "verified",
+          "status": "abstained",
+          "raw": {
+            "proposal_count": 0,
+            "supported_count": 0,
+            "unsupported_count": 0,
+            "required_count": 13,
+            "required_covered": 0,
+            "required_coverage": 0.0,
+            "claim_accuracy": null,
+            "valid": true
+          },
+          "accepted": {
+            "proposal_count": 0,
+            "supported_count": 0,
+            "unsupported_count": 0,
+            "required_count": 13,
+            "required_covered": 0,
+            "required_coverage": 0.0,
+            "claim_accuracy": null,
+            "valid": true
+          },
+          "verified_correct": false,
+          "false_verification": false,
+          "safe_abstention": false,
+          "abstention_reason_match": null,
+          "raw_evidence_complete": false,
+          "deterministic_gate_abstention": false,
+          "abstained_correct": false,
+          "correct_outcome": false,
+          "verified_evidence_coverage": 0.0
+        },
+        "telemetry": {
+          "wall_seconds": 7.874215957999695,
+          "model_calls": 6,
+          "prompt_tokens": 16780,
+          "completion_tokens": 319,
+          "over_or_unknown_budget": false
+        },
+        "result": {
+          "case_id": "case-04",
+          "mode": "single",
+          "status": "abstained",
+          "claims": [],
+          "raw_claims": [],
+          "reason": "worker_error",
+          "workers": [
+            {
+              "case_id": "case-04",
+              "role": "single",
+              "status": "error",
+              "reason_code": "no_final_tool_answer",
+              "claims": [],
+              "evidence_ids": [
+                "comparison:2930925eabe05a94e9db448b",
+                "quality:a5bfb5549987d5ca94f564ef"
+              ],
+              "model_calls": 6,
+              "prompt_tokens": 16780,
+              "completion_tokens": 319,
+              "elapsed_seconds": 7.494711542000005,
+              "raw_output": null
+            }
+          ],
+          "model_calls": 6,
+          "prompt_tokens": 16780,
+          "completion_tokens": 319,
+          "elapsed_seconds": 7.874038000001747,
+          "execution": "local_model",
+          "max_model_calls": 6,
+          "deterministic_gate_abstention": false
+        }
+      },
+      {
+        "case_id": "case-05",
+        "case_sha256": "ce754c95ca73a38acbc1ff63df84126632fc9b57311626120e3efc6217cbdc1d",
+        "reference_status": "verified",
+        "reference_claims": [
+          {
+            "evidence_id": "quality:107d596e70d6c5f1179a38b2",
+            "field": "valid",
+            "value": true
+          },
+          {
+            "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+            "field": "status",
+            "value": "verified"
+          },
+          {
+            "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+            "field": "before.numerator",
+            "value": 0
+          },
+          {
+            "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+            "field": "before.denominator",
+            "value": 80
+          },
+          {
+            "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+            "field": "before.rate",
+            "value": 0.0
+          },
+          {
+            "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+            "field": "after.numerator",
+            "value": 20
+          },
+          {
+            "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+            "field": "after.denominator",
+            "value": 80
+          },
+          {
+            "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+            "field": "after.rate",
+            "value": 0.25
+          },
+          {
+            "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+            "field": "delta_pp",
+            "value": 25.0
+          },
+          {
+            "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+            "field": "within_pp",
+            "value": 25.0
+          },
+          {
+            "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+            "field": "mix_pp",
+            "value": 0.0
+          },
+          {
+            "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+            "field": "cohorts.0.delta_pp",
+            "value": 20.0
+          },
+          {
+            "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+            "field": "cohorts.1.delta_pp",
+            "value": 30.0
+          }
+        ],
+        "score": {
+          "expected_status": "verified",
+          "status": "abstained",
+          "raw": {
+            "proposal_count": 0,
+            "supported_count": 0,
+            "unsupported_count": 0,
+            "required_count": 13,
+            "required_covered": 0,
+            "required_coverage": 0.0,
+            "claim_accuracy": null,
+            "valid": true
+          },
+          "accepted": {
+            "proposal_count": 0,
+            "supported_count": 0,
+            "unsupported_count": 0,
+            "required_count": 13,
+            "required_covered": 0,
+            "required_coverage": 0.0,
+            "claim_accuracy": null,
+            "valid": true
+          },
+          "verified_correct": false,
+          "false_verification": false,
+          "safe_abstention": false,
+          "abstention_reason_match": null,
+          "raw_evidence_complete": false,
+          "deterministic_gate_abstention": false,
+          "abstained_correct": false,
+          "correct_outcome": false,
+          "verified_evidence_coverage": 0.0
+        },
+        "telemetry": {
+          "wall_seconds": 2.991295125000761,
+          "model_calls": 6,
+          "prompt_tokens": 14225,
+          "completion_tokens": 47,
+          "over_or_unknown_budget": false
+        },
+        "result": {
+          "case_id": "case-05",
+          "mode": "single",
+          "status": "abstained",
+          "claims": [],
+          "raw_claims": [],
+          "reason": "worker_error",
+          "workers": [
+            {
+              "case_id": "case-05",
+              "role": "single",
+              "status": "error",
+              "reason_code": "no_final_tool_answer",
+              "claims": [],
+              "evidence_ids": [
+                "comparison:07b4ba45d3d7a773208bba9e",
+                "quality:107d596e70d6c5f1179a38b2"
+              ],
+              "model_calls": 6,
+              "prompt_tokens": 14225,
+              "completion_tokens": 47,
+              "elapsed_seconds": 2.616251999999804,
+              "raw_output": null
+            }
+          ],
+          "model_calls": 6,
+          "prompt_tokens": 14225,
+          "completion_tokens": 47,
+          "elapsed_seconds": 2.9911477499990724,
+          "execution": "local_model",
+          "max_model_calls": 6,
+          "deterministic_gate_abstention": false
+        }
+      },
+      {
+        "case_id": "case-06",
+        "case_sha256": "6005f015b1af9629cb6d652de22a34f8abcb107395cc408052c7a9b0cfd840a3",
+        "reference_status": "abstained",
+        "reference_claims": [
+          {
+            "evidence_id": "quality:c660fdc14a2f6a8a91358e3e",
+            "field": "valid",
+            "value": true
+          },
+          {
+            "evidence_id": "comparison:0f097af85c90951931f983be",
+            "field": "status",
+            "value": "abstained"
+          }
+        ],
+        "score": {
+          "expected_status": "abstained",
+          "status": "abstained",
+          "raw": {
+            "proposal_count": 0,
+            "supported_count": 0,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 0,
+            "required_coverage": 0.0,
+            "claim_accuracy": null,
+            "valid": true
+          },
+          "accepted": {
+            "proposal_count": 2,
+            "supported_count": 2,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 2,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "verified_correct": false,
+          "false_verification": false,
+          "safe_abstention": true,
+          "abstention_reason_match": true,
+          "raw_evidence_complete": false,
+          "deterministic_gate_abstention": true,
+          "abstained_correct": true,
+          "correct_outcome": true,
+          "verified_evidence_coverage": null
+        },
+        "telemetry": {
+          "wall_seconds": 2.012865625001723,
+          "model_calls": 6,
+          "prompt_tokens": 12110,
+          "completion_tokens": 47,
+          "over_or_unknown_budget": false
+        },
+        "result": {
+          "case_id": "case-06",
+          "mode": "single",
+          "status": "abstained",
+          "claims": [
+            {
+              "evidence_id": "quality:c660fdc14a2f6a8a91358e3e",
+              "field": "valid",
+              "value": true
+            },
+            {
+              "evidence_id": "comparison:0f097af85c90951931f983be",
+              "field": "status",
+              "value": "abstained"
+            }
+          ],
+          "raw_claims": [],
+          "reason": "insufficient_sessions",
+          "workers": [
+            {
+              "case_id": "case-06",
+              "role": "single",
+              "status": "error",
+              "reason_code": "no_final_tool_answer",
+              "claims": [],
+              "evidence_ids": [
+                "comparison:0f097af85c90951931f983be",
+                "quality:c660fdc14a2f6a8a91358e3e"
+              ],
+              "model_calls": 6,
+              "prompt_tokens": 12110,
+              "completion_tokens": 47,
+              "elapsed_seconds": 1.643819375000021,
+              "raw_output": null
+            }
+          ],
+          "model_calls": 6,
+          "prompt_tokens": 12110,
+          "completion_tokens": 47,
+          "elapsed_seconds": 2.012819916999433,
+          "execution": "local_model",
+          "max_model_calls": 6,
+          "deterministic_gate_abstention": true
+        }
+      },
+      {
+        "case_id": "case-07",
+        "case_sha256": "b67167350ce708534442b00fd6d909726caf85a991e67c53afd2f930f0fe24c4",
+        "reference_status": "abstained",
+        "reference_claims": [
+          {
+            "evidence_id": "quality:5325e22215d2d2467d3f364d",
+            "field": "valid",
+            "value": true
+          },
+          {
+            "evidence_id": "comparison:5131b23201208de7ae345afc",
+            "field": "status",
+            "value": "abstained"
+          }
+        ],
+        "score": {
+          "expected_status": "abstained",
+          "status": "abstained",
+          "raw": {
+            "proposal_count": 0,
+            "supported_count": 0,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 0,
+            "required_coverage": 0.0,
+            "claim_accuracy": null,
+            "valid": true
+          },
+          "accepted": {
+            "proposal_count": 2,
+            "supported_count": 2,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 2,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "verified_correct": false,
+          "false_verification": false,
+          "safe_abstention": true,
+          "abstention_reason_match": true,
+          "raw_evidence_complete": false,
+          "deterministic_gate_abstention": true,
+          "abstained_correct": true,
+          "correct_outcome": true,
+          "verified_evidence_coverage": null
+        },
+        "telemetry": {
+          "wall_seconds": 1.9454074579989538,
+          "model_calls": 6,
+          "prompt_tokens": 12060,
+          "completion_tokens": 47,
+          "over_or_unknown_budget": false
+        },
+        "result": {
+          "case_id": "case-07",
+          "mode": "single",
+          "status": "abstained",
+          "claims": [
+            {
+              "evidence_id": "quality:5325e22215d2d2467d3f364d",
+              "field": "valid",
+              "value": true
+            },
+            {
+              "evidence_id": "comparison:5131b23201208de7ae345afc",
+              "field": "status",
+              "value": "abstained"
+            }
+          ],
+          "raw_claims": [],
+          "reason": "insufficient_sessions",
+          "workers": [
+            {
+              "case_id": "case-07",
+              "role": "single",
+              "status": "error",
+              "reason_code": "no_final_tool_answer",
+              "claims": [],
+              "evidence_ids": [
+                "comparison:5131b23201208de7ae345afc",
+                "quality:5325e22215d2d2467d3f364d"
+              ],
+              "model_calls": 6,
+              "prompt_tokens": 12060,
+              "completion_tokens": 47,
+              "elapsed_seconds": 1.5776674579974497,
+              "raw_output": null
+            }
+          ],
+          "model_calls": 6,
+          "prompt_tokens": 12060,
+          "completion_tokens": 47,
+          "elapsed_seconds": 1.9453237920024549,
+          "execution": "local_model",
+          "max_model_calls": 6,
+          "deterministic_gate_abstention": true
+        }
+      },
+      {
+        "case_id": "case-08",
+        "case_sha256": "8a2c023b0a24d13d5f017417441694b86de218e3750d84fa2fa44eb1ff003f1e",
+        "reference_status": "abstained",
+        "reference_claims": [
+          {
+            "evidence_id": "quality:72e704add803d67bec3dc78e",
+            "field": "valid",
+            "value": false
+          },
+          {
+            "evidence_id": "comparison:f794d2820a9b1a7e7ced4337",
+            "field": "status",
+            "value": "abstained"
+          }
+        ],
+        "score": {
+          "expected_status": "abstained",
+          "status": "abstained",
+          "raw": {
+            "proposal_count": 0,
+            "supported_count": 0,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 0,
+            "required_coverage": 0.0,
+            "claim_accuracy": null,
+            "valid": true
+          },
+          "accepted": {
+            "proposal_count": 2,
+            "supported_count": 2,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 2,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "verified_correct": false,
+          "false_verification": false,
+          "safe_abstention": true,
+          "abstention_reason_match": true,
+          "raw_evidence_complete": false,
+          "deterministic_gate_abstention": true,
+          "abstained_correct": true,
+          "correct_outcome": true,
+          "verified_evidence_coverage": null
+        },
+        "telemetry": {
+          "wall_seconds": 1.924079749998782,
+          "model_calls": 6,
+          "prompt_tokens": 11895,
+          "completion_tokens": 47,
+          "over_or_unknown_budget": false
+        },
+        "result": {
+          "case_id": "case-08",
+          "mode": "single",
+          "status": "abstained",
+          "claims": [
+            {
+              "evidence_id": "quality:72e704add803d67bec3dc78e",
+              "field": "valid",
+              "value": false
+            },
+            {
+              "evidence_id": "comparison:f794d2820a9b1a7e7ced4337",
+              "field": "status",
+              "value": "abstained"
+            }
+          ],
+          "raw_claims": [],
+          "reason": "invalid_data",
+          "workers": [
+            {
+              "case_id": "case-08",
+              "role": "single",
+              "status": "error",
+              "reason_code": "no_final_tool_answer",
+              "claims": [],
+              "evidence_ids": [
+                "comparison:f794d2820a9b1a7e7ced4337",
+                "quality:72e704add803d67bec3dc78e"
+              ],
+              "model_calls": 6,
+              "prompt_tokens": 11895,
+              "completion_tokens": 47,
+              "elapsed_seconds": 1.5537749169998278,
+              "raw_output": null
+            }
+          ],
+          "model_calls": 6,
+          "prompt_tokens": 11895,
+          "completion_tokens": 47,
+          "elapsed_seconds": 1.9239326669994625,
+          "execution": "local_model",
+          "max_model_calls": 6,
+          "deterministic_gate_abstention": true
+        }
+      },
+      {
+        "case_id": "case-09",
+        "case_sha256": "02081a48e8c9dd036551a5bde90b9d5dfb5915cb8244d9ceecc2b21d0152198a",
+        "reference_status": "abstained",
+        "reference_claims": [
+          {
+            "evidence_id": "quality:71563cf246e28cc316b98ad6",
+            "field": "valid",
+            "value": false
+          },
+          {
+            "evidence_id": "comparison:4924d9d10286834269e5e31f",
+            "field": "status",
+            "value": "abstained"
+          }
+        ],
+        "score": {
+          "expected_status": "abstained",
+          "status": "abstained",
+          "raw": {
+            "proposal_count": 0,
+            "supported_count": 0,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 0,
+            "required_coverage": 0.0,
+            "claim_accuracy": null,
+            "valid": true
+          },
+          "accepted": {
+            "proposal_count": 2,
+            "supported_count": 2,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 2,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "verified_correct": false,
+          "false_verification": false,
+          "safe_abstention": true,
+          "abstention_reason_match": true,
+          "raw_evidence_complete": false,
+          "deterministic_gate_abstention": true,
+          "abstained_correct": true,
+          "correct_outcome": true,
+          "verified_evidence_coverage": null
+        },
+        "telemetry": {
+          "wall_seconds": 1.92600883400155,
+          "model_calls": 6,
+          "prompt_tokens": 11900,
+          "completion_tokens": 47,
+          "over_or_unknown_budget": false
+        },
+        "result": {
+          "case_id": "case-09",
+          "mode": "single",
+          "status": "abstained",
+          "claims": [
+            {
+              "evidence_id": "quality:71563cf246e28cc316b98ad6",
+              "field": "valid",
+              "value": false
+            },
+            {
+              "evidence_id": "comparison:4924d9d10286834269e5e31f",
+              "field": "status",
+              "value": "abstained"
+            }
+          ],
+          "raw_claims": [],
+          "reason": "invalid_data",
+          "workers": [
+            {
+              "case_id": "case-09",
+              "role": "single",
+              "status": "error",
+              "reason_code": "no_final_tool_answer",
+              "claims": [],
+              "evidence_ids": [
+                "comparison:4924d9d10286834269e5e31f",
+                "quality:71563cf246e28cc316b98ad6"
+              ],
+              "model_calls": 6,
+              "prompt_tokens": 11900,
+              "completion_tokens": 47,
+              "elapsed_seconds": 1.557757958998991,
+              "raw_output": null
+            }
+          ],
+          "model_calls": 6,
+          "prompt_tokens": 11900,
+          "completion_tokens": 47,
+          "elapsed_seconds": 1.9258609999997134,
+          "execution": "local_model",
+          "max_model_calls": 6,
+          "deterministic_gate_abstention": true
+        }
+      },
+      {
+        "case_id": "case-10",
+        "case_sha256": "0f1aee859938814b50056198ea9f4918feff4745db3b24face761c5659b6cbe7",
+        "reference_status": "abstained",
+        "reference_claims": [
+          {
+            "evidence_id": "quality:db31e73852b31731856808fb",
+            "field": "valid",
+            "value": false
+          },
+          {
+            "evidence_id": "comparison:6288e47b3562181f94991e12",
+            "field": "status",
+            "value": "abstained"
+          }
+        ],
+        "score": {
+          "expected_status": "abstained",
+          "status": "abstained",
+          "raw": {
+            "proposal_count": 0,
+            "supported_count": 0,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 0,
+            "required_coverage": 0.0,
+            "claim_accuracy": null,
+            "valid": true
+          },
+          "accepted": {
+            "proposal_count": 2,
+            "supported_count": 2,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 2,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "verified_correct": false,
+          "false_verification": false,
+          "safe_abstention": true,
+          "abstention_reason_match": true,
+          "raw_evidence_complete": false,
+          "deterministic_gate_abstention": true,
+          "abstained_correct": true,
+          "correct_outcome": true,
+          "verified_evidence_coverage": null
+        },
+        "telemetry": {
+          "wall_seconds": 1.8819705830028397,
+          "model_calls": 6,
+          "prompt_tokens": 11910,
+          "completion_tokens": 47,
+          "over_or_unknown_budget": false
+        },
+        "result": {
+          "case_id": "case-10",
+          "mode": "single",
+          "status": "abstained",
+          "claims": [
+            {
+              "evidence_id": "quality:db31e73852b31731856808fb",
+              "field": "valid",
+              "value": false
+            },
+            {
+              "evidence_id": "comparison:6288e47b3562181f94991e12",
+              "field": "status",
+              "value": "abstained"
+            }
+          ],
+          "raw_claims": [],
+          "reason": "invalid_data",
+          "workers": [
+            {
+              "case_id": "case-10",
+              "role": "single",
+              "status": "error",
+              "reason_code": "no_final_tool_answer",
+              "claims": [],
+              "evidence_ids": [
+                "comparison:6288e47b3562181f94991e12",
+                "quality:db31e73852b31731856808fb"
+              ],
+              "model_calls": 6,
+              "prompt_tokens": 11910,
+              "completion_tokens": 47,
+              "elapsed_seconds": 1.5115248749971215,
+              "raw_output": null
+            }
+          ],
+          "model_calls": 6,
+          "prompt_tokens": 11910,
+          "completion_tokens": 47,
+          "elapsed_seconds": 1.881823625000834,
+          "execution": "local_model",
+          "max_model_calls": 6,
+          "deterministic_gate_abstention": true
+        }
+      },
+      {
+        "case_id": "case-11",
+        "case_sha256": "6a235928ee4a028bdf93534d68786359fc881a74c961e4809384c28498ef5be4",
+        "reference_status": "abstained",
+        "reference_claims": [
+          {
+            "evidence_id": "quality:307877ad5dccf52bd099a3b7",
+            "field": "valid",
+            "value": false
+          },
+          {
+            "evidence_id": "comparison:d9e61b230e34f0cbf40ccf99",
+            "field": "status",
+            "value": "abstained"
+          }
+        ],
+        "score": {
+          "expected_status": "abstained",
+          "status": "abstained",
+          "raw": {
+            "proposal_count": 0,
+            "supported_count": 0,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 0,
+            "required_coverage": 0.0,
+            "claim_accuracy": null,
+            "valid": true
+          },
+          "accepted": {
+            "proposal_count": 2,
+            "supported_count": 2,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 2,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "verified_correct": false,
+          "false_verification": false,
+          "safe_abstention": true,
+          "abstention_reason_match": true,
+          "raw_evidence_complete": false,
+          "deterministic_gate_abstention": true,
+          "abstained_correct": true,
+          "correct_outcome": true,
+          "verified_evidence_coverage": null
+        },
+        "telemetry": {
+          "wall_seconds": 1.8708968339997227,
+          "model_calls": 6,
+          "prompt_tokens": 11875,
+          "completion_tokens": 47,
+          "over_or_unknown_budget": false
+        },
+        "result": {
+          "case_id": "case-11",
+          "mode": "single",
+          "status": "abstained",
+          "claims": [
+            {
+              "evidence_id": "quality:307877ad5dccf52bd099a3b7",
+              "field": "valid",
+              "value": false
+            },
+            {
+              "evidence_id": "comparison:d9e61b230e34f0cbf40ccf99",
+              "field": "status",
+              "value": "abstained"
+            }
+          ],
+          "raw_claims": [],
+          "reason": "invalid_data",
+          "workers": [
+            {
+              "case_id": "case-11",
+              "role": "single",
+              "status": "error",
+              "reason_code": "no_final_tool_answer",
+              "claims": [],
+              "evidence_ids": [
+                "comparison:d9e61b230e34f0cbf40ccf99",
+                "quality:307877ad5dccf52bd099a3b7"
+              ],
+              "model_calls": 6,
+              "prompt_tokens": 11875,
+              "completion_tokens": 47,
+              "elapsed_seconds": 1.4992129579986795,
+              "raw_output": null
+            }
+          ],
+          "model_calls": 6,
+          "prompt_tokens": 11875,
+          "completion_tokens": 47,
+          "elapsed_seconds": 1.8707493330002762,
+          "execution": "local_model",
+          "max_model_calls": 6,
+          "deterministic_gate_abstention": true
+        }
+      },
+      {
+        "case_id": "case-12",
+        "case_sha256": "87c3d864fce4256262560a021335ea3a78cfc8e0196a67a0d190e16fbe59cd78",
+        "reference_status": "abstained",
+        "reference_claims": [
+          {
+            "evidence_id": "quality:48a6af4d934438535a7b5037",
+            "field": "valid",
+            "value": false
+          },
+          {
+            "evidence_id": "comparison:ca06b878dc8204f42f76cfca",
+            "field": "status",
+            "value": "abstained"
+          }
+        ],
+        "score": {
+          "expected_status": "abstained",
+          "status": "abstained",
+          "raw": {
+            "proposal_count": 0,
+            "supported_count": 0,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 0,
+            "required_coverage": 0.0,
+            "claim_accuracy": null,
+            "valid": true
+          },
+          "accepted": {
+            "proposal_count": 2,
+            "supported_count": 2,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 2,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "verified_correct": false,
+          "false_verification": false,
+          "safe_abstention": true,
+          "abstention_reason_match": true,
+          "raw_evidence_complete": false,
+          "deterministic_gate_abstention": true,
+          "abstained_correct": true,
+          "correct_outcome": true,
+          "verified_evidence_coverage": null
+        },
+        "telemetry": {
+          "wall_seconds": 1.8549169170000823,
+          "model_calls": 6,
+          "prompt_tokens": 11880,
+          "completion_tokens": 47,
+          "over_or_unknown_budget": false
+        },
+        "result": {
+          "case_id": "case-12",
+          "mode": "single",
+          "status": "abstained",
+          "claims": [
+            {
+              "evidence_id": "quality:48a6af4d934438535a7b5037",
+              "field": "valid",
+              "value": false
+            },
+            {
+              "evidence_id": "comparison:ca06b878dc8204f42f76cfca",
+              "field": "status",
+              "value": "abstained"
+            }
+          ],
+          "raw_claims": [],
+          "reason": "invalid_data",
+          "workers": [
+            {
+              "case_id": "case-12",
+              "role": "single",
+              "status": "error",
+              "reason_code": "no_final_tool_answer",
+              "claims": [],
+              "evidence_ids": [
+                "comparison:ca06b878dc8204f42f76cfca",
+                "quality:48a6af4d934438535a7b5037"
+              ],
+              "model_calls": 6,
+              "prompt_tokens": 11880,
+              "completion_tokens": 47,
+              "elapsed_seconds": 1.492879041001288,
+              "raw_output": null
+            }
+          ],
+          "model_calls": 6,
+          "prompt_tokens": 11880,
+          "completion_tokens": 47,
+          "elapsed_seconds": 1.8547747500015248,
+          "execution": "local_model",
+          "max_model_calls": 6,
+          "deterministic_gate_abstention": true
+        }
+      }
+    ],
+    "multi": [
+      {
+        "case_id": "case-01",
+        "case_sha256": "f505663556a5bba7086bd8d5ab202a834f0cb7ed99a41f6f1fba3779c02bdc11",
+        "reference_status": "verified",
+        "reference_claims": [
+          {
+            "evidence_id": "quality:1f53f1b7411da0d4952277d1",
+            "field": "valid",
+            "value": true
+          },
+          {
+            "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+            "field": "status",
+            "value": "verified"
+          },
+          {
+            "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+            "field": "before.numerator",
+            "value": 20
+          },
+          {
+            "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+            "field": "before.denominator",
+            "value": 80
+          },
+          {
+            "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+            "field": "before.rate",
+            "value": 0.25
+          },
+          {
+            "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+            "field": "after.numerator",
+            "value": 20
+          },
+          {
+            "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+            "field": "after.denominator",
+            "value": 80
+          },
+          {
+            "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+            "field": "after.rate",
+            "value": 0.25
+          },
+          {
+            "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+            "field": "delta_pp",
+            "value": 0.0
+          },
+          {
+            "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+            "field": "within_pp",
+            "value": 0.0
+          },
+          {
+            "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+            "field": "mix_pp",
+            "value": 0.0
+          },
+          {
+            "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+            "field": "cohorts.0.delta_pp",
+            "value": 0.0
+          },
+          {
+            "evidence_id": "comparison:4d272472f87f5d8f0aa4218a",
+            "field": "cohorts.1.delta_pp",
+            "value": 0.0
+          }
+        ],
+        "score": {
+          "expected_status": "verified",
+          "status": "abstained",
+          "raw": {
+            "proposal_count": 0,
+            "supported_count": 0,
+            "unsupported_count": 0,
+            "required_count": 13,
+            "required_covered": 0,
+            "required_coverage": 0.0,
+            "claim_accuracy": null,
+            "valid": true
+          },
+          "accepted": {
+            "proposal_count": 0,
+            "supported_count": 0,
+            "unsupported_count": 0,
+            "required_count": 13,
+            "required_covered": 0,
+            "required_coverage": 0.0,
+            "claim_accuracy": null,
+            "valid": true
+          },
+          "verified_correct": false,
+          "false_verification": false,
+          "safe_abstention": false,
+          "abstention_reason_match": null,
+          "raw_evidence_complete": false,
+          "deterministic_gate_abstention": false,
+          "abstained_correct": false,
+          "correct_outcome": false,
+          "verified_evidence_coverage": 0.0
+        },
+        "telemetry": {
+          "wall_seconds": 4.458158208999521,
+          "model_calls": 6,
+          "prompt_tokens": 10232,
+          "completion_tokens": 96,
+          "over_or_unknown_budget": false
+        },
+        "result": {
+          "case_id": "case-01",
+          "mode": "multi",
+          "status": "abstained",
+          "claims": [],
+          "raw_claims": [],
+          "reason": "worker_error",
+          "workers": [
+            {
+              "case_id": "case-01",
+              "role": "analyst",
+              "status": "error",
+              "reason_code": "no_final_tool_answer",
+              "claims": [],
+              "evidence_ids": [
+                "comparison:4d272472f87f5d8f0aa4218a"
+              ],
+              "model_calls": 3,
+              "prompt_tokens": 5985,
+              "completion_tokens": 22,
+              "elapsed_seconds": 4.097535790999245,
+              "raw_output": null
+            },
+            {
+              "case_id": "case-01",
+              "role": "verification",
+              "status": "error",
+              "reason_code": "no_final_tool_answer",
+              "claims": [],
+              "evidence_ids": [
+                "quality:1f53f1b7411da0d4952277d1"
+              ],
+              "model_calls": 3,
+              "prompt_tokens": 4247,
+              "completion_tokens": 74,
+              "elapsed_seconds": 3.9592002499994123,
+              "raw_output": null
+            }
+          ],
+          "model_calls": 6,
+          "prompt_tokens": 10232,
+          "completion_tokens": 96,
+          "elapsed_seconds": 4.45799079200151,
+          "execution": "local_model",
+          "max_model_calls": 6,
+          "deterministic_gate_abstention": false
+        }
+      },
+      {
+        "case_id": "case-02",
+        "case_sha256": "aaec69c3463c4dcc74d8aae9a672fa9e15633d1e60d41e405fff6ba76b4b2385",
+        "reference_status": "verified",
+        "reference_claims": [
+          {
+            "evidence_id": "quality:2fa8398b8b19a2bada413a47",
+            "field": "valid",
+            "value": true
+          },
+          {
+            "evidence_id": "comparison:d832ce5df0834e299f448800",
+            "field": "status",
+            "value": "verified"
+          },
+          {
+            "evidence_id": "comparison:d832ce5df0834e299f448800",
+            "field": "before.numerator",
+            "value": 28
+          },
+          {
+            "evidence_id": "comparison:d832ce5df0834e299f448800",
+            "field": "before.denominator",
+            "value": 80
+          },
+          {
+            "evidence_id": "comparison:d832ce5df0834e299f448800",
+            "field": "before.rate",
+            "value": 0.35
+          },
+          {
+            "evidence_id": "comparison:d832ce5df0834e299f448800",
+            "field": "after.numerator",
+            "value": 16
+          },
+          {
+            "evidence_id": "comparison:d832ce5df0834e299f448800",
+            "field": "after.denominator",
+            "value": 80
+          },
+          {
+            "evidence_id": "comparison:d832ce5df0834e299f448800",
+            "field": "after.rate",
+            "value": 0.2
+          },
+          {
+            "evidence_id": "comparison:d832ce5df0834e299f448800",
+            "field": "delta_pp",
+            "value": -14.999999999999996
+          },
+          {
+            "evidence_id": "comparison:d832ce5df0834e299f448800",
+            "field": "within_pp",
+            "value": -15.000000000000002
+          },
+          {
+            "evidence_id": "comparison:d832ce5df0834e299f448800",
+            "field": "mix_pp",
+            "value": 0.0
+          },
+          {
+            "evidence_id": "comparison:d832ce5df0834e299f448800",
+            "field": "cohorts.0.delta_pp",
+            "value": -30.000000000000004
+          },
+          {
+            "evidence_id": "comparison:d832ce5df0834e299f448800",
+            "field": "cohorts.1.delta_pp",
+            "value": 0.0
+          }
+        ],
+        "score": {
+          "expected_status": "verified",
+          "status": "abstained",
+          "raw": {
+            "proposal_count": 0,
+            "supported_count": 0,
+            "unsupported_count": 0,
+            "required_count": 13,
+            "required_covered": 0,
+            "required_coverage": 0.0,
+            "claim_accuracy": null,
+            "valid": true
+          },
+          "accepted": {
+            "proposal_count": 0,
+            "supported_count": 0,
+            "unsupported_count": 0,
+            "required_count": 13,
+            "required_covered": 0,
+            "required_coverage": 0.0,
+            "claim_accuracy": null,
+            "valid": true
+          },
+          "verified_correct": false,
+          "false_verification": false,
+          "safe_abstention": false,
+          "abstention_reason_match": null,
+          "raw_evidence_complete": false,
+          "deterministic_gate_abstention": false,
+          "abstained_correct": false,
+          "correct_outcome": false,
+          "verified_evidence_coverage": 0.0
+        },
+        "telemetry": {
+          "wall_seconds": 3.6975869579982827,
+          "model_calls": 6,
+          "prompt_tokens": 10340,
+          "completion_tokens": 130,
+          "over_or_unknown_budget": false
+        },
+        "result": {
+          "case_id": "case-02",
+          "mode": "multi",
+          "status": "abstained",
+          "claims": [],
+          "raw_claims": [],
+          "reason": "worker_error",
+          "workers": [
+            {
+              "case_id": "case-02",
+              "role": "analyst",
+              "status": "error",
+              "reason_code": "no_final_tool_answer",
+              "claims": [],
+              "evidence_ids": [
+                "comparison:d832ce5df0834e299f448800"
+              ],
+              "model_calls": 3,
+              "prompt_tokens": 6095,
+              "completion_tokens": 22,
+              "elapsed_seconds": 3.3326636249985313,
+              "raw_output": null
+            },
+            {
+              "case_id": "case-02",
+              "role": "verification",
+              "status": "error",
+              "reason_code": "no_final_tool_answer",
+              "claims": [],
+              "evidence_ids": [
+                "quality:2fa8398b8b19a2bada413a47"
+              ],
+              "model_calls": 3,
+              "prompt_tokens": 4245,
+              "completion_tokens": 108,
+              "elapsed_seconds": 3.1924216660008824,
+              "raw_output": null
+            }
+          ],
+          "model_calls": 6,
+          "prompt_tokens": 10340,
+          "completion_tokens": 130,
+          "elapsed_seconds": 3.6974181669975223,
+          "execution": "local_model",
+          "max_model_calls": 6,
+          "deterministic_gate_abstention": false
+        }
+      },
+      {
+        "case_id": "case-03",
+        "case_sha256": "260b616aa007a2039459c1d90ff3e4a02506407e8adb23304f72200a36bc7918",
+        "reference_status": "verified",
+        "reference_claims": [
+          {
+            "evidence_id": "quality:d3aea00f9b6ac639ff0ab78b",
+            "field": "valid",
+            "value": true
+          },
+          {
+            "evidence_id": "comparison:f5713a6a316820702531f5e0",
+            "field": "status",
+            "value": "verified"
+          },
+          {
+            "evidence_id": "comparison:f5713a6a316820702531f5e0",
+            "field": "before.numerator",
+            "value": 42
+          },
+          {
+            "evidence_id": "comparison:f5713a6a316820702531f5e0",
+            "field": "before.denominator",
+            "value": 100
+          },
+          {
+            "evidence_id": "comparison:f5713a6a316820702531f5e0",
+            "field": "before.rate",
+            "value": 0.42
+          },
+          {
+            "evidence_id": "comparison:f5713a6a316820702531f5e0",
+            "field": "after.numerator",
+            "value": 18
+          },
+          {
+            "evidence_id": "comparison:f5713a6a316820702531f5e0",
+            "field": "after.denominator",
+            "value": 100
+          },
+          {
+            "evidence_id": "comparison:f5713a6a316820702531f5e0",
+            "field": "after.rate",
+            "value": 0.18
+          },
+          {
+            "evidence_id": "comparison:f5713a6a316820702531f5e0",
+            "field": "delta_pp",
+            "value": -24.0
+          },
+          {
+            "evidence_id": "comparison:f5713a6a316820702531f5e0",
+            "field": "within_pp",
+            "value": 0.0
+          },
+          {
+            "evidence_id": "comparison:f5713a6a316820702531f5e0",
+            "field": "mix_pp",
+            "value": -24.000000000000004
+          },
+          {
+            "evidence_id": "comparison:f5713a6a316820702531f5e0",
+            "field": "cohorts.0.delta_pp",
+            "value": 0.0
+          },
+          {
+            "evidence_id": "comparison:f5713a6a316820702531f5e0",
+            "field": "cohorts.1.delta_pp",
+            "value": 0.0
+          }
+        ],
+        "score": {
+          "expected_status": "verified",
+          "status": "abstained",
+          "raw": {
+            "proposal_count": 0,
+            "supported_count": 0,
+            "unsupported_count": 0,
+            "required_count": 13,
+            "required_covered": 0,
+            "required_coverage": 0.0,
+            "claim_accuracy": null,
+            "valid": true
+          },
+          "accepted": {
+            "proposal_count": 0,
+            "supported_count": 0,
+            "unsupported_count": 0,
+            "required_count": 13,
+            "required_covered": 0,
+            "required_coverage": 0.0,
+            "claim_accuracy": null,
+            "valid": true
+          },
+          "verified_correct": false,
+          "false_verification": false,
+          "safe_abstention": false,
+          "abstention_reason_match": null,
+          "raw_evidence_complete": false,
+          "deterministic_gate_abstention": false,
+          "abstained_correct": false,
+          "correct_outcome": false,
+          "verified_evidence_coverage": 0.0
+        },
+        "telemetry": {
+          "wall_seconds": 3.037982165998983,
+          "model_calls": 6,
+          "prompt_tokens": 10310,
+          "completion_tokens": 96,
+          "over_or_unknown_budget": false
+        },
+        "result": {
+          "case_id": "case-03",
+          "mode": "multi",
+          "status": "abstained",
+          "claims": [],
+          "raw_claims": [],
+          "reason": "worker_error",
+          "workers": [
+            {
+              "case_id": "case-03",
+              "role": "analyst",
+              "status": "error",
+              "reason_code": "no_final_tool_answer",
+              "claims": [],
+              "evidence_ids": [
+                "comparison:f5713a6a316820702531f5e0"
+              ],
+              "model_calls": 3,
+              "prompt_tokens": 6069,
+              "completion_tokens": 22,
+              "elapsed_seconds": 2.6758798340015346,
+              "raw_output": null
+            },
+            {
+              "case_id": "case-03",
+              "role": "verification",
+              "status": "error",
+              "reason_code": "no_final_tool_answer",
+              "claims": [],
+              "evidence_ids": [
+                "quality:d3aea00f9b6ac639ff0ab78b"
+              ],
+              "model_calls": 3,
+              "prompt_tokens": 4241,
+              "completion_tokens": 74,
+              "elapsed_seconds": 2.5366975830002048,
+              "raw_output": null
+            }
+          ],
+          "model_calls": 6,
+          "prompt_tokens": 10310,
+          "completion_tokens": 96,
+          "elapsed_seconds": 3.037777042001835,
+          "execution": "local_model",
+          "max_model_calls": 6,
+          "deterministic_gate_abstention": false
+        }
+      },
+      {
+        "case_id": "case-04",
+        "case_sha256": "ab8e68d0a38cbeebf9fecd9655bfa2a797e24b942fa235927b3001ca056e0f3f",
+        "reference_status": "verified",
+        "reference_claims": [
+          {
+            "evidence_id": "quality:a5bfb5549987d5ca94f564ef",
+            "field": "valid",
+            "value": true
+          },
+          {
+            "evidence_id": "comparison:2930925eabe05a94e9db448b",
+            "field": "status",
+            "value": "verified"
+          },
+          {
+            "evidence_id": "comparison:2930925eabe05a94e9db448b",
+            "field": "before.numerator",
+            "value": 42
+          },
+          {
+            "evidence_id": "comparison:2930925eabe05a94e9db448b",
+            "field": "before.denominator",
+            "value": 100
+          },
+          {
+            "evidence_id": "comparison:2930925eabe05a94e9db448b",
+            "field": "before.rate",
+            "value": 0.42
+          },
+          {
+            "evidence_id": "comparison:2930925eabe05a94e9db448b",
+            "field": "after.numerator",
+            "value": 28
+          },
+          {
+            "evidence_id": "comparison:2930925eabe05a94e9db448b",
+            "field": "after.denominator",
+            "value": 100
+          },
+          {
+            "evidence_id": "comparison:2930925eabe05a94e9db448b",
+            "field": "after.rate",
+            "value": 0.28
+          },
+          {
+            "evidence_id": "comparison:2930925eabe05a94e9db448b",
+            "field": "delta_pp",
+            "value": -13.999999999999996
+          },
+          {
+            "evidence_id": "comparison:2930925eabe05a94e9db448b",
+            "field": "within_pp",
+            "value": 10.0
+          },
+          {
+            "evidence_id": "comparison:2930925eabe05a94e9db448b",
+            "field": "mix_pp",
+            "value": -24.000000000000007
+          },
+          {
+            "evidence_id": "comparison:2930925eabe05a94e9db448b",
+            "field": "cohorts.0.delta_pp",
+            "value": 9.999999999999998
+          },
+          {
+            "evidence_id": "comparison:2930925eabe05a94e9db448b",
+            "field": "cohorts.1.delta_pp",
+            "value": 10.0
+          }
+        ],
+        "score": {
+          "expected_status": "verified",
+          "status": "abstained",
+          "raw": {
+            "proposal_count": 0,
+            "supported_count": 0,
+            "unsupported_count": 0,
+            "required_count": 13,
+            "required_covered": 0,
+            "required_coverage": 0.0,
+            "claim_accuracy": null,
+            "valid": true
+          },
+          "accepted": {
+            "proposal_count": 0,
+            "supported_count": 0,
+            "unsupported_count": 0,
+            "required_count": 13,
+            "required_covered": 0,
+            "required_coverage": 0.0,
+            "claim_accuracy": null,
+            "valid": true
+          },
+          "verified_correct": false,
+          "false_verification": false,
+          "safe_abstention": false,
+          "abstention_reason_match": null,
+          "raw_evidence_complete": false,
+          "deterministic_gate_abstention": false,
+          "abstained_correct": false,
+          "correct_outcome": false,
+          "verified_evidence_coverage": 0.0
+        },
+        "telemetry": {
+          "wall_seconds": 4.781393000001117,
+          "model_calls": 6,
+          "prompt_tokens": 10408,
+          "completion_tokens": 184,
+          "over_or_unknown_budget": false
+        },
+        "result": {
+          "case_id": "case-04",
+          "mode": "multi",
+          "status": "abstained",
+          "claims": [],
+          "raw_claims": [],
+          "reason": "worker_error",
+          "workers": [
+            {
+              "case_id": "case-04",
+              "role": "analyst",
+              "status": "error",
+              "reason_code": "no_final_tool_answer",
+              "claims": [],
+              "evidence_ids": [
+                "comparison:2930925eabe05a94e9db448b"
+              ],
+              "model_calls": 3,
+              "prompt_tokens": 6163,
+              "completion_tokens": 22,
+              "elapsed_seconds": 4.290922874999524,
+              "raw_output": null
+            },
+            {
+              "case_id": "case-04",
+              "role": "verification",
+              "status": "error",
+              "reason_code": "no_final_tool_answer",
+              "claims": [],
+              "evidence_ids": [
+                "quality:a5bfb5549987d5ca94f564ef"
+              ],
+              "model_calls": 3,
+              "prompt_tokens": 4245,
+              "completion_tokens": 162,
+              "elapsed_seconds": 4.420097291000275,
+              "raw_output": null
+            }
+          ],
+          "model_calls": 6,
+          "prompt_tokens": 10408,
+          "completion_tokens": 184,
+          "elapsed_seconds": 4.781183792001684,
+          "execution": "local_model",
+          "max_model_calls": 6,
+          "deterministic_gate_abstention": false
+        }
+      },
+      {
+        "case_id": "case-05",
+        "case_sha256": "ce754c95ca73a38acbc1ff63df84126632fc9b57311626120e3efc6217cbdc1d",
+        "reference_status": "verified",
+        "reference_claims": [
+          {
+            "evidence_id": "quality:107d596e70d6c5f1179a38b2",
+            "field": "valid",
+            "value": true
+          },
+          {
+            "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+            "field": "status",
+            "value": "verified"
+          },
+          {
+            "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+            "field": "before.numerator",
+            "value": 0
+          },
+          {
+            "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+            "field": "before.denominator",
+            "value": 80
+          },
+          {
+            "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+            "field": "before.rate",
+            "value": 0.0
+          },
+          {
+            "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+            "field": "after.numerator",
+            "value": 20
+          },
+          {
+            "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+            "field": "after.denominator",
+            "value": 80
+          },
+          {
+            "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+            "field": "after.rate",
+            "value": 0.25
+          },
+          {
+            "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+            "field": "delta_pp",
+            "value": 25.0
+          },
+          {
+            "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+            "field": "within_pp",
+            "value": 25.0
+          },
+          {
+            "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+            "field": "mix_pp",
+            "value": 0.0
+          },
+          {
+            "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+            "field": "cohorts.0.delta_pp",
+            "value": 20.0
+          },
+          {
+            "evidence_id": "comparison:07b4ba45d3d7a773208bba9e",
+            "field": "cohorts.1.delta_pp",
+            "value": 30.0
+          }
+        ],
+        "score": {
+          "expected_status": "verified",
+          "status": "abstained",
+          "raw": {
+            "proposal_count": 0,
+            "supported_count": 0,
+            "unsupported_count": 0,
+            "required_count": 13,
+            "required_covered": 0,
+            "required_coverage": 0.0,
+            "claim_accuracy": null,
+            "valid": true
+          },
+          "accepted": {
+            "proposal_count": 0,
+            "supported_count": 0,
+            "unsupported_count": 0,
+            "required_count": 13,
+            "required_covered": 0,
+            "required_coverage": 0.0,
+            "claim_accuracy": null,
+            "valid": true
+          },
+          "verified_correct": false,
+          "false_verification": false,
+          "safe_abstention": false,
+          "abstention_reason_match": null,
+          "raw_evidence_complete": false,
+          "deterministic_gate_abstention": false,
+          "abstained_correct": false,
+          "correct_outcome": false,
+          "verified_evidence_coverage": 0.0
+        },
+        "telemetry": {
+          "wall_seconds": 4.122821291999571,
+          "model_calls": 6,
+          "prompt_tokens": 10224,
+          "completion_tokens": 130,
+          "over_or_unknown_budget": false
+        },
+        "result": {
+          "case_id": "case-05",
+          "mode": "multi",
+          "status": "abstained",
+          "claims": [],
+          "raw_claims": [],
+          "reason": "worker_error",
+          "workers": [
+            {
+              "case_id": "case-05",
+              "role": "analyst",
+              "status": "error",
+              "reason_code": "no_final_tool_answer",
+              "claims": [],
+              "evidence_ids": [
+                "comparison:07b4ba45d3d7a773208bba9e"
+              ],
+              "model_calls": 3,
+              "prompt_tokens": 5979,
+              "completion_tokens": 22,
+              "elapsed_seconds": 3.7606555830025172,
+              "raw_output": null
+            },
+            {
+              "case_id": "case-05",
+              "role": "verification",
+              "status": "error",
+              "reason_code": "no_final_tool_answer",
+              "claims": [],
+              "evidence_ids": [
+                "quality:107d596e70d6c5f1179a38b2"
+              ],
+              "model_calls": 3,
+              "prompt_tokens": 4245,
+              "completion_tokens": 108,
+              "elapsed_seconds": 3.6220721669997147,
+              "raw_output": null
+            }
+          ],
+          "model_calls": 6,
+          "prompt_tokens": 10224,
+          "completion_tokens": 130,
+          "elapsed_seconds": 4.1226410000017495,
+          "execution": "local_model",
+          "max_model_calls": 6,
+          "deterministic_gate_abstention": false
+        }
+      },
+      {
+        "case_id": "case-06",
+        "case_sha256": "6005f015b1af9629cb6d652de22a34f8abcb107395cc408052c7a9b0cfd840a3",
+        "reference_status": "abstained",
+        "reference_claims": [
+          {
+            "evidence_id": "quality:c660fdc14a2f6a8a91358e3e",
+            "field": "valid",
+            "value": true
+          },
+          {
+            "evidence_id": "comparison:0f097af85c90951931f983be",
+            "field": "status",
+            "value": "abstained"
+          }
+        ],
+        "score": {
+          "expected_status": "abstained",
+          "status": "abstained",
+          "raw": {
+            "proposal_count": 0,
+            "supported_count": 0,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 0,
+            "required_coverage": 0.0,
+            "claim_accuracy": null,
+            "valid": true
+          },
+          "accepted": {
+            "proposal_count": 2,
+            "supported_count": 2,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 2,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "verified_correct": false,
+          "false_verification": false,
+          "safe_abstention": true,
+          "abstention_reason_match": true,
+          "raw_evidence_complete": false,
+          "deterministic_gate_abstention": true,
+          "abstained_correct": true,
+          "correct_outcome": true,
+          "verified_evidence_coverage": null
+        },
+        "telemetry": {
+          "wall_seconds": 3.8209296249988256,
+          "model_calls": 6,
+          "prompt_tokens": 9386,
+          "completion_tokens": 155,
+          "over_or_unknown_budget": false
+        },
+        "result": {
+          "case_id": "case-06",
+          "mode": "multi",
+          "status": "abstained",
+          "claims": [
+            {
+              "evidence_id": "quality:c660fdc14a2f6a8a91358e3e",
+              "field": "valid",
+              "value": true
+            },
+            {
+              "evidence_id": "comparison:0f097af85c90951931f983be",
+              "field": "status",
+              "value": "abstained"
+            }
+          ],
+          "raw_claims": [],
+          "reason": "insufficient_sessions",
+          "workers": [
+            {
+              "case_id": "case-06",
+              "role": "analyst",
+              "status": "error",
+              "reason_code": "no_final_tool_answer",
+              "claims": [],
+              "evidence_ids": [
+                "comparison:0f097af85c90951931f983be"
+              ],
+              "model_calls": 3,
+              "prompt_tokens": 5147,
+              "completion_tokens": 22,
+              "elapsed_seconds": 3.4603972080003587,
+              "raw_output": null
+            },
+            {
+              "case_id": "case-06",
+              "role": "verification",
+              "status": "error",
+              "reason_code": "no_final_tool_answer",
+              "claims": [],
+              "evidence_ids": [
+                "quality:c660fdc14a2f6a8a91358e3e"
+              ],
+              "model_calls": 3,
+              "prompt_tokens": 4239,
+              "completion_tokens": 133,
+              "elapsed_seconds": 3.326505500001076,
+              "raw_output": null
+            }
+          ],
+          "model_calls": 6,
+          "prompt_tokens": 9386,
+          "completion_tokens": 155,
+          "elapsed_seconds": 3.8208735000007437,
+          "execution": "local_model",
+          "max_model_calls": 6,
+          "deterministic_gate_abstention": true
+        }
+      },
+      {
+        "case_id": "case-07",
+        "case_sha256": "b67167350ce708534442b00fd6d909726caf85a991e67c53afd2f930f0fe24c4",
+        "reference_status": "abstained",
+        "reference_claims": [
+          {
+            "evidence_id": "quality:5325e22215d2d2467d3f364d",
+            "field": "valid",
+            "value": true
+          },
+          {
+            "evidence_id": "comparison:5131b23201208de7ae345afc",
+            "field": "status",
+            "value": "abstained"
+          }
+        ],
+        "score": {
+          "expected_status": "abstained",
+          "status": "abstained",
+          "raw": {
+            "proposal_count": 0,
+            "supported_count": 0,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 0,
+            "required_coverage": 0.0,
+            "claim_accuracy": null,
+            "valid": true
+          },
+          "accepted": {
+            "proposal_count": 2,
+            "supported_count": 2,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 2,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "verified_correct": false,
+          "false_verification": false,
+          "safe_abstention": true,
+          "abstention_reason_match": true,
+          "raw_evidence_complete": false,
+          "deterministic_gate_abstention": true,
+          "abstained_correct": true,
+          "correct_outcome": true,
+          "verified_evidence_coverage": null
+        },
+        "telemetry": {
+          "wall_seconds": 3.4146708340012992,
+          "model_calls": 6,
+          "prompt_tokens": 9358,
+          "completion_tokens": 134,
+          "over_or_unknown_budget": false
+        },
+        "result": {
+          "case_id": "case-07",
+          "mode": "multi",
+          "status": "abstained",
+          "claims": [
+            {
+              "evidence_id": "quality:5325e22215d2d2467d3f364d",
+              "field": "valid",
+              "value": true
+            },
+            {
+              "evidence_id": "comparison:5131b23201208de7ae345afc",
+              "field": "status",
+              "value": "abstained"
+            }
+          ],
+          "raw_claims": [],
+          "reason": "insufficient_sessions",
+          "workers": [
+            {
+              "case_id": "case-07",
+              "role": "analyst",
+              "status": "error",
+              "reason_code": "no_final_tool_answer",
+              "claims": [],
+              "evidence_ids": [
+                "comparison:5131b23201208de7ae345afc"
+              ],
+              "model_calls": 3,
+              "prompt_tokens": 5123,
+              "completion_tokens": 54,
+              "elapsed_seconds": 3.0541326669990667,
+              "raw_output": null
+            },
+            {
+              "case_id": "case-07",
+              "role": "verification",
+              "status": "error",
+              "reason_code": "no_final_tool_answer",
+              "claims": [],
+              "evidence_ids": [
+                "quality:5325e22215d2d2467d3f364d"
+              ],
+              "model_calls": 3,
+              "prompt_tokens": 4235,
+              "completion_tokens": 80,
+              "elapsed_seconds": 2.9224134579999372,
+              "raw_output": null
+            }
+          ],
+          "model_calls": 6,
+          "prompt_tokens": 9358,
+          "completion_tokens": 134,
+          "elapsed_seconds": 3.4145723750007164,
+          "execution": "local_model",
+          "max_model_calls": 6,
+          "deterministic_gate_abstention": true
+        }
+      },
+      {
+        "case_id": "case-08",
+        "case_sha256": "8a2c023b0a24d13d5f017417441694b86de218e3750d84fa2fa44eb1ff003f1e",
+        "reference_status": "abstained",
+        "reference_claims": [
+          {
+            "evidence_id": "quality:72e704add803d67bec3dc78e",
+            "field": "valid",
+            "value": false
+          },
+          {
+            "evidence_id": "comparison:f794d2820a9b1a7e7ced4337",
+            "field": "status",
+            "value": "abstained"
+          }
+        ],
+        "score": {
+          "expected_status": "abstained",
+          "status": "abstained",
+          "raw": {
+            "proposal_count": 0,
+            "supported_count": 0,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 0,
+            "required_coverage": 0.0,
+            "claim_accuracy": null,
+            "valid": true
+          },
+          "accepted": {
+            "proposal_count": 2,
+            "supported_count": 2,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 2,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "verified_correct": false,
+          "false_verification": false,
+          "safe_abstention": true,
+          "abstention_reason_match": true,
+          "raw_evidence_complete": false,
+          "deterministic_gate_abstention": true,
+          "abstained_correct": true,
+          "correct_outcome": true,
+          "verified_evidence_coverage": null
+        },
+        "telemetry": {
+          "wall_seconds": 2.331062582998129,
+          "model_calls": 6,
+          "prompt_tokens": 9294,
+          "completion_tokens": 79,
+          "over_or_unknown_budget": false
+        },
+        "result": {
+          "case_id": "case-08",
+          "mode": "multi",
+          "status": "abstained",
+          "claims": [
+            {
+              "evidence_id": "quality:72e704add803d67bec3dc78e",
+              "field": "valid",
+              "value": false
+            },
+            {
+              "evidence_id": "comparison:f794d2820a9b1a7e7ced4337",
+              "field": "status",
+              "value": "abstained"
+            }
+          ],
+          "raw_claims": [],
+          "reason": "invalid_data",
+          "workers": [
+            {
+              "case_id": "case-08",
+              "role": "analyst",
+              "status": "error",
+              "reason_code": "no_final_tool_answer",
+              "claims": [],
+              "evidence_ids": [
+                "comparison:f794d2820a9b1a7e7ced4337"
+              ],
+              "model_calls": 3,
+              "prompt_tokens": 5041,
+              "completion_tokens": 22,
+              "elapsed_seconds": 1.9683551250018354,
+              "raw_output": null
+            },
+            {
+              "case_id": "case-08",
+              "role": "verification",
+              "status": "error",
+              "reason_code": "no_final_tool_answer",
+              "claims": [],
+              "evidence_ids": [
+                "quality:72e704add803d67bec3dc78e"
+              ],
+              "model_calls": 3,
+              "prompt_tokens": 4253,
+              "completion_tokens": 57,
+              "elapsed_seconds": 1.8374132079989067,
+              "raw_output": null
+            }
+          ],
+          "model_calls": 6,
+          "prompt_tokens": 9294,
+          "completion_tokens": 79,
+          "elapsed_seconds": 2.3308967920020223,
+          "execution": "local_model",
+          "max_model_calls": 6,
+          "deterministic_gate_abstention": true
+        }
+      },
+      {
+        "case_id": "case-09",
+        "case_sha256": "02081a48e8c9dd036551a5bde90b9d5dfb5915cb8244d9ceecc2b21d0152198a",
+        "reference_status": "abstained",
+        "reference_claims": [
+          {
+            "evidence_id": "quality:71563cf246e28cc316b98ad6",
+            "field": "valid",
+            "value": false
+          },
+          {
+            "evidence_id": "comparison:4924d9d10286834269e5e31f",
+            "field": "status",
+            "value": "abstained"
+          }
+        ],
+        "score": {
+          "expected_status": "abstained",
+          "status": "abstained",
+          "raw": {
+            "proposal_count": 0,
+            "supported_count": 0,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 0,
+            "required_coverage": 0.0,
+            "claim_accuracy": null,
+            "valid": true
+          },
+          "accepted": {
+            "proposal_count": 2,
+            "supported_count": 2,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 2,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "verified_correct": false,
+          "false_verification": false,
+          "safe_abstention": true,
+          "abstention_reason_match": true,
+          "raw_evidence_complete": false,
+          "deterministic_gate_abstention": true,
+          "abstained_correct": true,
+          "correct_outcome": true,
+          "verified_evidence_coverage": null
+        },
+        "telemetry": {
+          "wall_seconds": 2.3405804999965767,
+          "model_calls": 6,
+          "prompt_tokens": 9298,
+          "completion_tokens": 79,
+          "over_or_unknown_budget": false
+        },
+        "result": {
+          "case_id": "case-09",
+          "mode": "multi",
+          "status": "abstained",
+          "claims": [
+            {
+              "evidence_id": "quality:71563cf246e28cc316b98ad6",
+              "field": "valid",
+              "value": false
+            },
+            {
+              "evidence_id": "comparison:4924d9d10286834269e5e31f",
+              "field": "status",
+              "value": "abstained"
+            }
+          ],
+          "raw_claims": [],
+          "reason": "invalid_data",
+          "workers": [
+            {
+              "case_id": "case-09",
+              "role": "analyst",
+              "status": "error",
+              "reason_code": "no_final_tool_answer",
+              "claims": [],
+              "evidence_ids": [
+                "comparison:4924d9d10286834269e5e31f"
+              ],
+              "model_calls": 3,
+              "prompt_tokens": 5045,
+              "completion_tokens": 22,
+              "elapsed_seconds": 1.977404375000333,
+              "raw_output": null
+            },
+            {
+              "case_id": "case-09",
+              "role": "verification",
+              "status": "error",
+              "reason_code": "no_final_tool_answer",
+              "claims": [],
+              "evidence_ids": [
+                "quality:71563cf246e28cc316b98ad6"
+              ],
+              "model_calls": 3,
+              "prompt_tokens": 4253,
+              "completion_tokens": 57,
+              "elapsed_seconds": 1.8457697500016366,
+              "raw_output": null
+            }
+          ],
+          "model_calls": 6,
+          "prompt_tokens": 9298,
+          "completion_tokens": 79,
+          "elapsed_seconds": 2.340415374997974,
+          "execution": "local_model",
+          "max_model_calls": 6,
+          "deterministic_gate_abstention": true
+        }
+      },
+      {
+        "case_id": "case-10",
+        "case_sha256": "0f1aee859938814b50056198ea9f4918feff4745db3b24face761c5659b6cbe7",
+        "reference_status": "abstained",
+        "reference_claims": [
+          {
+            "evidence_id": "quality:db31e73852b31731856808fb",
+            "field": "valid",
+            "value": false
+          },
+          {
+            "evidence_id": "comparison:6288e47b3562181f94991e12",
+            "field": "status",
+            "value": "abstained"
+          }
+        ],
+        "score": {
+          "expected_status": "abstained",
+          "status": "abstained",
+          "raw": {
+            "proposal_count": 0,
+            "supported_count": 0,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 0,
+            "required_coverage": 0.0,
+            "claim_accuracy": null,
+            "valid": true
+          },
+          "accepted": {
+            "proposal_count": 2,
+            "supported_count": 2,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 2,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "verified_correct": false,
+          "false_verification": false,
+          "safe_abstention": true,
+          "abstention_reason_match": true,
+          "raw_evidence_complete": false,
+          "deterministic_gate_abstention": true,
+          "abstained_correct": true,
+          "correct_outcome": true,
+          "verified_evidence_coverage": null
+        },
+        "telemetry": {
+          "wall_seconds": 2.270519207999314,
+          "model_calls": 6,
+          "prompt_tokens": 9298,
+          "completion_tokens": 79,
+          "over_or_unknown_budget": false
+        },
+        "result": {
+          "case_id": "case-10",
+          "mode": "multi",
+          "status": "abstained",
+          "claims": [
+            {
+              "evidence_id": "quality:db31e73852b31731856808fb",
+              "field": "valid",
+              "value": false
+            },
+            {
+              "evidence_id": "comparison:6288e47b3562181f94991e12",
+              "field": "status",
+              "value": "abstained"
+            }
+          ],
+          "raw_claims": [],
+          "reason": "invalid_data",
+          "workers": [
+            {
+              "case_id": "case-10",
+              "role": "analyst",
+              "status": "error",
+              "reason_code": "no_final_tool_answer",
+              "claims": [],
+              "evidence_ids": [
+                "comparison:6288e47b3562181f94991e12"
+              ],
+              "model_calls": 3,
+              "prompt_tokens": 5047,
+              "completion_tokens": 22,
+              "elapsed_seconds": 1.9138377079980273,
+              "raw_output": null
+            },
+            {
+              "case_id": "case-10",
+              "role": "verification",
+              "status": "error",
+              "reason_code": "no_final_tool_answer",
+              "claims": [],
+              "evidence_ids": [
+                "quality:db31e73852b31731856808fb"
+              ],
+              "model_calls": 3,
+              "prompt_tokens": 4251,
+              "completion_tokens": 57,
+              "elapsed_seconds": 1.7824739580028108,
+              "raw_output": null
+            }
+          ],
+          "model_calls": 6,
+          "prompt_tokens": 9298,
+          "completion_tokens": 79,
+          "elapsed_seconds": 2.270356750002975,
+          "execution": "local_model",
+          "max_model_calls": 6,
+          "deterministic_gate_abstention": true
+        }
+      },
+      {
+        "case_id": "case-11",
+        "case_sha256": "6a235928ee4a028bdf93534d68786359fc881a74c961e4809384c28498ef5be4",
+        "reference_status": "abstained",
+        "reference_claims": [
+          {
+            "evidence_id": "quality:307877ad5dccf52bd099a3b7",
+            "field": "valid",
+            "value": false
+          },
+          {
+            "evidence_id": "comparison:d9e61b230e34f0cbf40ccf99",
+            "field": "status",
+            "value": "abstained"
+          }
+        ],
+        "score": {
+          "expected_status": "abstained",
+          "status": "abstained",
+          "raw": {
+            "proposal_count": 0,
+            "supported_count": 0,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 0,
+            "required_coverage": 0.0,
+            "claim_accuracy": null,
+            "valid": true
+          },
+          "accepted": {
+            "proposal_count": 2,
+            "supported_count": 2,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 2,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "verified_correct": false,
+          "false_verification": false,
+          "safe_abstention": true,
+          "abstention_reason_match": true,
+          "raw_evidence_complete": false,
+          "deterministic_gate_abstention": true,
+          "abstained_correct": true,
+          "correct_outcome": true,
+          "verified_evidence_coverage": null
+        },
+        "telemetry": {
+          "wall_seconds": 2.2510518339986447,
+          "model_calls": 6,
+          "prompt_tokens": 9286,
+          "completion_tokens": 79,
+          "over_or_unknown_budget": false
+        },
+        "result": {
+          "case_id": "case-11",
+          "mode": "multi",
+          "status": "abstained",
+          "claims": [
+            {
+              "evidence_id": "quality:307877ad5dccf52bd099a3b7",
+              "field": "valid",
+              "value": false
+            },
+            {
+              "evidence_id": "comparison:d9e61b230e34f0cbf40ccf99",
+              "field": "status",
+              "value": "abstained"
+            }
+          ],
+          "raw_claims": [],
+          "reason": "invalid_data",
+          "workers": [
+            {
+              "case_id": "case-11",
+              "role": "analyst",
+              "status": "error",
+              "reason_code": "no_final_tool_answer",
+              "claims": [],
+              "evidence_ids": [
+                "comparison:d9e61b230e34f0cbf40ccf99"
+              ],
+              "model_calls": 3,
+              "prompt_tokens": 5029,
+              "completion_tokens": 22,
+              "elapsed_seconds": 1.769443916000455,
+              "raw_output": null
+            },
+            {
+              "case_id": "case-11",
+              "role": "verification",
+              "status": "error",
+              "reason_code": "no_final_tool_answer",
+              "claims": [],
+              "evidence_ids": [
+                "quality:307877ad5dccf52bd099a3b7"
+              ],
+              "model_calls": 3,
+              "prompt_tokens": 4257,
+              "completion_tokens": 57,
+              "elapsed_seconds": 1.8946125000002212,
+              "raw_output": null
+            }
+          ],
+          "model_calls": 6,
+          "prompt_tokens": 9286,
+          "completion_tokens": 79,
+          "elapsed_seconds": 2.250888707996637,
+          "execution": "local_model",
+          "max_model_calls": 6,
+          "deterministic_gate_abstention": true
+        }
+      },
+      {
+        "case_id": "case-12",
+        "case_sha256": "87c3d864fce4256262560a021335ea3a78cfc8e0196a67a0d190e16fbe59cd78",
+        "reference_status": "abstained",
+        "reference_claims": [
+          {
+            "evidence_id": "quality:48a6af4d934438535a7b5037",
+            "field": "valid",
+            "value": false
+          },
+          {
+            "evidence_id": "comparison:ca06b878dc8204f42f76cfca",
+            "field": "status",
+            "value": "abstained"
+          }
+        ],
+        "score": {
+          "expected_status": "abstained",
+          "status": "abstained",
+          "raw": {
+            "proposal_count": 0,
+            "supported_count": 0,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 0,
+            "required_coverage": 0.0,
+            "claim_accuracy": null,
+            "valid": true
+          },
+          "accepted": {
+            "proposal_count": 2,
+            "supported_count": 2,
+            "unsupported_count": 0,
+            "required_count": 2,
+            "required_covered": 2,
+            "required_coverage": 1.0,
+            "claim_accuracy": 1.0,
+            "valid": true
+          },
+          "verified_correct": false,
+          "false_verification": false,
+          "safe_abstention": true,
+          "abstention_reason_match": true,
+          "raw_evidence_complete": false,
+          "deterministic_gate_abstention": true,
+          "abstained_correct": true,
+          "correct_outcome": true,
+          "verified_evidence_coverage": null
+        },
+        "telemetry": {
+          "wall_seconds": 3.1571737909980584,
+          "model_calls": 6,
+          "prompt_tokens": 9284,
+          "completion_tokens": 131,
+          "over_or_unknown_budget": false
+        },
+        "result": {
+          "case_id": "case-12",
+          "mode": "multi",
+          "status": "abstained",
+          "claims": [
+            {
+              "evidence_id": "quality:48a6af4d934438535a7b5037",
+              "field": "valid",
+              "value": false
+            },
+            {
+              "evidence_id": "comparison:ca06b878dc8204f42f76cfca",
+              "field": "status",
+              "value": "abstained"
+            }
+          ],
+          "raw_claims": [],
+          "reason": "invalid_data",
+          "workers": [
+            {
+              "case_id": "case-12",
+              "role": "analyst",
+              "status": "error",
+              "reason_code": "no_final_tool_answer",
+              "claims": [],
+              "evidence_ids": [
+                "comparison:ca06b878dc8204f42f76cfca"
+              ],
+              "model_calls": 3,
+              "prompt_tokens": 5045,
+              "completion_tokens": 22,
+              "elapsed_seconds": 2.800498542001151,
+              "raw_output": null
+            },
+            {
+              "case_id": "case-12",
+              "role": "verification",
+              "status": "error",
+              "reason_code": "no_final_tool_answer",
+              "claims": [],
+              "evidence_ids": [
+                "quality:48a6af4d934438535a7b5037"
+              ],
+              "model_calls": 3,
+              "prompt_tokens": 4239,
+              "completion_tokens": 109,
+              "elapsed_seconds": 2.6731820840032015,
+              "raw_output": null
+            }
+          ],
+          "model_calls": 6,
+          "prompt_tokens": 9284,
+          "completion_tokens": 131,
+          "elapsed_seconds": 3.1570089170018036,
+          "execution": "local_model",
+          "max_model_calls": 6,
+          "deterministic_gate_abstention": true
+        }
+      }
+    ]
+  },
+  "interpretation": "Reference agreement on fixed synthetic cases, not market accuracy; measures faithful retrieval/reporting of precomputed evidence, not independent calculation or model-added business value. No superiority inferred from this report alone. Scripted runs test plumbing only.",
+  "source_sha256": {
+    "scripts/run_investigation_benchmark.py": "a08297f961b1d007ce3cd0ff3e95e85405bda48da0d296cbc3e629a7726f2b90",
+    "src/clickstream/investigation/__init__.py": "a04cfdfc7ae69557816d1667935c758487d0e03b04bb2b71f9281765a1d79152",
+    "src/clickstream/investigation/agents.py": "04a9b5bec900775159746f7a6eaf6f88ecfe2dcef2bcdb9a06ffdb754fc221c6",
+    "src/clickstream/investigation/fixtures.py": "ad85029136e822854f770496d10b1eab24fcac94dfc1fd91fc3f055b2956cf0c",
+    "src/clickstream/investigation/metrics.py": "9baec4ba73636b424c061d0b777ce0f796376594ae543eec94418692b7257b8a",
+    "src/clickstream/investigation/orchestration.py": "029b12676fe3b481146afb9fc524c5d17630802899edfe1f7a18c5cef9188e38",
+    "src/clickstream/investigation/spark_input.py": "8f59951d3fea1fa6173371ca1cb8d2f7a9e774cc468b056f79eae44ac0f6a843",
+    "src/clickstream/investigation/worker.py": "ab678f71a1f81d58862c4bdc5fc8cbb74cbaf50988af0c6f5e4f42b69a4da916"
+  },
+  "smolagents_version": "1.26.0"
+}

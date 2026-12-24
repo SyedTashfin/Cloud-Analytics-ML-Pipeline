@@ -25,6 +25,33 @@ evaluates a baseline conversion model, and exports lightweight aggregates for a
 Streamlit dashboard. The project supports local execution and Google Cloud
 Dataproc Serverless with a consistent configuration model.
 
+## Evidence-bound agent investigation (experimental)
+
+The existing Spark pipeline now has an investigation extension for session conversion. It separates evidence generation from model reporting, so a failed specialist cannot turn an unsupported number into a verified finding.
+
+- **Data:** reuse the original session-feature contract, with distinct sessions and explicit period/cohort denominators.
+- **Agents:** [Hugging Face smolagents](https://github.com/huggingface/smolagents) ToolCallingAgent, using a local Ollama model and separate worker processes with role-scoped, read-only aggregate tools.
+- **Verification:** deterministic claim validation, required evidence coverage, and explicit abstention on invalid data or failed/incomplete workers.
+- **Evaluation:** frozen synthetic cases; deterministic baseline, single agent, and specialist agents share the same evidence and a bounded model-call budget for the agent branches.
+
+This is an experimental engineering extension, not a hosted analytics product. The workers have isolated execution state, not an OS-level security sandbox. Model tools report precomputed evidence; they do not prove causal explanations or independently calculate metrics. The legacy Spark and Streamlit paths are unchanged.
+
+[Architecture decision](docs/adr/0001-evidence-bound-investigation.md) · [Evaluation protocol](docs/investigation-evaluation.md)
+
+```bash
+python3.11 -m venv .venv-investigation
+source .venv-investigation/bin/activate
+python -m pip install --require-hashes -r requirements.investigation.txt
+PYTHONPATH=src python -m pytest -q tests
+python scripts/investigate_conversion.py --case-id case-02
+python scripts/run_investigation_benchmark.py --modes baseline --output /tmp/conversion-baseline.json
+python scripts/run_investigation_benchmark.py --scripted --output /tmp/conversion-scripted.json
+```
+
+The operator CLI defaults to verified deterministic findings and accepts synthetic case IDs or explicitly selected project-local features. The `--mode single` and `--mode multi` options invoke local agent workers; use only for experiments. Install `requirements.investigation-spark.txt` in the same environment for the optional local Parquet adapter (Java 17 required). See `python scripts/investigate_conversion.py --help`.
+
+Scripted evaluation tests the actual agent runtime plumbing without model calls. The live comparison is opt-in and uses an existing local `qwen2.5:3b-instruct` model. See the protocol for reproduction and interpretation.
+
 ## Recruiter snapshot
 - Shows end-to-end data engineering maturity: ingestion, feature engineering, model training, reporting, and dashboard export
 - Strong cloud parity story with local and GCP execution paths driven by config

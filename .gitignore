@@ -11,3 +11,11 @@ processed/
 **/_SUCCESS
 **/*.crc
 **/._*
+
+# Python investigation environment / local artifact output
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+.investigation-runs/
+.venv-investigation/

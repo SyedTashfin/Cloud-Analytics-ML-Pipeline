@@ -1,0 +1,2 @@
+# Additional dependency for the optional Spark adapter integration test.
+pyspark==3.5.1
