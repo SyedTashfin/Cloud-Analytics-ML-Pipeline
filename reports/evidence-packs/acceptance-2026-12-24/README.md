@@ -26,3 +26,5 @@ python scripts/run_evidence_pack_acceptance.py --output /tmp/metric-evidence-acc
 ```
 
 The harness creates fresh disposable copies, generates 100,052 bytes of coherent synthetic events, and invokes the existing ingestion and feature stages. It does not read the user's local datasets. Re-run timings will vary; the deterministic pack content and independent oracle agreement are the relevant gates. The loopback HTTP API is exercised directly in this report; browser functionality is covered separately by Playwright and live local testing.
+
+Separate actual browser test: the opt-in loopback workspace ran both a verified and a withheld fixture on 1440, 390 and 320 px viewports. Initial JSON reserialization silently normalized integral floating-point values, invalidating the Python canonical hash even though the parsed JavaScript objects agreed. The corrected download preserves the validated original HTTP bytes. The downloaded file was byte-identical to the frozen pack and passed both offline and source-aware CLI verification. The real HTTP browser roundtrip is now a CI gate.

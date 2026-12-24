@@ -87,6 +87,8 @@ python scripts/export_investigation_replay.py
 python scripts/serve_investigation.py --registry examples/registry.frozen.json
 ```
 
+Open the printed local URL, select **Saved investigations**, choose an approved definition and explicitly click **Run investigation**. Review the counts and evidence fingerprints; **Download JSON** is a deliberate local browser action that preserves the exact validated server bytes. The browser does not independently authenticate the source.
+
 The server is bound to 127.0.0.1 and never needs a paid model for registry comparisons. The public website serves the recorded synthetic benchmark only. No local registry, source, or real-data pack is uploaded by these commands.
 
 ## What verification establishes
