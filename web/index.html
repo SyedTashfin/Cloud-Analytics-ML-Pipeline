@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#0b0b0b" />
   <meta name="description" content="Metric Evidence checks what changed in checkout conversion and produces portable, verifiable evidence for product teams and AI agents." />
   <title>Metric Evidence — Make sense of conversion changes</title>
   <link rel="icon" type="image/svg+xml" href="./src/mark.svg" />
@@ -13,7 +13,7 @@
   <a class="skip" href="#content">Skip to content</a>
   <header class="site-header">
     <div class="frame header-inner">
-      <a class="wordmark" href="./" aria-label="Metric Evidence home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 3h4l6 7 6-7h4v18h-4V9l-6 7-6-7v12H2z" fill="#315d94"/><path d="m2 3 10 7v6L2 9z" fill="#7d9bb8"/></svg>Metric Evidence</a>
+      <a class="wordmark" href="./" aria-label="Metric Evidence home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 3h4l6 7 6-7h4v18h-4V9l-6 7-6-7v12H2z" fill="#ef8e5e"/><path d="m2 3 10 7v6L2 9z" fill="#e1dfd9"/></svg>Metric Evidence</a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="./" aria-current="page">Overview</a><a href="./workbench.html">Investigations</a><a href="./handoff.html">Agent handoff</a>
       </nav>
@@ -23,7 +23,7 @@
   <main id="content" class="frame landing-main" tabindex="-1">
     <section class="intro">
       <div>
-        <h1>Conversion dropped. What changed?</h1>
+        <h1 aria-label="Conversion dropped. What changed?">Conversion dropped.<br /><span class="headline-tail">What changed?</span></h1>
         <p>Separate a change in purchase conversion from a change in who visited. Check the underlying counts before making a decision.</p>
       </div>
       <div class="intro-actions">
@@ -34,17 +34,18 @@
     <p class="quiet">Open source · Recorded synthetic example · No account, API key or upload required</p>
 
     <figure class="evidence-artifact">
+      <div class="dashboard-chrome"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 3h4l6 7 6-7h4v18h-4V9l-6 7-6-7v12H2z" fill="#ef8e5e"/><path d="m2 3 10 7v6L2 9z" fill="#e1dfd9"/></svg>Investigation / Conversion decline</span><a href="./workbench.html">Open workbench <span aria-hidden="true">↗</span></a></div>
       <div class="artifact-top">
         <div><h2>Checkout conversion</h2><p>Recorded comparison · 18–24 Apr vs 28 Apr–4 May 2026</p></div>
         <span class="artifact-state"><span aria-hidden="true">✓</span> Verified</span>
       </div>
+      <div class="metric-strip">
+        <div class="artifact-numbers"><strong>41<span>%</span></strong><span class="arrow" aria-hidden="true">→</span><strong>22<span>%</span></strong></div>
+        <span class="artifact-change">−19 pp</span>
+      </div>
+      <div class="artifact-counts"><span>41 of 100 sessions before</span><span>22 of 100 after</span></div>
       <div class="artifact-main">
         <div class="analysis-side">
-          <div class="metric-strip">
-            <div class="artifact-numbers"><strong>41<span>%</span></strong><span class="arrow" aria-hidden="true">→</span><strong>22<span>%</span></strong></div>
-            <span class="artifact-change">−19 pp</span>
-          </div>
-          <div class="artifact-counts"><span>41 of 100 sessions before</span><span>22 of 100 after</span></div>
           <div class="waterfall" role="img" aria-label="Conversion declined from 41 percent to 22 percent: 10 percentage points from conversion within dayparts, and 9 percentage points from traffic mix.">
             <div class="chart-lines" aria-hidden="true"><span>50%</span><span>25%</span><span>0%</span></div>
             <div class="chart" aria-hidden="true">

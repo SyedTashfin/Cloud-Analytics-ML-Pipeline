@@ -81,7 +81,17 @@ test('keyboard skip, scenario, mode, tabs and visible focus keep meaningful stat
  await mode.focus();await page.keyboard.press('Space');
  await expect(mode).toHaveAttribute('aria-pressed','true');
  expect(await mode.evaluate(el=>getComputedStyle(el).outlineStyle)).toBe('solid');
- expect(await mode.evaluate(el=>getComputedStyle(el).outlineColor)).toBe('rgb(255, 255, 255)');
+ // A selected control's focus indicator must contrast with its own fill,
+ // rather than depend on the palette used by a previous theme.
+ const focusContrast=await mode.evaluate(el=>{
+   const style=getComputedStyle(el);
+   const luminance=color=>color.match(/[\d.]+/g).map(Number).slice(0,3)
+     .map(v=>{const s=v/255;return s<=.04045?s/12.92:((s+.055)/1.055)**2.4})
+     .reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+   const outline=luminance(style.outlineColor),fill=luminance(style.backgroundColor);
+   return (Math.max(outline,fill)+.05)/(Math.min(outline,fill)+.05);
+ });
+ expect(focusContrast).toBeGreaterThanOrEqual(3);
  await page.getByRole('tab',{name:'Overview'}).focus();await page.keyboard.press('ArrowRight');
  await expect(page.getByRole('tab',{name:'Evidence'})).toBeFocused();
  await expect(page.getByRole('tabpanel',{name:'Evidence'})).toBeVisible();
@@ -132,4 +142,17 @@ test('local workspace keyboard focus, status/error semantics and contrast at nar
  await expect(page.getByRole('alert')).toContainText('No evidence pack was returned');
  await page.getByRole('button',{name:'Recorded demo'}).click();
  await expect(page.getByRole('button',{name:'Saved investigations'})).toBeFocused();
+});
+
+test('public overview and handoff remain readable in the selected palette',async({page})=>{
+ for(const width of [1440,390,320]){
+   await page.setViewportSize({width,height:900});
+   await page.goto('/');
+   await textContrast(page,width+' product overview');
+   await page.goto('/handoff.html');
+   await textContrast(page,width+' invalid handoff');
+   await page.getByRole('radio',{name:'Valid data',exact:true}).check();
+   await expect(page.locator('#tool-status')).toHaveText('Comparison verified');
+   await textContrast(page,width+' valid handoff');
+ }
 });
