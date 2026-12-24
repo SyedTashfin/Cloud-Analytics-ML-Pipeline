@@ -86,12 +86,15 @@ An independent verifier checks arithmetic, evidence references, versioned calcul
 
 - [Integration acceptance](reports/evidence-packs/acceptance-2026-12-24/): 959 generated events became 400 distinct Spark sessions; three comparisons produced identical packs for each comparison across CLI, stdio MCP and loopback HTTP (nine packs total). Changing one selected session invalidated source-aware verification of the original pack; its offline consistency remained intact.
 - [Recorded V2 evaluation](reports/investigation/v2/README.md): both agent modes verified 8/8 valid cases and blocked 4/4 invalid cases, with zero false verification. In this run, the specialist pair selected exact references in 12/12 decisions versus 8/12 for the single agent, requiring 48 versus 24 model calls. Reference completeness improved; numerical accuracy did not.
+- [Fresh 32-case local holdout](reports/investigation/holdout-2026-12-24/): both modes correctly verified 20 valid cases and withheld 12 invalid cases; the pair selected exact references in 32/32 vs 20/32 for a single analyst (128 vs 64 calls). Zero false publications in either mode, because trusted deterministic gates control publication. No numeric superiority.
 - [Import and bounded scale](reports/evidence-packs/scale-2026-12-24/): actual local synthetic inputs at 400, 2,000 and 10,000 sessions matched the independent oracle; 10,001 sessions were refused before publication. No warehouse-scale claim.
 - [Seeded contract stress](reports/evidence-packs/contract-stress-2026-12-24/): 320 generated valid cases, independent rational arithmetic, period reversal and shuffled-row invariance, malformed input, row cap and rehashed tampering; 347 tests passed.
 
+The pinned historical artifacts and their key metrics can be checked without Spark or a model: `python scripts/audit_release_evidence.py`. This verifies stored content and arithmetic, not fresh execution or source authenticity.
+
 ## Boundaries
 
-This is a local engineering prototype, not a production analytics platform or evidence of adoption. The importer is bounded to 16 MiB, 100,000 events and 10,000 sessions. A digest and verifier establish checked internal consistency, not source authenticity; aggregates can still disclose sensitive business data. Keep real-data evidence private. No differential privacy or OS sandbox is provided.
+This is a local engineering prototype, not a production analytics platform or evidence of adoption. The importer is bounded to 16 MiB, 100,000 events and 10,000 sessions. A digest and verifier establish checked internal consistency, not source authenticity; aggregates can still disclose sensitive business data. Keep real-data evidence private. Use only trusted operator-produced exports, not untrusted Parquet files or a distributed/public Spark deployment. No differential privacy or OS sandbox is provided. See [security and dependency limits](SECURITY.md).
 
 [Product hypothesis and feedback plan](docs/product-hypothesis.md)
 
