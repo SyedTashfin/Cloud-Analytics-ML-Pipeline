@@ -77,6 +77,10 @@ The local stdio MCP server exposes `list_investigations` and `compare_conversion
 
 Hermes Agent v1.0.8 discovered and directly invoked both tools in an isolated profile, returning the same synthetic pack as the CLI. This verifies MCP interoperability, not an end-to-end LLM conversation. A cloud-backed client may send aggregate tool results to its model provider.
 
+## Verified agent handoff
+
+The [local reference consumer](docs/agent-handoff.md) turns structured evidence into a private, independently recomposable report. Invalid model intent falls back to deterministic facts; withheld comparisons disclose no conversion numbers in the report. The optional fixed loopback model is synthetic-only. This is a technical reference integration, not an unrestricted agent guarantee or proof of customer adoption.
+
 ## How it works
 
 ```text

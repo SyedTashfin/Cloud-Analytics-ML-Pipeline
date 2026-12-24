@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "accepted_claims": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence_id": {
+            "pattern": "^comparison:[0-9a-f]{24}$",
+            "type": "string"
+          },
+          "field": {
+            "enum": [
+              "cohorts.0.delta_pp",
+              "cohorts.1.delta_pp"
+            ]
+          }
+        },
+        "required": [
+          "evidence_id",
+          "field"
+        ],
+        "type": "object"
+      },
+      "maxItems": 6,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "calculation_version": {
+      "const": 1
+    },
+    "model_calls": {
+      "maximum": 1,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "pack_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "reason": {
+      "enum": [
+        null,
+        "invalid_data",
+        "insufficient_sessions",
+        "invalid_intent",
+        "model_timeout",
+        "model_failed"
+      ]
+    },
+    "receipt_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "receipt_version": {
+      "const": 1
+    },
+    "renderer": {
+      "const": "metric-evidence-handoff-v1"
+    },
+    "report_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "verified",
+        "abstained",
+        "fallback"
+      ]
+    },
+    "verification_grade": {
+      "const": "offline"
+    },
+    "view": {
+      "enum": [
+        "executive",
+        "analyst"
+      ]
+    }
+  },
+  "required": [
+    "receipt_version",
+    "pack_sha256",
+    "calculation_version",
+    "verification_grade",
+    "view",
+    "renderer",
+    "accepted_claims",
+    "report_sha256",
+    "status",
+    "reason",
+    "model_calls",
+    "receipt_sha256"
+  ],
+  "title": "agent-handoff-receipt-v1",
+  "type": "object"
+}

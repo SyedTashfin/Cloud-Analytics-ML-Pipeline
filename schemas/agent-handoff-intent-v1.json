@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "intent_version": {
+      "const": 1
+    },
+    "optional_claims": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence_id": {
+            "pattern": "^comparison:[0-9a-f]{24}$",
+            "type": "string"
+          },
+          "field": {
+            "enum": [
+              "cohorts.0.delta_pp",
+              "cohorts.1.delta_pp"
+            ]
+          }
+        },
+        "required": [
+          "evidence_id",
+          "field"
+        ],
+        "type": "object"
+      },
+      "maxItems": 6,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "pack_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "view": {
+      "enum": [
+        "executive",
+        "analyst"
+      ]
+    }
+  },
+  "required": [
+    "intent_version",
+    "pack_sha256",
+    "view",
+    "optional_claims"
+  ],
+  "title": "agent-handoff-intent-v1",
+  "type": "object"
+}
