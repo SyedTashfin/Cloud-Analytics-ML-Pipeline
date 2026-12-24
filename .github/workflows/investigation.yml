@@ -58,13 +58,15 @@ jobs:
           java-version: '17'
       - run: python -m pip install --require-hashes -r requirements.investigation.txt -r requirements.investigation-spark.txt
       - name: Real Spark contracts, including separate experimental large profile
-        env:
-          METRIC_EVIDENCE_RUN_AGGREGATION_SPARK: '1'
-          METRIC_EVIDENCE_RUN_LARGE_PACK_SPARK: '1'
         run: |
           export PYSPARK_PYTHON="$(command -v python)"
           export PYSPARK_DRIVER_PYTHON="$PYSPARK_PYTHON"
-          python -m pytest -q tests/test_investigation_spark.py tests/test_investigation_packs.py tests/test_investigation_event_fixture.py tests/test_local_runtime_guard.py tests/test_investigation_batch.py tests/test_spark_aggregation_v2.py tests/test_large_packs.py tests/test_investigation_large_cli.py
+          python -m pytest -q tests/test_investigation_spark.py tests/test_investigation_packs.py tests/test_investigation_event_fixture.py tests/test_local_runtime_guard.py tests/test_investigation_batch.py
+          # Spark retains gateway state after stop. Each guarded experimental
+          # suite must own a fresh interpreter, just like the operator CLI.
+          METRIC_EVIDENCE_RUN_AGGREGATION_SPARK=1 python -m pytest -q tests/test_spark_aggregation_v2.py
+          METRIC_EVIDENCE_RUN_LARGE_PACK_SPARK=1 python -m pytest -q tests/test_large_packs.py
+          python -m pytest -q tests/test_investigation_large_cli.py
       - name: Reproduce actual synthetic version-2 CLI pack and source mutation
         run: |
           export PYSPARK_PYTHON="$(command -v python)"
