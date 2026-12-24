@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
+import errno
 import json
 import os
 from pathlib import Path
@@ -62,6 +64,15 @@ def read_bundle_file(path: Path | str) -> dict:
         raise BatchError("bundle_file_refused") from None
 
 
+def _sync_directory(fd: int) -> None:
+    try:
+        os.fsync(fd)
+    except OSError as exc:
+        # Some filesystems do not support directory fsync.
+        if exc.errno not in (errno.EINVAL, errno.ENOTSUP):
+            raise
+
+
 def export_bundle(path: Path | str, encoded: bytes) -> None:
     # Private 0600 inode and anchored directory. Never replace an existing target.
     if len(encoded) > MAX_BUNDLE_BYTES:
@@ -69,6 +80,7 @@ def export_bundle(path: Path | str, encoded: bytes) -> None:
     target = Path(path)
     tmp = None
     dfd = None
+    linked = False
     try:
         if not target.name or target.name in (".", ".."):
             raise BatchError("export_refused")
@@ -83,12 +95,30 @@ def export_bundle(path: Path | str, encoded: bytes) -> None:
             file.flush()
             os.fsync(file.fileno())
         os.link(tmp, target.name, src_dir_fd=dfd, dst_dir_fd=dfd, follow_symlinks=False)
+        linked = True
+        os.unlink(tmp, dir_fd=dfd)
+        tmp = None
+        _sync_directory(dfd)
     except FileExistsError:
         raise BatchError("export_exists") from None
     except BatchError:
         raise
+    except KeyboardInterrupt:
+        # A signal immediately after link may precede the assignment to linked.
+        # Check whether the final entry is our staged inode without following it.
+        if not linked and tmp is not None and dfd is not None:
+            try:
+                staged = os.stat(tmp, dir_fd=dfd, follow_symlinks=False)
+                final = os.stat(target.name, dir_fd=dfd, follow_symlinks=False)
+                linked = (staged.st_dev, staged.st_ino) == (final.st_dev, final.st_ino)
+            except OSError:
+                pass
+        if linked:
+            raise BatchError("publication_uncertain") from None
+        raise
     except Exception:
-        raise BatchError("export_refused") from None
+        # Once linked, the complete final inode is retained even on sync error.
+        raise BatchError("publication_uncertain" if linked else "export_refused") from None
     finally:
         if tmp is not None:
             try:
@@ -108,6 +138,34 @@ def _environment(scratch: str) -> dict:
     return env
 
 
+def _kill_and_reap(proc: subprocess.Popen) -> None:
+    # The worker is a new process-group leader. Kill descendants (e.g. the
+    # local Spark JVM) even if the group leader has already exited.
+    try:
+        os.killpg(proc.pid, signal.SIGKILL)
+    except ProcessLookupError:
+        pass
+    finally:
+        proc.wait()
+
+
+class _Termination(KeyboardInterrupt):
+    """Turn CLI SIGTERM into a normal cleanup path (not a raw traceback)."""
+
+
+def _on_terminate(_signum, _frame):
+    raise _Termination
+
+
+@contextmanager
+def _termination_handler():
+    previous = signal.signal(signal.SIGTERM, _on_terminate)
+    try:
+        yield
+    finally:
+        signal.signal(signal.SIGTERM, previous)
+
+
 def run_bounded(registry: dict, *, timeout: float = TIMEOUT_SECONDS) -> dict:
     definitions = normalize_registry(registry)
     # List preserves insertion order across canonical JSON serialization.
@@ -122,13 +180,13 @@ def run_bounded(registry: dict, *, timeout: float = TIMEOUT_SECONDS) -> dict:
                     try:
                         proc.communicate(request, timeout=timeout)
                     except subprocess.TimeoutExpired:
-                        try:
-                            os.killpg(proc.pid, signal.SIGKILL)
-                        except ProcessLookupError:
-                            pass
-                        proc.wait()
+                        _kill_and_reap(proc)
                         raise BatchError("batch_timeout") from None
+                    except BaseException:
+                        _kill_and_reap(proc)
+                        raise
                     if proc.returncode:
+                        _kill_and_reap(proc)
                         raise BatchError("batch_worker_refused")
                 output.seek(0)
                 raw = output.read(MAX_BUNDLE_BYTES + 1)
@@ -181,13 +239,16 @@ def _dispatch(args) -> bytes:
 
 def main(argv=None) -> int:
     try:
-        args = _parser().parse_args(argv)
-        with _quiet_cli():
-            raw = _dispatch(args)
-        sys.stdout.buffer.write(raw)
-        return 0
+        with _termination_handler():
+            args = _parser().parse_args(argv)
+            with _quiet_cli():
+                raw = _dispatch(args)
+            sys.stdout.buffer.write(raw)
+            return 0
     except (BatchError, PackCliError) as exc:
         error = str(exc)
+    except KeyboardInterrupt:
+        error = "batch_interrupted"
     except Exception:
         error = "operation_refused"
     sys.stderr.write(json.dumps({"error": error}, separators=(",", ":")) + "\n")

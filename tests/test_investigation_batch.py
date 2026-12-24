@@ -1,11 +1,15 @@
 """Operator batch parity, fail-closed boundaries and actual local Spark execution."""
 from datetime import date
 import json
+import errno
+import os
 from pathlib import Path
 import stat
 import shutil
+import signal
 import subprocess
 import sys
+import time
 
 import pytest
 
@@ -117,6 +121,96 @@ def test_timeout_and_output_limit(tmp_path, monkeypatch):
     worker.write_text("print('x' * 262145)\n")
     with pytest.raises(BatchError, match="bundle_too_large"):
         cli.run_bounded(registry(1), timeout=2)
+
+
+@pytest.mark.parametrize("sig", [signal.SIGINT, signal.SIGTERM])
+def test_interrupted_cli_kills_process_group_and_reaps_worker(tmp_path, sig):
+    marker = tmp_path / "pids.json"
+    worker = tmp_path / "fake_worker.py"
+    worker.write_text(
+        "import json, os, subprocess, sys, time\n"
+        "child = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(120)'])\n"
+        f"open({str(marker)!r}, 'w').write(json.dumps([os.getpid(), child.pid]))\n"
+        "time.sleep(120)\n"
+    )
+    regfile = tmp_path / "registry.json"
+    regfile.write_text(json.dumps({"registry_version": 1, "investigations": list(registry(1).values())}))
+    outfile = tmp_path / "must-not-exist.json"
+    wrapper = tmp_path / "wrapper.py"
+    wrapper.write_text(
+        f"import sys; sys.path.insert(0, {str(ROOT / 'scripts')!r})\n"
+        "from pathlib import Path\n"
+        "import investigation_batch as batch\n"
+        f"batch.WORKER = Path({str(worker)!r})\n"
+        "raise SystemExit(batch.main())\n"
+    )
+    parent = subprocess.Popen(
+        [sys.executable, str(wrapper), "run", "--registry", str(regfile), "--output", str(outfile)],
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+    )
+    pids = []
+    try:
+        until = time.monotonic() + 8
+        while not pids and time.monotonic() < until:
+            try:
+                pids = json.loads(marker.read_text())
+            except (OSError, ValueError):
+                time.sleep(0.03)
+        assert len(pids) == 2, "fake worker did not launch"
+        parent.send_signal(sig)
+        stdout, stderr = parent.communicate(timeout=6)
+        assert parent.returncode == 2 and stdout == b""
+        assert json.loads(stderr)["error"] == "batch_interrupted"
+        assert not outfile.exists()
+
+        def running(pid):
+            result = subprocess.run(["ps", "-o", "stat=", "-p", str(pid)],
+                                    capture_output=True, text=True)
+            return result.returncode == 0 and not result.stdout.strip().startswith("Z")
+
+        until = time.monotonic() + 3
+        while any(running(pid) for pid in pids) and time.monotonic() < until:
+            time.sleep(0.03)
+        assert not any(running(pid) for pid in pids)
+        # Direct worker is our child via CLI and must be fully reaped.
+        with pytest.raises(ProcessLookupError):
+            os.kill(pids[0], 0)
+    finally:
+        if parent.poll() is None:
+            parent.kill()
+            parent.communicate()
+        # Emergency test cleanup only; normal path has already killed group.
+        if pids:
+            try:
+                os.killpg(pids[0], signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+
+
+def test_directory_fsync_failure_retains_complete_no_replace_export(tmp_path, monkeypatch):
+    destination = tmp_path / "bundle.json"
+    encoded = b'{"a":1}\n'
+    def fail(_fd):
+        raise OSError(errno.EIO, "PRIVATE ERROR")
+    monkeypatch.setattr(cli, "_sync_directory", fail)
+    with pytest.raises(BatchError, match="^publication_uncertain$"):
+        cli.export_bundle(destination, encoded)
+    assert destination.read_bytes() == encoded
+    assert stat.S_IMODE(destination.stat().st_mode) == 0o600
+    assert list(tmp_path.iterdir()) == [destination]
+    with pytest.raises(BatchError, match="^export_exists$"):
+        cli.export_bundle(destination, b"other")
+    assert destination.read_bytes() == encoded
+
+
+def test_termination_handler_restored_on_interrupt(monkeypatch, capsys):
+    old = signal.getsignal(signal.SIGTERM)
+    def interrupted(_args):
+        raise KeyboardInterrupt
+    monkeypatch.setattr(cli, "_dispatch", interrupted)
+    assert cli.main(["run", "--registry", "unused"]) == 2
+    assert signal.getsignal(signal.SIGTERM) == old
+    assert json.loads(capsys.readouterr().err)["error"] == "batch_interrupted"
 
 
 def test_remote_environment_is_scrubbed(tmp_path, monkeypatch):
