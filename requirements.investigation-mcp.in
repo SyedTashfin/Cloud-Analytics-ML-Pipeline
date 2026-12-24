@@ -1,0 +1,4 @@
+# Optional MCP stdio adapter; independent from model/Spark dependencies.
+mcp==1.30.0
+pytest==9.0.2
+ruff==0.14.10
