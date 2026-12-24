@@ -137,6 +137,7 @@ function Benchmark({replay}){
   </div>;
 }
 const sourceLabel = src=>src==='synthetic'?'Synthetic fixture':'Local session features';
+const investigationLabel = id=>id.charAt(0).toUpperCase()+id.slice(1).replaceAll('-',' ');
 function RegistryEvidence({pack}){
   const report=pack.result,q=report.evidence[0];
   return <div className="evidence-page">
@@ -195,10 +196,10 @@ function RegistryWorkspace({definitions,replay,onBack}){
   return <div className="app registry-app">
     <header className="top"><div className="brand"><Mark/>Metric Evidence</div><span className="execution">Local workspace</span><button className="workspace-switch" onClick={onBack} disabled={busy}>Recorded demo <Icon name="external"/></button><a className="github" href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline" target="_blank" rel="noreferrer">GitHub <Icon name="external"/></a></header>
     <div className="workspace">
-      <aside className="sidebar"><h2>Saved investigations</h2><p className="registry-side-note">Approved by the local operator</p><nav aria-label="Saved investigations" className="nav-section">{definitions.map(d=><button key={d.id} className={'case-button registry-item'+(selected===d.id?' selected':'')} aria-current={selected===d.id?'true':undefined} disabled={busy} onClick={()=>choose(d.id)}><span>{d.id}</span><small>{sourceLabel(d.source)}</small></button>)}</nav><div className="sidebar-footer">Local registry · Read-only</div></aside>
+      <aside className="sidebar"><h2>Saved investigations</h2><p className="registry-side-note">Approved by the local operator</p><nav aria-label="Saved investigations" className="nav-section">{definitions.map(d=><button key={d.id} className={'case-button registry-item'+(selected===d.id?' selected':'')} aria-current={selected===d.id?'true':undefined} disabled={busy} onClick={()=>choose(d.id)}><span>{investigationLabel(d.id)}</span><small>{sourceLabel(d.source)}</small></button>)}</nav><div className="sidebar-footer">Local registry · Read-only</div></aside>
       <main className="main registry-main">
-        <label className="mobile-case"><span className="sr-only">Saved investigation</span><select aria-label="Saved investigation" value={selected} disabled={busy||!definition} onChange={e=>choose(e.target.value)}>{definitions.length?definitions.map(d=><option key={d.id} value={d.id}>{d.id}</option>):<option value="">No approved investigations</option>}</select></label>
-        <header className="page-heading registry-heading"><div><h1>{definition?definition.id:'Saved investigations'}</h1><p>Session conversion by daypart · Deterministic investigation</p></div><div className="registry-actions"><button className="control primary" disabled={!definition||busy} onClick={run}>{busy?'Running…':'Run investigation'}</button>{pack&&<button className="control" onClick={()=>downloadPack(pack)}>Download JSON</button>}</div></header>
+        <label className="mobile-case"><span className="sr-only">Saved investigation</span><select aria-label="Saved investigation" value={selected} disabled={busy||!definition} onChange={e=>choose(e.target.value)}>{definitions.length?definitions.map(d=><option key={d.id} value={d.id}>{investigationLabel(d.id)}</option>):<option value="">No approved investigations</option>}</select></label>
+        <header className="page-heading registry-heading"><div><h1>{definition?investigationLabel(definition.id):'Saved investigations'}</h1><p>Session conversion by daypart · Deterministic investigation</p></div><div className="registry-actions"><button className="control primary" disabled={!definition||busy} onClick={run}>{busy?'Running…':'Run investigation'}</button>{pack&&<button className="control" onClick={()=>downloadPack(pack)}>Download JSON</button>}</div></header>
         <div className="registry-notice"><strong>Local-only workspace.</strong> The server reads only operator-approved definitions. No source rows are uploaded or displayed. Evidence packs contain aggregate counts that may still be sensitive; download deliberately.</div>
         {definition&&<div className="toolbar registry-toolbar">
           <div className="source-type"><span>Source</span><span className="source-label">{sourceLabel(definition.source)}{definition.fixture_id?' · '+definition.fixture_id:''}</span></div>

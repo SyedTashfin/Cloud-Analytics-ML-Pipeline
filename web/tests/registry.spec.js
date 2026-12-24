@@ -59,7 +59,7 @@ test('changing saved definition clears previous metrics and no auto-run; abstain
  await page.getByRole('button',{name:'Saved investigations'}).click();
  await page.getByRole('button',{name:'Run investigation'}).click();
  await expect(page.locator('.delta')).toHaveText('−19 pp');
- await page.getByRole('button',{name:'duplicate-session Synthetic fixture'}).click();
+ await page.getByRole('button',{name:'Duplicate session Synthetic fixture'}).click();
  await expect(page.getByText('Ready to investigate',{exact:true})).toBeVisible();
  await expect(page.locator('.metric-line,.waterfall,.cohort-table')).toHaveCount(0);
  await expect(page.getByRole('button',{name:'Download JSON'})).toHaveCount(0);
