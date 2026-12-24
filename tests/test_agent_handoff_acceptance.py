@@ -487,7 +487,7 @@ def test_publication_uncertainty_leaves_complete_verifiable_bundle(tmp_path, mon
     ("duplicate-session", "abstained"),
 ])
 def test_published_json_schemas_match_runtime_receipts(case, kind):
-    import jsonschema
+    jsonschema = pytest.importorskip("jsonschema")
     pack = frozen(case)
     intent = intent_obj(pack, columns=() if kind == "abstained" else (0,))
     schema = json.loads((ROOT / "schemas" / "agent-handoff-intent-v1.json").read_bytes())
