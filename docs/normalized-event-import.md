@@ -55,3 +55,5 @@ See Google's [BigQuery export schema](https://support.google.com/analytics/answe
 ## Verification
 
 The importer tests exercise strict parsing, byte/event/session limits, cross-midnight and repeated purchases, symlink rejection, output safety, and actual local Spark readback. A disposable synthetic import of 84 events produced 48 sessions, 18 converted sessions and 36 purchase event occurrences. A named registry investigation measured 12/24 → 6/24 converted sessions (−25 percentage points), matching independent counts. The importer and pack projection fingerprints agreed. No customer data or actual GA4 export was used.
+
+The [bounded scale report](../reports/evidence-packs/scale-2026-12-24/) records actual imports and investigations at 400, 2,000 and the 10,000-session cap, source verification at the cap, and refusal of 10,001 sessions before publication. Those are synthetic local measurements, not production throughput guarantees.

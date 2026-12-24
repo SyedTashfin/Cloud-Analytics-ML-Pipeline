@@ -100,7 +100,7 @@ Run `hermes mcp test metric_evidence` to discover the two tools. A suitable **ex
 
 ## One-command disposable local demo
 
-After installing the optional MCP/Spark runtime and building the web app, run `python scripts/run_local_registry_demo.py` to generate known synthetic data in a new disposable project, import it, and start the local saved-investigation workspace. `--check-only` verifies three investigations against the independent oracle without starting the browser server. The normal server displays a loopback URL and cleans its disposable data on Ctrl-C. It never uses your existing session-feature export.
+After installing the optional MCP/Spark runtime and building the web app, run `python scripts/run_local_registry_demo.py` to generate known synthetic data in a new disposable project, import it, and start the local saved-investigation workspace. `--check-only` verifies three investigations against the independent oracle without starting the browser server. The normal server displays a loopback URL and cleans its disposable data on Ctrl-C. It never uses your existing session-feature export. The actual mobile browser demo was exercised for all three local imported comparisons; downloaded packs matched the original Spark pipeline acceptance hashes and passed CLI offline verification.
 
 ## Local review server
 
