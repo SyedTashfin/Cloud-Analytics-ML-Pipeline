@@ -15,10 +15,13 @@ from clickstream.investigation import fixtures_holdout  # noqa: E402
 def test_release_audit():
     result = audit.audit_release()
     assert result["valid"]
-    assert result["pinned_files"] == 11
+    assert result["pinned_files"] == 15
     assert result["acceptance_packs"] == 10
     assert result["scale_packs"] == 3
     assert result["batch_pack_instances"] == 76
+    assert result["large_profile"]["diverse_group_counts"] == [1927, 2598, 3740]
+    assert result["large_profile"]["above_group_cap_refused"]
+    assert result["large_profile"]["verified_sample_sessions"] == 25000
     holdout = result["holdout"]["live-qwen2.5-3b.json"]
     assert holdout["single"]["correct_decision_and_selection_cases"] == 20
     assert holdout["multi"]["correct_decision_and_selection_cases"] == 32
@@ -88,3 +91,14 @@ def test_batch_ratio_drift_refused():
     rows[0]["comparisons"][0]["elapsed_ratio_sequential_over_batch"] = 100
     with pytest.raises(audit.AuditError, match="batch_ratio"):
         audit.audit_batches(rows)
+
+
+def test_large_driver_collection_and_receipt_drift_refused():
+    data = audit.load_pinned(ROOT)
+    data[audit.LARGE + "diversity-study.json"]["observations"][0]["v2"]["driver_collections"][-1]["columns"].append("user_session")
+    with pytest.raises(audit.AuditError, match="large_driver_drift"):
+        audit.audit_large(data)
+    data = audit.load_pinned(ROOT)
+    data[audit.LARGE + "acceptance-receipt.json"]["mutation"]["old_offline_valid"] = False
+    with pytest.raises(audit.AuditError, match="large_mutation_drift"):
+        audit.audit_large(data)
