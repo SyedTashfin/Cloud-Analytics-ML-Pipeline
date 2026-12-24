@@ -15,6 +15,8 @@ Metric Evidence turns session-level data into a bounded conversion investigation
 - [**Inspect three sample packs**](reports/evidence-packs/synthetic/) — reproducible examples of verified and withheld results.
 - [**Architecture and threat model**](docs/adr/0002-reusable-local-evidence-packs.md) — trust boundaries, deterministic arithmetic, provenance and explicit limitations.
 
+The [end-to-end acceptance report](reports/evidence-packs/acceptance-2026-12-24/) records 959 synthetic raw events processed into 400 Spark sessions, three saved comparisons, nine matching packs across CLI/MCP/HTTP, and a source-change check.
+
 An agent can discover approved named investigations and request verified aggregate evidence. No arbitrary SQL, caller-supplied paths, nested model calls or public inference service. The public website uses recorded synthetic results; this is a local engineering prototype, not proof of customer adoption or production-scale reliability.
 
 ```bash

@@ -6,7 +6,7 @@ A registry is an operator-authored allowlist. It lets an analyst save several co
 
 ## Try three frozen investigations
 
-Python 3.11 and a local checkout are sufficient for the deterministic synthetic CLI; no token, endpoint or Spark is used.
+Python 3.11 on macOS/Linux (or a POSIX-compatible environment) and a local checkout are sufficient for the deterministic synthetic CLI; no token, endpoint or Spark is used.
 
 ```sh
 python3.11 scripts/investigation_pack.py list --registry examples/registry.frozen.json
@@ -98,5 +98,7 @@ An evidence pack includes its normalized definition, a versioned calculation fin
 - **Source-aware verification:** recompute against the currently approved source; matching fingerprints mean the analytical projection and output agree. This still does not establish source authorship or authorization.
 
 Packs never contain raw session IDs, arbitrary model text, file paths or credentials. Aggregates (including counts on abstentions) and hashes can still disclose sensitive business information; overlapping windows may allow differencing. There is no differential privacy or OS sandbox. Keep real-data evidence packs private, and authorize any onward transfer separately before using a cloud-backed agent. Local execution is not permission to publish sensitive data. Use `.investigation-runs/` or the ignored `.evidence-pack.json` suffix for local artifacts.
+
+See the [acceptance report](../reports/evidence-packs/acceptance-2026-12-24/README.md) for the actual raw-event → Spark → CLI/MCP/HTTP test and reproducible fixture.
 
 See the [architecture decision](adr/0002-reusable-local-evidence-packs.md) and [original measured model evaluation](../reports/investigation/v2/README.md).

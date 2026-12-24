@@ -260,7 +260,10 @@ def _copy_sources(project: Path) -> None:
 
 
 def _report_environment() -> dict:
+    java = subprocess.run(["java", "-version"], env=environment(ROOT), capture_output=True, timeout=5, check=True)
+    java_line = java.stderr.decode("utf-8", errors="replace").splitlines()[0]
     return {"python": platform.python_version(), "system": platform.system(),
+            "java": java_line, "pyyaml": version("PyYAML"),
             "architecture": platform.machine(), "spark": version("pyspark"),
             "mcp": version("mcp"), "source_files": {
                 str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
@@ -269,7 +272,10 @@ def _report_environment() -> dict:
                                     *(ROOT / "src/clickstream/pipelines").glob("*.py"),
                                     ROOT / "scripts/run_evidence_pack_acceptance.py",
                                     ROOT / "scripts/generate_registry_fixture.py",
-                                    ROOT / "examples/registry.synthetic-pipeline.json"])
+                                    ROOT / "examples/registry.synthetic-pipeline.json",
+                                    ROOT / "requirements.investigation-mcp.txt",
+                                    ROOT / "requirements.investigation-spark.txt",
+                                    ROOT / "requirements.investigation-acceptance.txt"])
             }}
 
 
