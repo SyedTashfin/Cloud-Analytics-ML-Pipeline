@@ -30,10 +30,13 @@ Use a Bash shell and the following restrictive flags for every command.
 The container runs as UID/GID 10001, with loopback-only Spark, no external
 network, no published port, no writable host mount, read-only root filesystem,
 a bounded scratch tmpfs, all capabilities dropped and no new privileges.
+The scratch mount explicitly permits native-library loading: Spark’s bundled
+Snappy JNI library is extracted there for compressed Parquet. It remains
+nonpersistent, nodev and nosuid; this is not a malicious-input sandbox.
 
 ```bash
-limits=(--rm --platform linux/amd64 --network none --read-only
-        --tmpfs /tmp:rw,nosuid,nodev,size=512m,mode=1777
+limits=(--rm --platform linux/amd64 --network none --hostname localhost --read-only
+        --tmpfs /tmp:rw,exec,nosuid,nodev,size=512m,mode=1777
         --cap-drop ALL --security-opt no-new-privileges
         --cpus 2 --memory 3g --memory-swap 3g --pids-limit 256
         --log-driver none)

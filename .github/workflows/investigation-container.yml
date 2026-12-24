@@ -63,8 +63,8 @@ jobs:
         run: |
           set -euo pipefail
           image=metric-evidence:ci
-          limits=(--rm --platform linux/amd64 --network none --read-only
-                  --tmpfs /tmp:rw,nosuid,nodev,size=512m,mode=1777
+          limits=(--rm --platform linux/amd64 --network none --hostname localhost --read-only
+                  --tmpfs /tmp:rw,exec,nosuid,nodev,size=512m,mode=1777
                   --cap-drop ALL --security-opt no-new-privileges
                   --cpus 2 --memory 3g --memory-swap 3g --pids-limit 256
                   --log-driver none)
