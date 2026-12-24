@@ -19,6 +19,7 @@ __pycache__/
 *.py[cod]
 .investigation-runs/
 .venv-investigation/
+.venv-investigation-mcp/
 
 # Web workbench build outputs
 web/node_modules/
