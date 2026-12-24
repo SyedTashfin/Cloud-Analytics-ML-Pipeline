@@ -40,7 +40,7 @@ function Icon({name,size=16}) {
   const paths={check:<path d="m5 9 3 3 7-7"/>,external:<><path d="M5 13 13 5M6 5h7v7"/></>,calendar:<><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M6 2v4M14 2v4M3 8h14"/></>,chevron:<path d="m5 7 5 5 5-5"/>,warning:<><path d="M10 5v6M10 14v.1"/></>};
   return <svg width={size} height={size} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
 }
-function Mark(){return <svg className="mark" width="25" height="25" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 3h4l6 7 6-7h4v18h-4V9l-6 7-6-7v12H2z" fill="#315d94"/><path d="m2 3 10 7v6L2 9z" fill="#7d9bb8"/></svg>}
+function Mark(){return <svg className="mark" width="25" height="25" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 3h4l6 7 6-7h4v18h-4V9l-6 7-6-7v12H2z" fill="#ef8e5e"/><path d="m2 3 10 7v6L2 9z" fill="#e1dfd9"/></svg>}
 function Brand(){const content=<><Mark/>Metric Evidence</>;return ['localhost','127.0.0.1','[::1]'].includes(location.hostname)?<div className="brand">{content}</div>:<a className="brand brand-link" href="./" aria-label="Metric Evidence home">{content}</a>}
 function ProductNavigation(){return <nav className="product-nav" aria-label="Main navigation"><a href="./">Overview</a><a href="./workbench.html" aria-current="page">Investigations</a><a href="./handoff.html">Agent handoff</a></nav>}
 function Waterfall({comparison:c}){
