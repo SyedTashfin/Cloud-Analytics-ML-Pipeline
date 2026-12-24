@@ -121,3 +121,10 @@ end-to-end agent test.
 
 [Sanitized not-run receipt](../reports/evidence-packs/runtime-compatibility-2026-12-24/hermes-agent-turn-receipt.json)
 (SHA-256 `86fc953af52378402a5d1639cdcd63a9802aa0fc804bc59e7d6a54b3f8cd0f38`).
+
+A separate two-case native MCP SDK + local Qwen smoke did reach inference:
+both model-selected tool sequences and returned packs matched exactly, but the
+model invented conversion counts after the duplicate-session tool correctly
+withheld the result. See the [actual diagnostic and offline receipt verifier](../reports/investigation/mcp-model-smoke-2026-12-24/).
+This is why the deterministic evidence boundary, not the model's narrative,
+is the supported source of numerical facts.
