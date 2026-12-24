@@ -69,6 +69,7 @@ their archived JSON outputs.
 | V2 model selection | `study/v2-agent-selection-2026-12-24` / `a56a310` |
 | Preregistered holdout source | `study/agent-selection-2026-12-24` / `aa15269` |
 | Sequential vs batch source | `study/batch-2026-12-24` / `a4f4099` |
+| Larger Parquet and v2 CLI acceptance | `study/spark-large-profile-2026-12-24` / `54659d5` (original study and diversity ancestors) |
 
 The exact report-recorded source hashes for acceptance, normalized scale and V2
 were checked against their historical source commits (30, 18 and 9 hashes

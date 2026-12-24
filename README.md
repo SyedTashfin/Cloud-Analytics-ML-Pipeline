@@ -58,6 +58,8 @@ python scripts/import_normalized_events.py \
 
 Create an operator-owned [local registry](docs/local-evidence-packs.md#use-your-approved-local-data) with an approved investigation ID, metric `session_conversion_daypart_v1`, source `local_session_features` and two disjoint inclusive date windows. Replace the frozen registry and investigation ID in the quickstart commands. Read the [import contract](docs/normalized-event-import.md) before using real data: incomplete sessions can misstate conversion; the importer rejects unsafe input and never replaces an existing export.
 
+For existing compatible local Parquet exports, the [experimental larger-data profile](docs/large-parquet-profile.md) supports up to 100,000 selected sessions with bounded Spark-side grouping and a separate schema-v2 evidence pack. The default v1, normalized CSV importer and agent integrations remain unchanged. Actual 25k CLI acceptance and independent 100k synthetic studies are linked in the guide; this is not a production-scale or speed claim.
+
 ## Recurring review
 
 Run the entire approved registry in one bounded local operation and export a single independently verifiable evidence bundle. All individual packs remain unchanged; failures prevent partial publication. [Operator batch guide](docs/local-evidence-packs.md#run-an-operator-owned-batch) · [Two timing repetitions](reports/evidence-packs/batch-2026-12-24/).
