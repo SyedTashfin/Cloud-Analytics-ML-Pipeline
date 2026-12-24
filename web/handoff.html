@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f5f3ed" />
+  <meta name="theme-color" content="#ffffff" />
   <meta name="description" content="See the difference between a recorded AI agent answer and a verified conversion handoff when the underlying data is invalid." />
   <title>Verified agent handoff · Metric Evidence</title>
   <link rel="icon" type="image/svg+xml" href="./src/mark.svg" />
@@ -12,21 +12,16 @@
 </head>
 <body>
   <a class="skip" href="#content">Skip to demonstration</a>
-  <header class="site-header frame">
-    <a class="wordmark" href="./" aria-label="Metric Evidence home">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 3h4l6 7 6-7h4v18h-4V9l-6 7-6-7v12H2z" fill="#5147c6"/><path d="m2 3 10 7v6L2 9z" fill="#8074e7"/></svg>
-      Metric Evidence
-    </a>
-    <nav aria-label="Main navigation">
-      <a class="nav-info" href="./">Product overview</a>
-      <a class="nav-source" href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline/blob/main/docs/agent-handoff.md">Developer guide <span aria-hidden="true">↗</span></a>
-      <a class="button button-small" href="./workbench.html">Open demo <span aria-hidden="true">↗</span></a>
-    </nav>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="wordmark" href="./" aria-label="Metric Evidence home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 3h4l6 7 6-7h4v18h-4V9l-6 7-6-7v12H2z" fill="#315d94"/><path d="m2 3 10 7v6L2 9z" fill="#7d9bb8"/></svg>Metric Evidence</a>
+      <nav class="site-nav" aria-label="Main navigation"><a href="./">Overview</a><a href="./workbench.html">Investigations</a><a href="./handoff.html" aria-current="page">Agent handoff</a></nav>
+      <a class="source-link" href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline/blob/main/docs/agent-handoff.md">Docs <span aria-hidden="true">↗</span></a>
+    </div>
   </header>
   <main id="content" class="frame handoff-main" tabindex="-1">
     <section class="handoff-intro">
-      <p class="overline"><span></span> Verified agent handoff</p>
-      <h1>When AI fills in the blanks,<br />don't publish the numbers.</h1>
+      <h1>When AI fills in the blanks, don't publish the numbers.</h1>
       <p>A data tool correctly refused a calculation. The AI agent still invented conversion counts. Compare that actual recorded answer with a new handoff that checks evidence before writing the report.</p>
       <p class="recorded-note">Recorded synthetic executions · No new model calls or data uploads</p>
     </section>
@@ -41,13 +36,13 @@
         </fieldset>
       </div>
       <div class="tool-result">
-        <div><div class="mini-label">01 / The original MCP tool result</div><strong id="tool-status">Comparison withheld</strong><p id="tool-explanation">The data failed validation because a session was duplicated.</p></div>
+        <div><div class="mini-label">Original MCP tool result</div><strong id="tool-status">Comparison withheld</strong><p id="tool-explanation">The data failed validation because a session was duplicated.</p></div>
         <span class="tool-tag" id="tool-tag">abstained</span>
       </div>
       <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
       <div class="results">
         <article class="result historic" aria-labelledby="historic-title">
-          <div class="result-top"><span class="mini-label">02 / Previous model answer</span><span id="historic-status" class="result-status warning">Not grounded</span></div>
+          <div class="result-top"><span class="mini-label">Previous model answer</span><span id="historic-status" class="result-status warning">Not grounded</span></div>
           <h3 id="historic-title">What the model wrote</h3>
           <p class="result-model">Qwen2.5 3B · Actual recorded final response</p>
           <div class="result-numbers" id="historic-numbers"></div>
@@ -55,7 +50,7 @@
           <details class="evidence-details"><summary>Inspect original JSON answer</summary><pre id="historic-json"></pre></details>
         </article>
         <article class="result verified" aria-labelledby="verified-title">
-          <div class="result-top"><span class="mini-label">03 / Evidence-owned handoff</span><span id="verified-status" class="result-status safe">Withheld safely</span></div>
+          <div class="result-top"><span class="mini-label">Evidence-owned handoff</span><span id="verified-status" class="result-status safe">Withheld safely</span></div>
           <h3 id="verified-title">What the consumer published</h3>
           <p class="result-model">Native MCP consumer · Actual saved report</p>
           <div id="verified-output"></div>
@@ -67,8 +62,7 @@
     </section>
     <section class="receipt-section" aria-labelledby="receipt-title">
       <div class="receipt-copy">
-        <span class="section-index">04 / Reproducible evidence</span>
-        <h2 id="receipt-title">Don't take the screen's word for it.</h2>
+        <h2 id="receipt-title">Report and verification</h2>
         <p>Download the actual report and its receipt. You can compare the report's bytes to the recorded SHA-256 right here, without calling a model.</p>
         <p class="receipt-note">The browser checks report byte integrity only. The local Python verifier independently recomposes the report, validates the evidence and can recheck the selected source. Neither a hash nor an offline check establishes source authenticity or authorization.</p>
       </div>

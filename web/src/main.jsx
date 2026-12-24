@@ -40,8 +40,9 @@ function Icon({name,size=16}) {
   const paths={check:<path d="m5 9 3 3 7-7"/>,external:<><path d="M5 13 13 5M6 5h7v7"/></>,calendar:<><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M6 2v4M14 2v4M3 8h14"/></>,chevron:<path d="m5 7 5 5 5-5"/>,warning:<><path d="M10 5v6M10 14v.1"/></>};
   return <svg width={size} height={size} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
 }
-function Mark(){return <svg className="mark" width="25" height="25" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 3h4l6 7 6-7h4v18h-4V9l-6 7-6-7v12H2z" fill="#5147c6"/><path d="m2 3 10 7v6L2 9z" fill="#8074e7"/></svg>}
+function Mark(){return <svg className="mark" width="25" height="25" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 3h4l6 7 6-7h4v18h-4V9l-6 7-6-7v12H2z" fill="#315d94"/><path d="m2 3 10 7v6L2 9z" fill="#7d9bb8"/></svg>}
 function Brand(){const content=<><Mark/>Metric Evidence</>;return ['localhost','127.0.0.1','[::1]'].includes(location.hostname)?<div className="brand">{content}</div>:<a className="brand brand-link" href="./" aria-label="Metric Evidence home">{content}</a>}
+function ProductNavigation(){return <nav className="product-nav" aria-label="Main navigation"><a href="./">Overview</a><a href="./workbench.html" aria-current="page">Investigations</a><a href="./handoff.html">Agent handoff</a></nav>}
 function Waterfall({comparison:c}){
   const start=c.before.rate*100, next=start+c.within_pp, end=c.after.rate*100;
   const pts=[0,start,next,end];
@@ -261,7 +262,7 @@ function App(){
  if(workspace==='registry'&&registry!==null)return <RegistryWorkspace definitions={registry} replay={replay} onBack={()=>{setWorkspace('replay');requestAnimationFrame(()=>workspaceSwitchRef.current?.focus());}}/>;
  return <div className={'app'+(registry!==null?' registry-enabled':'')}>
    <SkipLink/>
-   <header className="top"><Brand/><span className="execution">{live?'Local run':'Recorded demo'}</span>{registry!==null&&<button className="workspace-switch" ref={workspaceSwitchRef} disabled={busy} onClick={()=>setWorkspace('registry')}>Saved investigations <Icon name="external"/></button>}<a className="github" href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline" target="_blank" rel="noreferrer">GitHub <Icon name="external"/></a></header>
+   <header className={'top'+(!local&&registry===null?' public-nav':'')}><Brand/>{!local&&registry===null&&<ProductNavigation/>}<span className="execution">{live?'Local run':'Recorded demo'}</span>{registry!==null&&<button className="workspace-switch" ref={workspaceSwitchRef} disabled={busy} onClick={()=>setWorkspace('registry')}>Saved investigations <Icon name="external"/></button>}<a className="github" href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline" target="_blank" rel="noreferrer">GitHub <Icon name="external"/></a></header>
    <div className="workspace">
    <aside className="sidebar"><h2>Investigations</h2><nav aria-label="Investigation scenarios"><div className="nav-section">{caseList(valid)}</div><h3>Data quality</h3><div className="nav-section">{caseList(invalid)}</div></nav><div className="sidebar-footer">Synthetic clickstream · v2</div></aside>
    <main className="main" id="main-content" tabIndex={-1}>
