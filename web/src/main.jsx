@@ -2,187 +2,181 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
 
-const modeText = { baseline: 'Deterministic baseline', single: 'Single analyst', multi: 'Specialist pair' };
-const caseText = {'v2-01':'Stable conversion, more sessions','v2-02':'Cohorts worsen, overall rate rises','v2-03':'Offsetting conversion and mix','v2-04':'Conversion improvement','v2-05':'Conversion decline','v2-06':'Zero conversion, valid data','v2-07':'Traffic-mix decline','v2-08':'Minimum sample, opposing cohorts','v2-09':'Missing after-period sessions','v2-10':'Duplicate session','v2-11':'Purchase count disagreement','v2-12':'Session outside date windows'};
-const roleText = { analyst: 'Analyst', verification: 'Quality reviewer', single: 'Analyst' };
+const modeText = { baseline:'Baseline', single:'Single analyst', multi:'Specialist pair' };
+const caseText = {'v2-01':'Stable conversion','v2-02':'Cohort reversal','v2-03':'Offsetting effects','v2-04':'Conversion improvement','v2-05':'Conversion decline','v2-06':'Zero conversion','v2-07':'Traffic-mix decline','v2-08':'Minimum sample','v2-09':'Missing after period','v2-10':'Duplicate session','v2-11':'Purchase count mismatch','v2-12':'Outside date windows'};
+const roleText = { analyst:'Analyst', verification:'Quality reviewer', single:'Single analyst' };
 const reasonText = {
-  invalid_data: 'The dataset failed its quality checks.',
-  insufficient_sessions: 'One or more periods or cohorts have too few sessions to verify a comparison.',
-  duplicate_session: 'Duplicate session identifiers',
-  purchase_label_mismatch: 'Purchase labels disagree with purchase counts',
-  outside_periods: 'Session dates outside the declared windows',
-  missing_rows: 'Missing session rows',
+  invalid_data:'The dataset failed its quality checks.',
+  insufficient_sessions:'One or more periods or cohorts have too few sessions to verify a comparison.',
+  duplicate_session:'Duplicate session identifiers',
+  purchase_label_mismatch:'Purchase labels disagree with purchase counts',
+  outside_periods:'Session dates outside the declared windows',
+  missing_rows:'Missing session rows',
+  model_protocol_error:'The model response could not be verified.',
 };
-const pretty = (value) => String(value ?? 'Not reported').replaceAll('_', ' ');
-const reason = (value) => reasonText[value] || pretty(value);
-const fmt = (n, decimals = 1) => Number.isFinite(n) ? new Intl.NumberFormat('en-GB', {maximumFractionDigits:decimals}).format(Math.abs(n) < 1e-8 ? 0 : n) : '—';
-const pct = n => Number.isFinite(n) ? fmt(n * 100) + '%' : '—';
-const pp = (n, unit = true, decimals = 1) => !Number.isFinite(n) ? '—' : (n < -1e-8 ? '−' : n > 1e-8 ? '+' : '') + fmt(Math.abs(n), decimals) + (unit ? ' pp' : '');
-const tone = n => n < -1e-8 ? 'negative' : n > 1e-8 ? 'positive' : '';
-const month = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', {month:'short',timeZone:'UTC'});
-function dateRange(pair) {
-  if (!pair?.length) return '—';
+const pretty = v => String(v ?? 'Not reported').replaceAll('_',' ');
+const reason = v => reasonText[v] || pretty(v);
+const fmt = (n,decimals=1) => Number.isFinite(n)?new Intl.NumberFormat('en-GB',{maximumFractionDigits:decimals}).format(Math.abs(n)<1e-8?0:n):'—';
+const pct = n => Number.isFinite(n)?fmt(n*100)+'%':'—';
+const pp = (n,unit=true) => !Number.isFinite(n)?'—':(n< -1e-8?'−':n>1e-8?'+':'')+fmt(Math.abs(n))+(unit?' pp':'');
+const tone = n=>n< -1e-8?'negative':n>1e-8?'positive':'';
+const month = d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'});
+function dateRange(pair,year=false){
+  if(!pair?.length)return '—';
   const [a,b]=pair;
-  if (a.slice(0,7) === b.slice(0,7)) return Number(a.slice(8)) + '–' + Number(b.slice(8)) + ' ' + month(b);
-  return Number(a.slice(8)) + ' ' + month(a) + '–' + Number(b.slice(8)) + ' ' + month(b);
+  const text=a.slice(0,7)===b.slice(0,7)?Number(a.slice(8))+'–'+Number(b.slice(8))+' '+month(b):Number(a.slice(8))+' '+month(a)+'–'+Number(b.slice(8))+' '+month(b);
+  return text+(year?', '+b.slice(0,4):'');
 }
-function fullPeriods(p) {
-  if (!p) return '';
-  const y1=p.before[0].slice(0,4), y2=p.after[1].slice(0,4);
-  return dateRange(p.before) + (y1!==y2?' '+y1:'')+' vs '+dateRange(p.after)+' '+y2;
-}
-function summaryText(c) {
+function summaryText(c){
   const values=c.cohorts.map(x=>x.delta_pp);
-  const overall = c.delta_pp < -1e-8 ? 'Conversion fell.' : c.delta_pp > 1e-8 ? 'Conversion rose.' : 'Overall conversion was unchanged.';
-  const cohort = values.every(n=>n< -1e-8) ? 'Both cohort conversion rates fell' : values.every(n=>n>1e-8) ? 'Both cohort conversion rates rose' : values.every(n=>Math.abs(n)<1e-8) ? 'Cohort conversion rates were unchanged' : 'Cohort conversion rates changed unevenly';
-  if(values.every(n=>n< -1e-8) && c.mix_pp< -1e-8) return 'Both cohort conversion rates fell and the traffic mix shifted. The decomposition is arithmetic, not proof of cause.';
-  const mix = Math.abs(c.mix_pp)<1e-8 ? 'traffic mix had no measured contribution.' : 'traffic mix contributed '+pp(c.mix_pp)+'.';
-  return overall+' '+cohort+'; '+mix+' The decomposition is arithmetic, not proof of cause.';
+  const overall=c.delta_pp< -1e-8?'Conversion fell.':c.delta_pp>1e-8?'Conversion rose.':'Overall conversion was unchanged.';
+  const cohort=values.every(n=>n< -1e-8)?'Both daypart conversion rates fell':values.every(n=>n>1e-8)?'Both daypart conversion rates rose':values.every(n=>Math.abs(n)<1e-8)?'Daypart conversion rates were unchanged':'Daypart conversion rates changed unevenly';
+  const mix=Math.abs(c.mix_pp)<1e-8?'traffic mix had no measured contribution.':'traffic mix contributed '+pp(c.mix_pp)+'.';
+  return overall+' '+cohort+'; '+mix;
 }
-function ContributionChart({comparison:c}) {
-  const max = Math.max(20, Math.ceil((Math.max(Math.abs(c.within_pp),Math.abs(c.mix_pp))+5)/5)*5);
-  const ticks=Array.from({length:9},(_,i)=>-max+max*i/4);
-  return <figure className="contribution" aria-label={'Conversion change decomposition: within cohort '+pp(c.within_pp)+', traffic mix '+pp(c.mix_pp)}>
-    <div className="chart-content">
-      <div className="chart-labels" aria-hidden="true"><div>Within-cohort</div><div>Traffic mix</div></div>
-      <div className="plot" aria-hidden="true">
-        {[c.within_pp,c.mix_pp].map((n,i)=><div className="plot-row" key={i}>
-          <div className="bar" style={{left:(n < 0 ? 50-Math.abs(n)/max*50 : 50)+'%',width:Math.abs(n)/max*50+'%',background:n<0?'var(--bar-red)':'var(--bar-blue)'}}></div>
-          <span className={'bar-value '+tone(n)+(n<0?' align-left':' align-right')} style={{left:(50+n/max*50)+'%'}}>{pp(n)}</span>
+function Icon({name,size=16}) {
+  const paths={check:<path d="m5 9 3 3 7-7"/>,external:<><path d="M5 13 13 5M6 5h7v7"/></>,calendar:<><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M6 2v4M14 2v4M3 8h14"/></>,chevron:<path d="m5 7 5 5 5-5"/>,warning:<><path d="M10 5v6M10 14v.1"/></>};
+  return <svg width={size} height={size} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
+}
+function Mark(){return <svg className="mark" width="25" height="25" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 3h4l6 7 6-7h4v18h-4V9l-6 7-6-7v12H2z" fill="#5147c6"/><path d="m2 3 10 7v6L2 9z" fill="#8074e7"/></svg>}
+function Waterfall({comparison:c}){
+  const start=c.before.rate*100, next=start+c.within_pp, end=c.after.rate*100;
+  const pts=[0,start,next,end];
+  const range=Math.max(...pts)-Math.min(...pts);
+  const step=Math.max(10, Math.ceil(range/5/10)*10);
+  const lo=Math.min(0,Math.floor(Math.min(...pts)/step)*step);
+  const hi=Math.max(step,Math.ceil(Math.max(...pts)/step)*step);
+  const height=hi-lo;
+  const y=v=>(v-lo)/height*100;
+  const chart=[
+    {label:'Before',low:0,high:start,finish:start,t:'total',value:fmt(start)+'%'},
+    {label:'Within-cohort',low:Math.min(start,next),high:Math.max(start,next),finish:next,t:c.within_pp< -1e-8?'loss':c.within_pp>1e-8?'gain':'zero',value:pp(c.within_pp)},
+    {label:'Traffic mix',low:Math.min(next,end),high:Math.max(next,end),finish:end,t:c.mix_pp< -1e-8?'loss':c.mix_pp>1e-8?'gain':'zero',value:pp(c.mix_pp)},
+    {label:'After',low:0,high:end,finish:end,t:'total',value:fmt(end)+'%'},
+  ];
+  const ticks=Array.from({length:Math.round(height/step)+1},(_,i)=>lo+i*step);
+  return <figure className="waterfall" aria-label={'Conversion change waterfall: before '+pct(c.before.rate)+', within cohort '+pp(c.within_pp)+', arithmetic intermediate '+fmt(next)+'%, traffic mix '+pp(c.mix_pp)+', after '+pct(c.after.rate)}>
+    <div className="chart-grid" aria-hidden="true">
+      {ticks.map(n=><div className={'grid-line'+(n===0?' zero-axis':'')} key={n} style={{bottom:y(n)+'%'}}><span>{n<0?'−':''}{fmt(Math.abs(n))}%</span></div>)}
+      <div className="chart-columns">
+        {chart.map((d,i)=> <div className="chart-column" key={d.label}>
+          <div className={'chart-bar '+d.t} style={{bottom:y(d.low)+'%',height:Math.max(y(d.high)-y(d.low),0)+'%'}}/>
+          <strong className={'chart-value '+d.t} style={{bottom:y(d.high)+'%'}}>{d.value}</strong>
+          {i<3&&<div className="chart-connector" style={{bottom:y(d.finish)+'%'}}/>}
+          <div className="chart-category">{d.label}</div>
         </div>)}
-        <div className="zero-line" />
-        <div className="ticks">{ticks.map((n,i)=><span key={i}>{n<0?'−':''}{fmt(Math.abs(n))}</span>)}</div>
       </div>
     </div>
-    <figcaption>Change in conversion (percentage points)</figcaption>
+    <figcaption className="chart-note">Arithmetic bridge: {fmt(start)}% {c.within_pp< -1e-8?'−':'+'} {fmt(Math.abs(c.within_pp))} pp = {fmt(next)}% (intermediate); {c.mix_pp< -1e-8?'−':'+'} {fmt(Math.abs(c.mix_pp))} pp = {fmt(end)}%. Not an observed intermediate rate.</figcaption>
   </figure>;
 }
-function EvidenceInspector({report,replay,open,setOpen,inspectRef}) {
-  const q = report.evidence.find(x=>x.kind==='quality');
-  const verified=report.status==='verified';
-  const traceLabel = w => {
-    const trace=w.tool_trace?.map(x=>({compare_rates:'read comparison',read_quality:'read quality'}[x.tool]||pretty(x.tool))).filter(Boolean);
-    return trace?.length ? [...new Set(trace)].join(', ') : w.status==='ok'?'No tool call recorded':pretty(w.status);
-  };
-  return <aside className="inspector" ref={inspectRef} tabIndex={-1} aria-label="Evidence and run trace">
-    <h2>Evidence and run trace</h2>
-    <dl className="evidence-summary">
-      <div><dt>Data quality</dt><dd className={q.valid?'':'negative'}>{q.valid?'accepted':'rejected'}</dd></div>
-      {report.workers.map(w=><div key={w.role}><dt>{roleText[w.role]||pretty(w.role)}</dt><dd>{traceLabel(w)}</dd></div>)}
-      {!report.workers.length&&<div><dt>Model workers</dt><dd>none used</dd></div>}
-      <div><dt>Required claims</dt><dd className={verified?'':'negative'}>{verified?'verified':'numeric claims withheld'}</dd></div>
-    </dl>
-    {open && <div className="evidence-details">
-      <h3>Provenance</h3>
-      {report.trace_redacted&&<p role="note">Some trace metadata was withheld because it failed validation.</p>}
-      <p>{report.execution==='local_live'?'Local execution':'Recorded replay'} · Frozen synthetic v2 suite</p>
-      <dl className="small-details">
-        <div><dt>Case</dt><dd>{report.case_id}</dd></div>
-        {verified&&<div><dt>Source rows</dt><dd>{q.row_count} total · {q.in_window_count} in window</dd></div>}
-        <div><dt>Runtime</dt><dd>{fmt(report.telemetry.wall_seconds,3)} s</dd></div>
-        <div><dt>Model calls</dt><dd>{report.telemetry.model_calls}</dd></div>
-        <div><dt>Tokens</dt><dd>{report.telemetry.prompt_tokens ?? '—'} input / {report.telemetry.completion_tokens ?? '—'} output</dd></div>
-        <div><dt>Claims</dt><dd>{pretty(report.published_claim_origin)}</dd></div>
-      </dl>
-      {Object.entries(q.issues||{}).length>0 && <div className="quality-issues"><h3>Quality findings</h3><ul>{Object.entries(q.issues).map(([k,v])=><li key={k}>{reason(k)} ({v})</li>)}</ul></div>}
-      {report.workers.map(w=><details className="ledger" key={w.role}>
-        <summary>{roleText[w.role]||pretty(w.role)} — {pretty(w.status)}</summary>
-        <p>Reason: {pretty(w.reason_code)} · {w.model_calls} calls</p>
-        <h4>Recorded tool trace</h4>
-        <ul>{(w.tool_trace||[]).map((t,i)=><li key={i}>{pretty(t.tool)} {t.alias && <code>{t.alias}</code>}</li>)}</ul>
-        <h4>Selected evidence IDs</h4>
-        <ul className="ids">{(w.selected_evidence_ids||[]).map(id=><li key={id}><code>{id}</code></li>)}</ul>
-        {!w.selected_evidence_ids?.length&&<p>No evidence selected.</p>}
-      </details>)}
-      <details className="ledger">
-        <summary>Published evidence ledger ({report.claims.length})</summary>
-        <p>Numeric values are projected from the evidence tool, not generated by a model.</p>
-        <ul className="claim-list">{report.claims.map((c,i)=><li key={i}><strong>{c.field}</strong><span>{typeof c.value==='number'?fmt(c.value,8):String(c.value)}</span><code>{c.evidence_id}</code></li>)}</ul>
-      </details>
-      <details className="ledger"><summary>Benchmark results (12 frozen cases)</summary>
-        <p>Recorded synthetic evaluation with {replay.model_id}. The published results agree with the deterministic reference in all three modes.</p>
-        <table className="benchmark-table"><thead><tr><th>Mode</th><th>Correct outcomes</th><th>Model selection</th><th>Calls</th></tr></thead>
-          <tbody>{['baseline','single','multi'].map(m=>{const x=replay.summary[m];return <tr key={m}><th scope="row">{modeText[m]}</th><td>{x.correct_outcomes}/{x.cases}</td><td>{x.model_selection?x.model_selection.correct_decision_and_selection_cases+'/'+x.cases:'—'}</td><td>{x.model_calls_total}</td></tr>})}</tbody>
-        </table>
-        <p>The specialist pair produced complete model selections more consistently than the single analyst, but made twice as many calls. Published numeric accuracy did not improve.</p>
-        <a href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline/tree/main/reports/investigation/v2" target="_blank" rel="noreferrer">Read the benchmark methodology and raw report</a>
-      </details>
-      <details className="ledger"><summary>Frozen report fingerprint</summary><code className="hash">{replay.report_sha256}</code></details>
-    </div>}
-    <div className="inspector-footer">
-      <p>{report.execution==='local_live'?'Local synthetic execution':'Recorded synthetic evaluation'} · {report.telemetry.model_calls ? 'Local Ollama' : 'Deterministic tools'} · {report.telemetry.model_calls} model calls</p>
-      <button className="text-button" onClick={()=>setOpen(!open)} aria-expanded={open}>{open?'Hide source evidence':'View source evidence'}</button>
-    </div>
-  </aside>;
-}
-function Report({report,replay,open,setOpen,inspectRef}) {
+function Overview({report,showEvidence}){
   const c=report.evidence.find(x=>x.kind==='comparison');
   const q=report.evidence.find(x=>x.kind==='quality');
-  const b=c?.before,a=c?.after;
-  const verified=report.status==='verified'&&c?.status==='verified';
-  return <article className="report" aria-live="polite">
-    <section className="analysis">
-      <h1>Conversion investigation</h1>
-      <p className="subtitle">Synthetic e-commerce session data{report.periods&&<> · {fullPeriods(report.periods)}</>}</p>
-      {verified ? <>
-        <div className="metrics" aria-label="Conversion rate comparison">
-          <div className="metric"><strong>{pct(b.rate)}</strong><span>({b.numerator} / {b.denominator} sessions)</span></div>
-          <div className="arrow" aria-hidden="true">→</div>
-          <div className="metric"><strong>{pct(a.rate)}</strong><span>({a.numerator} / {a.denominator} sessions)</span></div>
-          <div className={'metric delta '+tone(c.delta_pp)}><strong>{pp(c.delta_pp,false)}{Number.isFinite(c.delta_pp)&&Math.abs(c.delta_pp-Math.round(c.delta_pp))<1e-7?'.0':''}</strong><span>percentage points</span></div>
-        </div>
-        <h2>Decomposition of conversion change</h2>
-        <ContributionChart comparison={c}/>
-        <h2 className="daypart-title">By daypart</h2>
-        <div className="table-scroll"><table className="cohort-table">
-          <thead><tr><th scope="col">Daypart</th><th scope="col"><span>Conversion</span> <span className="date-heading">({dateRange(report.periods.before)})</span></th><th scope="col"><span>Conversion</span> <span className="date-heading">({dateRange(report.periods.after)})</span></th><th scope="col">Change</th></tr></thead>
-          <tbody>{c.cohorts.map(row=><tr key={row.cohort}><th scope="row">{row.cohort.toUpperCase()}</th><td>{pct(row.before.rate)}</td><td>{pct(row.after.rate)}</td><td className={tone(row.delta_pp)}>{pp(row.delta_pp)}</td></tr>)}</tbody>
-        </table></div>
-        <p className="takeaway">{summaryText(c)}</p>
-      </> : <div className="abstention">
-        <h2>Comparison withheld</h2>
-        <p className="abstain-reason">{reason(report.reason||c?.reason)}</p>
-        <p>No verified conversion rate or change is published for this case. The investigation stops at the evidence gate rather than filling gaps with a model estimate.</p>
-        {Object.keys(q?.issues||{}).length>0&&<><h3>Data quality findings</h3><ul>{Object.entries(q.issues).map(([k,v])=><li key={k}>{reason(k)} ({v})</li>)}</ul></>}
-        {report.deterministic_gate_abstention&&<p className="gate-note">The deterministic gate blocked publication{report.execution==='recorded_replay'&&report.workers.length?' regardless of the recorded research worker selections':''}.</p>}
-      </div>}
+  if(report.status!=='verified'||c?.status!=='verified')return <section className="panel refusal" aria-labelledby="refusal-title">
+    <div className="refusal-icon"><Icon name="warning" size={22}/></div>
+    <h2 id="refusal-title">Comparison withheld</h2>
+    <p className="refusal-reason">{reason(report.reason||c?.reason)}</p>
+    <p>No verified conversion rates or changes are published. The system stops at the evidence gate rather than filling gaps with a model estimate.</p>
+    {Object.keys(q?.issues||{}).length>0&&<div className="findings"><h3>Data quality findings</h3>{Object.entries(q.issues).map(([k,v])=><div key={k}><span>{reason(k)}</span><strong>{v}</strong></div>)}</div>}
+    {report.deterministic_gate_abstention&&<p>The deterministic gate blocked publication{report.execution==='recorded_replay'&&report.workers.length?' regardless of recorded model selections':''}.</p>}
+    <button className="control" onClick={showEvidence}>Inspect evidence <Icon name="external"/></button>
+  </section>;
+  return <div className="overview">
+    <section className="panel chart-panel" aria-label="Conversion change">
+      <div className="panel-header"><div><h2>Conversion change</h2>
+      <div className="metric-line"><span className="metric">{pct(c.before.rate)}</span><span className="metric-arrow">→</span><span className="metric">{pct(c.after.rate)}</span><span className={'delta '+tone(c.delta_pp)}>{pp(c.delta_pp)}</span></div></div>
+      <div className="measure"><span className="swatch total"/> Conversion rate <span className="swatch loss"/> Decrease <span className="swatch gain"/> Increase</div></div>
+      <div className="source-counts"><span>Before: {c.before.numerator} / {c.before.denominator} sessions</span><span>After: {c.after.numerator} / {c.after.denominator} sessions</span><span>{q.row_count} source rows</span></div>
+      <Waterfall comparison={c}/>
     </section>
-    <EvidenceInspector {...{report,replay,open,setOpen,inspectRef}}/>
-  </article>
-}
-function App() {
-  const [replay,setReplay]=useState(null), [error,setError]=useState(''), [caseId,setCaseId]=useState('v2-05'), [mode,setMode]=useState('multi'), [local,setLocal]=useState(false), [live,setLive]=useState(null), [busy,setBusy]=useState(false), [open,setOpen]=useState(false);
-  const inspector=useRef(null);
-  useEffect(()=>{
-    let cancelled=false;
-    fetch(import.meta.env.BASE_URL+'replay.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Replay file unavailable');return r.json()}).then(data=>{if(!cancelled)setReplay(data)}).catch(()=>{if(!cancelled)setError('The recorded evidence could not be loaded. Please reload the page.')});
-    if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)) fetch('/api/scenarios',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!cancelled&&d?.local_available===true&&Array.isArray(d?.scenarios)&&Array.isArray(d?.modes))setLocal(true)}).catch(()=>{});
-    return()=>{cancelled=true};
-  },[]);
-  const report=live??replay?.runs?.[mode]?.[caseId];
-  const change=(setter,value)=>{setter(value);setLive(null);setError('');};
-  async function runLive(){
-    setBusy(true);setError('');
-    try {
-      const r=await fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({case_id:caseId,mode})});
-      if(!r.ok)throw Error('Run failed');
-      const data=await r.json();
-      if(data.execution!=='local_live'||data.case_id!==caseId||data.mode!==mode||!['verified','abstained'].includes(data.status))throw Error('Unexpected report');
-      setLive(data);
-    } catch {setError('Local run did not complete. The recorded report is still available.');}
-    finally {setBusy(false)}
-  }
-  function showEvidence(){setOpen(true);requestAnimationFrame(()=>{inspector.current?.focus({preventScroll:true});if(window.innerWidth<900)inspector.current?.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})}
-  return <div className="shell">
-    <header className="top"><div className="brand">Metric Evidence</div><nav aria-label="Project links"><span>{live?'Local run':'Recorded run'}</span><a href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline" target="_blank" rel="noreferrer">GitHub <span className="sr-only">(opens in a new tab)</span></a></nav></header>
-    <div className="toolbar">
-      <label className="field"><span>Case</span><select value={caseId} onChange={e=>change(setCaseId,e.target.value)} disabled={!replay||busy}>{replay?.scenarios.map(x=><option value={x.case_id} key={x.case_id}>{caseText[x.case_id]||x.label}</option>)||<option value="v2-05">Conversion decline</option>}</select></label>
-      <label className="field mode"><span>Mode</span><select value={mode} onChange={e=>change(setMode,e.target.value)} disabled={!replay||busy}>{Object.entries(modeText).map(([k,v])=><option value={k} key={k}>{v}</option>)}</select></label>
-      <div className="toolbar-actions">{local&&<><button className="secondary-button" disabled={busy||!report} onClick={runLive}>{busy?'Running…':'Run locally'}</button>{live&&<button className="text-button" onClick={()=>setLive(null)}>Recorded replay</button>}</>}<button className="primary-button" disabled={!report} onClick={showEvidence}>Open evidence</button></div>
-    </div>
-    {error&&<div role="alert" className="error">{error}</div>}
-    {busy&&<div role="status" className="run-status">Local investigation running; showing the previous result until it completes.</div>}
-    {report?<Report {...{report,replay,open,setOpen,inspectRef:inspector}}/>:!error&&<p className="loading" role="status">Loading recorded evidence…</p>}
+    <section className="panel table-panel"><div className="panel-header"><h2>Daypart breakdown</h2><span className="subtle">Converted / total sessions</span></div>
+      <table className="cohort-table"><thead><tr><th scope="col">Daypart</th><th scope="col">Before <span>({dateRange(report.periods.before)})</span></th><th scope="col">After <span>({dateRange(report.periods.after)})</span></th><th scope="col">Change</th></tr></thead>
+      <tbody>{c.cohorts.map(row=><tr key={row.cohort}><th scope="row">{row.cohort.toUpperCase()}</th><td><strong>{pct(row.before.rate)}</strong><small>{row.before.numerator}/{row.before.denominator}</small></td><td><strong>{pct(row.after.rate)}</strong><small>{row.after.numerator}/{row.after.denominator}</small></td><td className={tone(row.delta_pp)}>{pp(row.delta_pp)}</td></tr>)}</tbody></table>
+    </section>
+    <div className="interpretation"><strong>{summaryText(c)}</strong> The decomposition is arithmetic, not proof of cause. <button className="text-button" onClick={showEvidence}>View source evidence</button></div>
   </div>;
+}
+function Evidence({report}){
+  const q=report.evidence.find(x=>x.kind==='quality');
+  const verified=report.status==='verified';
+  const traceLabel=w=>w.tool_trace?.length?[...new Set(w.tool_trace.map(t=>pretty(t.tool)))].join(', '):'No tool trace';
+  return <div className="evidence-page">
+    <section className="panel evidence-panel"><div className="panel-header"><h2>Evidence and run trace</h2><span className={'status '+(verified?'valid':'withheld')}>{verified?'Verified':'Withheld'}</span></div>
+      <dl className="fact-grid"><div><dt>Source</dt><dd>Frozen synthetic v2 suite</dd></div><div><dt>Execution</dt><dd>{report.execution==='local_live'?'Local execution':'Recorded replay'}</dd></div><div><dt>Case</dt><dd>{report.case_id}</dd></div><div><dt>Runtime</dt><dd>{fmt(report.telemetry.wall_seconds,3)} s</dd></div><div><dt>Calls</dt><dd>{report.telemetry.model_calls}</dd></div><div><dt>Tokens</dt><dd>{report.telemetry.prompt_tokens??'—'} input / {report.telemetry.completion_tokens??'—'} output</dd></div><div><dt>Published claims</dt><dd>{pretty(report.published_claim_origin)}</dd></div><div><dt>Data quality</dt><dd>{q.valid?'Accepted':'Rejected'}</dd></div>
+      {verified&&<div><dt>Source rows</dt><dd>{q.row_count} total · {q.in_window_count} in window</dd></div>}</dl>
+      {report.trace_redacted&&<p role="note">Some trace metadata was withheld because it failed validation.</p>}
+      {Object.keys(q.issues||{}).length>0&&<div className="findings"><h3>Quality findings</h3>{Object.entries(q.issues).map(([k,v])=><div key={k}><span>{reason(k)}</span><strong>{v}</strong></div>)}</div>}
+    </section>
+    <section className="panel evidence-panel"><div className="panel-header"><h2>Worker selections</h2><span className="subtle">{report.workers.length} workers</span></div>
+      {!report.workers.length&&<p>No model workers were used.</p>}
+      {report.workers.map(w=><details className="ledger" key={w.role}><summary><span>{roleText[w.role]||pretty(w.role)} — {pretty(w.status)}</span><span>{w.model_calls} calls · {traceLabel(w)}</span></summary>
+        <p>Reason: {pretty(w.reason_code)}</p>
+        <h3>Recorded tool trace</h3><ul>{(w.tool_trace||[]).map((t,i)=><li key={i}>{pretty(t.tool)} {t.alias&&<code>{t.alias}</code>}</li>)}</ul>
+        <h3>Selected evidence IDs</h3><ul className="ids">{(w.selected_evidence_ids||[]).map(id=><li key={id}><code>{id}</code></li>)}</ul>{!w.selected_evidence_ids?.length&&<p>No evidence selected.</p>}
+      </details>)}
+    </section>
+    <section className="panel evidence-panel"><div className="panel-header"><h2>Published evidence ledger ({report.claims.length})</h2></div>
+      <p className="subtle">Numeric values are projected from the evidence tool, not generated by a model.</p>
+      <ul className="claim-list">{report.claims.map((c,i)=><li key={i}><strong>{c.field}</strong><span>{typeof c.value==='number'?fmt(c.value,8):String(c.value)}</span><code>{c.evidence_id}</code></li>)}</ul>
+    </section>
+  </div>;
+}
+function Benchmark({replay}){
+  return <div className="benchmark-page">
+    <section className="panel benchmark-panel"><div className="panel-header"><h2>Benchmark results</h2><span className="subtle">12 frozen synthetic cases</span></div>
+    <p>Recorded evaluation with <code>{replay.model_id}</code>. All three modes agreed with the deterministic reference.</p>
+    <div className="benchmark-table-wrapper"><table className="benchmark-table"><thead><tr><th>Mode</th><th>Correct outcomes</th><th>Model selection</th><th>Model calls</th><th>Wall time</th></tr></thead><tbody>
+      {['baseline','single','multi'].map(m=>{const x=replay.summary[m];return <tr key={m}><th scope="row">{modeText[m]}</th><td>{x.correct_outcomes}/{x.cases}</td><td>{x.model_selection?x.model_selection.correct_decision_and_selection_cases+'/'+x.cases:'—'}</td><td>{x.model_calls_total}</td><td>{fmt(x.wall_seconds_total,3)} s</td></tr>})}
+    </tbody></table></div>
+    <p>The specialist pair produced complete model selections more consistently than the single analyst, but made twice as many calls. Published numeric accuracy did not improve.</p>
+    <a href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline/tree/main/reports/investigation/v2" target="_blank" rel="noreferrer">Read the benchmark methodology and raw report <Icon name="external"/></a></section>
+    <section className="panel benchmark-panel"><h2>Frozen report fingerprint</h2><code className="hash">{replay.report_sha256}</code></section>
+  </div>;
+}
+function App(){
+ const [replay,setReplay]=useState(null),[error,setError]=useState(''),[caseId,setCaseId]=useState('v2-05'),[mode,setMode]=useState('multi'),[local,setLocal]=useState(false),[live,setLive]=useState(null),[busy,setBusy]=useState(false),[tab,setTab]=useState('Overview');
+ const tabRefs=useRef({});
+ useEffect(()=>{
+  let cancelled=false;
+  fetch(import.meta.env.BASE_URL+'replay.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Replay file unavailable');return r.json()}).then(d=>{if(!cancelled)setReplay(d)}).catch(()=>{if(!cancelled)setError('The recorded evidence could not be loaded. Please reload the page.')});
+  if(['localhost','127.0.0.1','[::1]'].includes(location.hostname))fetch('/api/scenarios',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!cancelled&&d?.local_available===true&&Array.isArray(d.scenarios)&&Array.isArray(d.modes))setLocal(true)}).catch(()=>{});
+  return()=>{cancelled=true};
+ },[]);
+ const report=live??replay?.runs?.[mode]?.[caseId];
+ const quality=report?.evidence.find(x=>x.kind==='quality');
+ const changeCase=v=>{setCaseId(v);setLive(null);setError('');setTab('Overview')};
+ const changeMode=v=>{setMode(v);setLive(null);setError('');};
+ const tabs=['Overview','Evidence','Benchmark'];
+ function selectTab(t,focus=false){setTab(t);if(focus)requestAnimationFrame(()=>tabRefs.current[t]?.focus());}
+ function tabKey(e,t){let i=tabs.indexOf(t);if(e.key==='ArrowRight')i=(i+1)%3;else if(e.key==='ArrowLeft')i=(i+2)%3;else if(e.key==='Home')i=0;else if(e.key==='End')i=2;else return;e.preventDefault();selectTab(tabs[i],true);}
+ async function runLive(){
+  setBusy(true);setError('');
+  try{const r=await fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({case_id:caseId,mode})});if(!r.ok)throw Error('Run failed');const d=await r.json();if(d.execution!=='local_live'||d.case_id!==caseId||d.mode!==mode||!['verified','abstained'].includes(d.status))throw Error('Unexpected report');setLive(d);}
+  catch{setError('Local run did not complete. The recorded report is still available.');}
+  finally{setBusy(false);}
+ }
+ const scenarios=replay?.scenarios||[];
+ const valid=scenarios.filter(x=>x.expected_status==='verified'),invalid=scenarios.filter(x=>x.expected_status==='abstained');
+ function caseList(items){return items.map(x=><button key={x.case_id} disabled={busy} className={'case-button'+(x.case_id===caseId?' selected':'')} aria-current={x.case_id===caseId?'true':undefined} onClick={()=>changeCase(x.case_id)}>{caseText[x.case_id]||x.label}</button>)}
+ return <div className="app">
+   <header className="top"><div className="brand"><Mark/>Metric Evidence</div><span className="execution">{live?'Local run':'Recorded demo'}</span><a className="github" href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline" target="_blank" rel="noreferrer">GitHub <Icon name="external"/></a></header>
+   <div className="workspace">
+   <aside className="sidebar"><h2>Investigations</h2><nav aria-label="Investigation scenarios"><div className="nav-section">{caseList(valid)}</div><h3>Data quality</h3><div className="nav-section">{caseList(invalid)}</div></nav><div className="sidebar-footer">Synthetic clickstream · v2</div></aside>
+   <main className="main">
+     <label className="mobile-case"><span className="sr-only">Case</span><select aria-label="Case" value={caseId} onChange={e=>changeCase(e.target.value)} disabled={busy||!replay}>{scenarios.map(x=><option key={x.case_id} value={x.case_id}>{caseText[x.case_id]||x.label}</option>)}</select></label>
+     <header className="page-heading"><h1>Conversion investigation</h1><p>Understand what changed in conversion and inspect the evidence.</p></header>
+     <div className="toolbar">
+      <div className="mode-control"><span>Mode</span><div className="segmented" role="group" aria-label="Investigation mode">{Object.entries(modeText).map(([k,v])=><button key={k} aria-pressed={mode===k} disabled={busy||!replay} onClick={()=>changeMode(k)}>{v}</button>)}</div></div>
+      {report?.periods&&<div className="periods"><div><span>Before</span><span className="date-box"><Icon name="calendar"/>{dateRange(report.periods.before,true)}</span></div><div><span>After</span><span className="date-box"><Icon name="calendar"/>{dateRange(report.periods.after,true)}</span></div></div>}
+      {local&&<div className="local-actions"><button className="control primary" disabled={busy||!report} onClick={runLive}>{busy?'Running…':'Run locally'}</button>{live&&<button className="text-button" onClick={()=>setLive(null)}>Recorded replay</button>}</div>}
+     </div>
+     <div className="tab-rail"><div className="tabs" role="tablist" aria-label="Investigation report">{tabs.map(t=><button key={t} id={'tab-'+t} role="tab" ref={el=>tabRefs.current[t]=el} aria-selected={tab===t} aria-controls={'panel-'+t} tabIndex={tab===t?0:-1} onClick={()=>selectTab(t)} onKeyDown={e=>tabKey(e,t)}>{t}</button>)}</div>{quality&&<div className="quality-indicator"><span>Data quality</span><span className={'status '+(quality.valid?'valid':'withheld')}><Icon name={quality.valid?'check':'warning'}/>{quality.valid?'Valid':'Invalid'}</span></div>}</div>
+     {error&&<div role="alert" className="error">{error}</div>}
+     {busy&&<div role="status" className="run-status">Local investigation running; showing the previous result until it completes.</div>}
+     {report?<div className="tab-content" role="tabpanel" aria-labelledby={'tab-'+tab} id={'panel-'+tab} tabIndex={0}>{tab==='Overview'?<Overview report={report} showEvidence={()=>selectTab('Evidence',true)}/>:tab==='Evidence'?<Evidence report={report}/>:<Benchmark replay={replay}/>}</div>:!error&&<p className="loading" role="status">Loading recorded evidence…</p>}
+     {report&&<footer className="run-footer">{tab==='Benchmark'?<><span>Recorded synthetic benchmark · frozen v2 suite</span><span>{replay.model_id}</span></>:<><span>{report.execution==='local_live'?'Local synthetic execution':'Recorded synthetic evaluation'} · {report.telemetry.model_calls?'Local Ollama':'Deterministic tools'} · {report.telemetry.model_calls} model calls</span><span>{report.status==='verified'?'Verified report':'Report withheld'} · Frozen fixture {report.case_id}</span></>}</footer>}
+   </main></div>
+ </div>;
 }
 createRoot(document.getElementById('root')).render(<App/>);
