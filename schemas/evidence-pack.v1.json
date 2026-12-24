@@ -1,0 +1,989 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "MCP output shape, not independent arithmetic, claim completeness, content digest or source authenticity verification. Use verify_pack or the operator verification CLI.",
+  "properties": {
+    "calculation": {
+      "additionalProperties": false,
+      "properties": {
+        "metric_id": {
+          "enum": [
+            "session_conversion_daypart_v1"
+          ]
+        },
+        "source_hashes": {
+          "oneOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "metrics.py": {
+                  "pattern": "^[a-f0-9]{64}$",
+                  "type": "string"
+                },
+                "packs.py": {
+                  "pattern": "^[a-f0-9]{64}$",
+                  "type": "string"
+                },
+                "registry.py": {
+                  "pattern": "^[a-f0-9]{64}$",
+                  "type": "string"
+                },
+                "spark_input.py": {
+                  "pattern": "^[a-f0-9]{64}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "metrics.py",
+                "spark_input.py",
+                "registry.py",
+                "packs.py"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "fixtures_v2.py": {
+                  "pattern": "^[a-f0-9]{64}$",
+                  "type": "string"
+                },
+                "metrics.py": {
+                  "pattern": "^[a-f0-9]{64}$",
+                  "type": "string"
+                },
+                "packs.py": {
+                  "pattern": "^[a-f0-9]{64}$",
+                  "type": "string"
+                },
+                "registry.py": {
+                  "pattern": "^[a-f0-9]{64}$",
+                  "type": "string"
+                },
+                "spark_input.py": {
+                  "pattern": "^[a-f0-9]{64}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "metrics.py",
+                "spark_input.py",
+                "registry.py",
+                "packs.py",
+                "fixtures_v2.py"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "version": {
+          "enum": [
+            1
+          ]
+        }
+      },
+      "required": [
+        "metric_id",
+        "version",
+        "source_hashes"
+      ],
+      "type": "object"
+    },
+    "definition": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "fixture_id": {
+              "enum": [
+                "v2-01",
+                "v2-02",
+                "v2-03",
+                "v2-04",
+                "v2-05",
+                "v2-06",
+                "v2-07",
+                "v2-08",
+                "v2-09",
+                "v2-10",
+                "v2-11",
+                "v2-12"
+              ]
+            },
+            "id": {
+              "pattern": "^[a-z][a-z0-9-]{0,47}$",
+              "type": "string"
+            },
+            "metric": {
+              "enum": [
+                "session_conversion_daypart_v1"
+              ]
+            },
+            "source": {
+              "enum": [
+                "synthetic"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "metric",
+            "source",
+            "fixture_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "pattern": "^[a-z][a-z0-9-]{0,47}$",
+              "type": "string"
+            },
+            "metric": {
+              "enum": [
+                "session_conversion_daypart_v1"
+              ]
+            },
+            "periods": {
+              "additionalProperties": false,
+              "properties": {
+                "after": {
+                  "items": {
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "type": "string"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                },
+                "before": {
+                  "items": {
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "type": "string"
+                  },
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "before",
+                "after"
+              ],
+              "type": "object"
+            },
+            "source": {
+              "enum": [
+                "local_session_features"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "metric",
+            "source",
+            "periods"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "definition_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "pack_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "result": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "case_id": {
+          "enum": [
+            "v2-01",
+            "v2-02",
+            "v2-03",
+            "v2-04",
+            "v2-05",
+            "v2-06",
+            "v2-07",
+            "v2-08",
+            "v2-09",
+            "v2-10",
+            "v2-11",
+            "v2-12",
+            "local-session-features"
+          ]
+        },
+        "claims": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "evidence_id": {
+                "pattern": "^(quality|comparison|summary):[0-9a-f]{24}$",
+                "type": "string"
+              },
+              "field": {
+                "enum": [
+                  "valid",
+                  "status",
+                  "before.numerator",
+                  "before.denominator",
+                  "before.rate",
+                  "after.numerator",
+                  "after.denominator",
+                  "after.rate",
+                  "delta_pp",
+                  "within_pp",
+                  "mix_pp",
+                  "cohorts.0.delta_pp",
+                  "cohorts.1.delta_pp"
+                ]
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "maximum": 10000,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "maximum": 100,
+                    "minimum": -100,
+                    "type": "number"
+                  },
+                  {
+                    "enum": [
+                      "verified",
+                      "abstained"
+                    ]
+                  }
+                ]
+              }
+            },
+            "required": [
+              "evidence_id",
+              "field",
+              "value"
+            ],
+            "type": "object"
+          },
+          "maxItems": 13,
+          "type": "array"
+        },
+        "evidence": {
+          "items": false,
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "cohort_counts": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "after": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "am": {
+                          "maximum": 10000,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "pm": {
+                          "maximum": 10000,
+                          "minimum": 0,
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "am",
+                        "pm"
+                      ],
+                      "type": "object"
+                    },
+                    "before": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "am": {
+                          "maximum": 10000,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "pm": {
+                          "maximum": 10000,
+                          "minimum": 0,
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "am",
+                        "pm"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "before",
+                    "after"
+                  ],
+                  "type": "object"
+                },
+                "evidence_id": {
+                  "pattern": "^(quality|comparison|summary):[0-9a-f]{24}$",
+                  "type": "string"
+                },
+                "in_window_count": {
+                  "maximum": 10000,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "issues": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "duplicate_session": {
+                      "maximum": 10000,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "invalid_case_id": {
+                      "maximum": 10000,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "invalid_hour": {
+                      "maximum": 10000,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "invalid_periods": {
+                      "maximum": 10000,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "invalid_purchase_count": {
+                      "maximum": 10000,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "invalid_purchase_label": {
+                      "maximum": 10000,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "invalid_question": {
+                      "maximum": 10000,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "invalid_row": {
+                      "maximum": 10000,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "invalid_session_date": {
+                      "maximum": 10000,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "invalid_session_id": {
+                      "maximum": 10000,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "missing_rows": {
+                      "maximum": 10000,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "outside_periods": {
+                      "maximum": 10000,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "purchase_label_mismatch": {
+                      "maximum": 10000,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "row_limit_exceeded": {
+                      "maximum": 10000,
+                      "minimum": 0,
+                      "type": "integer"
+                    }
+                  },
+                  "type": "object"
+                },
+                "kind": {
+                  "enum": [
+                    "quality"
+                  ]
+                },
+                "row_count": {
+                  "maximum": 10000,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "valid": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "evidence_id",
+                "kind",
+                "valid",
+                "issues",
+                "row_count",
+                "in_window_count",
+                "cohort_counts"
+              ],
+              "type": "object"
+            },
+            {
+              "oneOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "after": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "cohort": {
+                          "enum": [
+                            "all",
+                            "am",
+                            "pm"
+                          ]
+                        },
+                        "denominator": {
+                          "maximum": 10000,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "evidence_id": {
+                          "pattern": "^(quality|comparison|summary):[0-9a-f]{24}$",
+                          "type": "string"
+                        },
+                        "kind": {
+                          "enum": [
+                            "summary"
+                          ]
+                        },
+                        "numerator": {
+                          "maximum": 10000,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "period": {
+                          "enum": [
+                            "before",
+                            "after"
+                          ]
+                        },
+                        "rate": {
+                          "maximum": 1,
+                          "minimum": 0,
+                          "type": "number"
+                        },
+                        "reason": {
+                          "enum": [
+                            null
+                          ]
+                        },
+                        "status": {
+                          "enum": [
+                            "verified"
+                          ]
+                        },
+                        "window": {
+                          "items": {
+                            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                            "type": "string"
+                          },
+                          "maxItems": 2,
+                          "minItems": 2,
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "evidence_id",
+                        "kind",
+                        "period",
+                        "cohort",
+                        "status",
+                        "reason",
+                        "window",
+                        "numerator",
+                        "denominator",
+                        "rate"
+                      ],
+                      "type": "object"
+                    },
+                    "before": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "cohort": {
+                          "enum": [
+                            "all",
+                            "am",
+                            "pm"
+                          ]
+                        },
+                        "denominator": {
+                          "maximum": 10000,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "evidence_id": {
+                          "pattern": "^(quality|comparison|summary):[0-9a-f]{24}$",
+                          "type": "string"
+                        },
+                        "kind": {
+                          "enum": [
+                            "summary"
+                          ]
+                        },
+                        "numerator": {
+                          "maximum": 10000,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "period": {
+                          "enum": [
+                            "before",
+                            "after"
+                          ]
+                        },
+                        "rate": {
+                          "maximum": 1,
+                          "minimum": 0,
+                          "type": "number"
+                        },
+                        "reason": {
+                          "enum": [
+                            null
+                          ]
+                        },
+                        "status": {
+                          "enum": [
+                            "verified"
+                          ]
+                        },
+                        "window": {
+                          "items": {
+                            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                            "type": "string"
+                          },
+                          "maxItems": 2,
+                          "minItems": 2,
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "evidence_id",
+                        "kind",
+                        "period",
+                        "cohort",
+                        "status",
+                        "reason",
+                        "window",
+                        "numerator",
+                        "denominator",
+                        "rate"
+                      ],
+                      "type": "object"
+                    },
+                    "cohorts": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "after": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "cohort": {
+                                "enum": [
+                                  "all",
+                                  "am",
+                                  "pm"
+                                ]
+                              },
+                              "denominator": {
+                                "maximum": 10000,
+                                "minimum": 0,
+                                "type": "integer"
+                              },
+                              "evidence_id": {
+                                "pattern": "^(quality|comparison|summary):[0-9a-f]{24}$",
+                                "type": "string"
+                              },
+                              "kind": {
+                                "enum": [
+                                  "summary"
+                                ]
+                              },
+                              "numerator": {
+                                "maximum": 10000,
+                                "minimum": 0,
+                                "type": "integer"
+                              },
+                              "period": {
+                                "enum": [
+                                  "before",
+                                  "after"
+                                ]
+                              },
+                              "rate": {
+                                "maximum": 1,
+                                "minimum": 0,
+                                "type": "number"
+                              },
+                              "reason": {
+                                "enum": [
+                                  null
+                                ]
+                              },
+                              "status": {
+                                "enum": [
+                                  "verified"
+                                ]
+                              },
+                              "window": {
+                                "items": {
+                                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                                  "type": "string"
+                                },
+                                "maxItems": 2,
+                                "minItems": 2,
+                                "type": "array"
+                              }
+                            },
+                            "required": [
+                              "evidence_id",
+                              "kind",
+                              "period",
+                              "cohort",
+                              "status",
+                              "reason",
+                              "window",
+                              "numerator",
+                              "denominator",
+                              "rate"
+                            ],
+                            "type": "object"
+                          },
+                          "before": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "cohort": {
+                                "enum": [
+                                  "all",
+                                  "am",
+                                  "pm"
+                                ]
+                              },
+                              "denominator": {
+                                "maximum": 10000,
+                                "minimum": 0,
+                                "type": "integer"
+                              },
+                              "evidence_id": {
+                                "pattern": "^(quality|comparison|summary):[0-9a-f]{24}$",
+                                "type": "string"
+                              },
+                              "kind": {
+                                "enum": [
+                                  "summary"
+                                ]
+                              },
+                              "numerator": {
+                                "maximum": 10000,
+                                "minimum": 0,
+                                "type": "integer"
+                              },
+                              "period": {
+                                "enum": [
+                                  "before",
+                                  "after"
+                                ]
+                              },
+                              "rate": {
+                                "maximum": 1,
+                                "minimum": 0,
+                                "type": "number"
+                              },
+                              "reason": {
+                                "enum": [
+                                  null
+                                ]
+                              },
+                              "status": {
+                                "enum": [
+                                  "verified"
+                                ]
+                              },
+                              "window": {
+                                "items": {
+                                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                                  "type": "string"
+                                },
+                                "maxItems": 2,
+                                "minItems": 2,
+                                "type": "array"
+                              }
+                            },
+                            "required": [
+                              "evidence_id",
+                              "kind",
+                              "period",
+                              "cohort",
+                              "status",
+                              "reason",
+                              "window",
+                              "numerator",
+                              "denominator",
+                              "rate"
+                            ],
+                            "type": "object"
+                          },
+                          "cohort": {
+                            "enum": [
+                              "am",
+                              "pm"
+                            ]
+                          },
+                          "delta_pp": {
+                            "maximum": 100,
+                            "minimum": -100,
+                            "type": "number"
+                          },
+                          "mix_pp": {
+                            "maximum": 100,
+                            "minimum": -100,
+                            "type": "number"
+                          },
+                          "within_pp": {
+                            "maximum": 100,
+                            "minimum": -100,
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "cohort",
+                          "before",
+                          "after",
+                          "delta_pp",
+                          "within_pp",
+                          "mix_pp"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 2,
+                      "minItems": 2,
+                      "type": "array"
+                    },
+                    "delta_pp": {
+                      "maximum": 100,
+                      "minimum": -100,
+                      "type": "number"
+                    },
+                    "evidence_id": {
+                      "pattern": "^(quality|comparison|summary):[0-9a-f]{24}$",
+                      "type": "string"
+                    },
+                    "kind": {
+                      "enum": [
+                        "comparison"
+                      ]
+                    },
+                    "mix_pp": {
+                      "maximum": 100,
+                      "minimum": -100,
+                      "type": "number"
+                    },
+                    "reason": {
+                      "enum": [
+                        null
+                      ]
+                    },
+                    "status": {
+                      "enum": [
+                        "verified"
+                      ]
+                    },
+                    "within_pp": {
+                      "maximum": 100,
+                      "minimum": -100,
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "evidence_id",
+                    "kind",
+                    "status",
+                    "reason",
+                    "before",
+                    "after",
+                    "delta_pp",
+                    "cohorts",
+                    "within_pp",
+                    "mix_pp"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "evidence_id": {
+                      "pattern": "^(quality|comparison|summary):[0-9a-f]{24}$",
+                      "type": "string"
+                    },
+                    "kind": {
+                      "enum": [
+                        "comparison"
+                      ]
+                    },
+                    "reason": {
+                      "enum": [
+                        "invalid_data",
+                        "insufficient_sessions"
+                      ]
+                    },
+                    "status": {
+                      "enum": [
+                        "abstained"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "evidence_id",
+                    "kind",
+                    "status",
+                    "reason"
+                  ],
+                  "type": "object"
+                }
+              ]
+            }
+          ],
+          "type": "array"
+        },
+        "mode": {
+          "enum": [
+            "baseline"
+          ]
+        },
+        "periods": {
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "items": {
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "type": "string"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "before": {
+              "items": {
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "type": "string"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            }
+          },
+          "required": [
+            "before",
+            "after"
+          ],
+          "type": "object"
+        },
+        "question": {
+          "enum": [
+            "Compare the conversion rates for the two periods. What changed in AM and PM, and how much is explained by the traffic mix?"
+          ]
+        },
+        "reason": {
+          "enum": [
+            null,
+            "invalid_data",
+            "insufficient_sessions"
+          ]
+        },
+        "source": {
+          "enum": [
+            "synthetic",
+            "local_session_features"
+          ]
+        },
+        "status": {
+          "enum": [
+            "verified",
+            "abstained"
+          ]
+        }
+      },
+      "required": [
+        "case_id",
+        "source",
+        "mode",
+        "question",
+        "periods",
+        "status",
+        "reason",
+        "claims",
+        "evidence"
+      ],
+      "type": "object"
+    },
+    "schema_version": {
+      "enum": [
+        1
+      ]
+    },
+    "snapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "synthetic",
+            "local_session_features"
+          ]
+        },
+        "row_count": {
+          "maximum": 10000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "selected_input_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "row_count",
+        "selected_input_sha256"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "definition",
+    "definition_sha256",
+    "snapshot",
+    "calculation",
+    "result",
+    "pack_sha256"
+  ],
+  "title": "Conversion evidence pack v1",
+  "type": "object"
+}

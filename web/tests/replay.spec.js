@@ -27,6 +27,13 @@ test('default replay renders actual four-stage waterfall and source evidence',as
   await expect(page.locator('.waterfall')).toContainText('−9 pp');
   await expect(page.locator('.chart-note')).toContainText('31% (intermediate)');
   await expect(page.locator('.source-counts')).toContainText('41 / 100 sessions');
+  await expect(page.locator('.run-footer')).toContainText('0 model calls');
+  await expect(page.getByRole('button',{name:'Baseline'})).toHaveAttribute('aria-pressed','true');
+  await expect(page.getByRole('link',{name:'Run locally'})).toBeVisible();
+  const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('link',{name:'Download sample pack (decline)'}).click()]);
+  expect(download.suggestedFilename()).toBe('conversion-decline.evidence-pack.json');
+  expect(readFileSync(await download.path())).toEqual(readFileSync(new URL('../../reports/evidence-packs/synthetic/conversion-decline.json',import.meta.url)));
+  await selectMode(page,'multi');
   await expect(page.locator('.run-footer')).toContainText('4 model calls');
   await expect(page.getByRole('button',{name:'Run locally'})).toHaveCount(0);
   await page.getByRole('button',{name:'View source evidence'}).click();
@@ -96,6 +103,7 @@ test('explicit local capability detection, live execution, replay switch',async(
     return route.fulfill({json:{...recorded,execution:'local_live'}});
   });
   await page.goto('/');
+  await selectMode(page,'multi');
   await page.getByRole('button',{name:'Run locally'}).click();
   await expect(page.getByText('Local run',{exact:true})).toBeVisible();
   await expect(page.locator('.run-footer')).toContainText('Local synthetic execution');

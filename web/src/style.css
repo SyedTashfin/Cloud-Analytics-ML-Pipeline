@@ -244,3 +244,9 @@ code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;
 /* Tick labels sit outside the plot line rather than on its grey stroke. */
 .grid-line span{background:#fff}
 .benchmark-panel>a,.benchmark-secondary a{min-height:24px}
+
+/* Product onboarding: direct verified example and local start, no marketing shell. */
+.onboarding-links{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:#626372;line-height:1.45}
+.onboarding-links a{display:inline-flex;align-items:center;gap:3px;min-height:26px;color:#5147c6;text-underline-offset:3px;font-weight:550}
+.onboarding-links span{flex-basis:100%}
+@media(max-width:760px){.onboarding-links{font-size:13px;gap:3px 14px}.onboarding-links a{min-height:28px}}

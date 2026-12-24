@@ -60,6 +60,8 @@ Replace the registry file in the three commands above with your local file and c
 
 ## Integrate a local MCP client
 
+[Versioned JSON Schemas](../schemas/) allow external clients to check pack and registry structure without a running model or service. Schema validation does not replace the arithmetic and source verifier.
+
 Examples for clients using `mcpServers` JSON configuration (use absolute paths on your machine):
 
 ```json

@@ -4,9 +4,9 @@
 
 Metric Evidence investigates session conversion between approved periods. It separates changes within dayparts from changes in traffic composition, shows underlying counts, and withholds findings when the comparison is invalid. The output is a portable evidence pack that an analyst or another AI agent can check without asking a language model to calculate the numbers.
 
-[Open the recorded workbench](https://syedtashfin.github.io/Cloud-Analytics-ML-Pipeline/) · [Sample evidence packs](reports/evidence-packs/synthetic/) · [Operator guide](docs/local-evidence-packs.md)
+[Open the recorded workbench](https://syedtashfin.github.io/Cloud-Analytics-ML-Pipeline/) · [Verified example](reports/evidence-packs/synthetic/conversion-decline.json) · [Withheld example](reports/evidence-packs/synthetic/duplicate-session.json) · [Operator guide](docs/local-evidence-packs.md)
 
-The public site replays recorded synthetic results. It does not accept uploads or execute models. The working investigation runtime is local.
+The public site replays recorded synthetic results. It does not accept uploads or execute models. The working investigation runtime is local; it complements your existing BI by verifying selected exports, rather than replacing your dashboards.
 
 ## Quickstart: no model or Spark
 
@@ -64,7 +64,7 @@ Run the entire approved registry in one bounded local operation and export a sin
 
 ## Connect an agent
 
-The local stdio MCP server exposes `list_investigations` and `compare_conversion` for explicitly approved IDs. Clients cannot select arbitrary files, dates, SQL or invoke nested models. [Client configuration and Hermes setup](docs/local-evidence-packs.md#integrate-a-local-mcp-client).
+The local stdio MCP server exposes `list_investigations` and `compare_conversion` for explicitly approved IDs. Clients cannot select arbitrary files, dates, SQL or invoke nested models. [Client configuration and Hermes setup](docs/local-evidence-packs.md#integrate-a-local-mcp-client) · [Versioned JSON Schemas](schemas/).
 
 Hermes Agent v1.0.8 discovered and directly invoked both tools in an isolated profile, returning the same synthetic pack as the CLI. This verifies MCP interoperability, not an end-to-end LLM conversation. A cloud-backed client may send aggregate tool results to its model provider.
 

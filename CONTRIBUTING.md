@@ -1,25 +1,36 @@
-# Contributing
+# Contributing to Metric Evidence
 
-Thanks for your interest! This repo is intentionally kept focused and deterministic.
+Start with a narrow, reproducible change. The supported investigation runtime is local; contributions do not need a dataset download, cloud account or model API key.
 
-## Ground rules
-- Keep changes scoped and well‑documented.
-- Do not commit datasets or credentials.
-- Prefer config‑only changes for environment differences.
+## Run the checks
 
-## Quick start
-1) Create a branch.
-2) Run the pipeline locally:
-   ```bash
-   make setup
-   ./scripts/download_data.sh
-   make rerun_all_force
-   ```
-3) Open a PR with a clear summary and rationale.
+Use Python 3.11 in an isolated environment. The frozen example is dependency-free, but the test suite uses hash-pinned dependencies.
 
-## Code style
-- Keep functions small and explicit.
-- Favor readable configs over implicit defaults.
+```sh
+python3.11 -m venv .venv-investigation
+. .venv-investigation/bin/activate
+python -m pip install --require-hashes -r requirements.investigation.txt
+python -m ruff check src/clickstream/investigation tests
+python -m pytest -q tests
+```
 
-## Tests
-There are no formal unit tests yet. Use `make rerun_all_force` to validate output integrity.
+For actual Spark and MCP contract tests, use Java 17 and a separate environment with the pinned requirements described in [local evidence packs](docs/local-evidence-packs.md). With Node 24, build and test the recorded workbench:
+
+```sh
+cd web
+npm ci
+npm run build
+npx playwright install chromium
+npm test
+```
+
+The GitHub workflow includes actual local Spark, stdio MCP and loopback HTTP/browser acceptance on generated events. Model execution is optional and is never required in CI. The historical ML pipeline has its own [reproduction guide](docs/legacy-pipeline.md).
+
+## Before opening a pull request
+
+- Explain the user-visible problem and the smallest change that addresses it. Include a focused regression test, expected and actual output, and any limits.
+- Keep arithmetic, evidence references, abstention rules and published benchmark provenance exact; don't silently modify frozen results to make tests pass. Changes to the calculation contract need a versioning decision and regenerated artifacts with provenance.
+- New external data needs an authoritative license and a compatible complete-session contract. Don't commit private data, registry configuration, customer packs, credentials, or raw user identifiers.
+- Never add an agent path for arbitrary SQL, files, shell commands or remote model calls to the default local evidence workflow without an explicit design review.
+
+Use a normal issue for a reproducible non-sensitive bug. For a suspected security issue, follow the [private reporting guidance](SECURITY.md).
