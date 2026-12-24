@@ -1,0 +1,27 @@
+# Deny by default. Allow only the tracked CLI, exact imports, frozen registry,
+# and Spark dependency lock. Do not copy data, git history, model, UI, docs,
+# test, credential, local environment, or private operator artifacts.
+**
+!Dockerfile
+!.dockerignore
+!requirements.investigation-spark.txt
+!src/
+src/**
+!src/clickstream/
+src/clickstream/**
+!src/clickstream/__init__.py
+!src/clickstream/investigation/
+src/clickstream/investigation/**
+!src/clickstream/investigation/__init__.py
+!src/clickstream/investigation/fixtures_v2.py
+!src/clickstream/investigation/local_runtime.py
+!src/clickstream/investigation/metrics.py
+!src/clickstream/investigation/packs.py
+!src/clickstream/investigation/registry.py
+!src/clickstream/investigation/spark_input.py
+!scripts/
+scripts/**
+!scripts/investigation_pack.py
+!examples/
+examples/**
+!examples/registry.frozen.json
