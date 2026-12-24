@@ -15,6 +15,8 @@ The public site replays recorded synthetic results. It does not accept uploads o
 Clone the repository and run from its root using Python 3.11. The frozen example needs no credentials, dependencies, cloud service or model.
 
 ```bash
+git clone https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline.git
+cd Cloud-Analytics-ML-Pipeline
 python3.11 scripts/investigation_pack.py list --registry examples/registry.frozen.json
 mkdir -p .investigation-runs
 python3.11 scripts/investigation_pack.py run --registry examples/registry.frozen.json \
@@ -53,9 +55,10 @@ opaque-001,2027-01-04T08:30:00Z,other
 opaque-001,2027-01-04T08:40:00Z,purchase
 ```
 
-Use opaque session keys, UTC timestamps, and a deliberate mapping to `purchase` or `other`. In a controlled checkout with **no existing** canonical session-feature export:
+Use opaque session keys, UTC timestamps, and a deliberate mapping to `purchase` or `other`. Use the isolated environment from the complete local demo above. In a controlled checkout with **no existing** canonical session-feature export:
 
 ```bash
+. .venv-investigation-mcp/bin/activate
 python scripts/import_normalized_events.py \
   --input /absolute/approved-normalized.csv --complete-sessions
 ```
