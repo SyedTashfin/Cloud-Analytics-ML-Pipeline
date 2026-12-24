@@ -41,7 +41,7 @@ test('landing links to actual recorded failure; both outcomes reproduce exact sa
  await page.getByRole('link',{name:'Compare actual outcomes'}).click();
  await expect(page).toHaveURL(/handoff\.html$/);
  await expect(page.getByRole('heading',{name:"When AI fills in the blanks, don't publish the numbers."})).toBeVisible();
- await expect(page.getByRole('radio',{name:'Invalid data'})).toBeChecked();
+ await expect(page.getByRole('radio',{name:'Invalid data',exact:true})).toBeChecked();
  await expect(page.locator('#historic-explanation')).toContainText('These numbers were invented.');
  await expect(page.locator('#tool-status')).toHaveText('Comparison withheld');
  await expect(page.locator('#verified-output')).toContainText('No conversion figures published');
@@ -49,7 +49,7 @@ test('landing links to actual recorded failure; both outcomes reproduce exact sa
  await expect(page.locator('#verified-output .number-pair')).toHaveCount(0);
  await expect(page.locator('#receipt-status')).toHaveText(pack('withheld').result.status);
  await inspect(page,'withheld','duplicate-session');
- await page.getByRole('radio',{name:'Valid data'}).check();
+ await page.getByRole('radio',{name:'Valid data',exact:true}).check();
  const c=pack('verified').result.evidence.find(e=>e.kind==='comparison');
  await expect(page.locator('#verified-output .number-pair')).toHaveText(c.before.numerator+'/'+c.before.denominator+'→'+c.after.numerator+'/'+c.after.denominator);
  await expect(page.locator('.verified-delta')).toContainText(Math.round(c.delta_pp)+' percentage points');
@@ -77,9 +77,9 @@ test('recorded handoff responsive and keyboard-usable at desktop and mobile widt
    await expect(page.getByRole('link',{name:'Skip to demonstration'})).toBeFocused();
    await page.keyboard.press('Enter');
    await expect(page.getByRole('main')).toBeFocused();
-   await page.getByRole('radio',{name:'Invalid data'}).focus();
+   await page.getByRole('radio',{name:'Invalid data',exact:true}).focus();
    await page.keyboard.press('ArrowRight');
-   await expect(page.getByRole('radio',{name:'Valid data'})).toBeChecked();
+   await expect(page.getByRole('radio',{name:'Valid data',exact:true})).toBeChecked();
    await expect(page.locator('#verified-output .number-pair')).toContainText('41/100');
    await page.screenshot({path:testInfo.outputPath('handoff-valid-'+width+'.png'),fullPage:true,animations:'disabled'});
    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
