@@ -28,5 +28,12 @@ jobs:
           distribution: temurin
           java-version: '17'
       - run: python -m pip install --require-hashes -r requirements.investigation-mcp.txt -r requirements.investigation-spark.txt
-      - run: python -m ruff check scripts/serve_investigation_mcp.py tests/test_investigation_mcp.py
-      - run: python -m pytest -q tests/test_investigation_mcp.py
+      - run: python -m ruff check scripts/serve_investigation_mcp.py scripts/run_investigation_pack_worker.py scripts/investigation_pack.py tests/test_investigation_mcp.py tests/test_registry_mcp.py tests/test_registry_web.py tests/test_investigation_pack_cli.py
+      - run: python -m pytest -q tests/test_investigation_mcp.py tests/test_registry_mcp.py tests/test_registry_web.py tests/test_investigation_pack_cli.py
+      - name: Verify published synthetic packs against the frozen source
+        run: |
+          for id in conversion-decline stable-conversion duplicate-session; do
+            python scripts/investigation_pack.py run --registry examples/registry.frozen.json --investigation "$id" > "$RUNNER_TEMP/$id.json"
+            cmp "$RUNNER_TEMP/$id.json" "reports/evidence-packs/synthetic/$id.json"
+            python scripts/investigation_pack.py verify "reports/evidence-packs/synthetic/$id.json" --check-source --registry examples/registry.frozen.json
+          done
