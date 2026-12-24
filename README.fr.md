@@ -13,6 +13,8 @@ La démonstration publique utilise des données synthétiques enregistrées ; el
 Depuis un clone du dépôt, avec Python 3.11 :
 
 ```sh
+git clone https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline.git
+cd Cloud-Analytics-ML-Pipeline
 python3.11 scripts/investigation_pack.py list --registry examples/registry.frozen.json
 mkdir -p .investigation-runs
 python3.11 scripts/investigation_pack.py run --registry examples/registry.frozen.json \
@@ -24,6 +26,8 @@ python3.11 scripts/investigation_pack.py verify .investigation-runs/decline.evid
 L'exemple synthétique passe de 41 % à 22 % de sessions converties : −19 points de pourcentage, dont −10 liés aux variations des taux au sein des créneaux et −9 liés à la répartition du trafic. Il s'agit d'une décomposition arithmétique, pas d'une preuve de causalité.
 
 ## Données locales et intégration
+
+Pour importer un fichier réel, installer et activer l’environnement isolé du [guide de démonstration locale](README.md#run-the-complete-local-demo).
 
 - [Importer un CSV normalisé](docs/normalized-event-import.md) : identifiant opaque de session, horodatage UTC, événement `purchase` ou `other` ; sessions complètes, plafond de 10 000 sessions.
 - [Exécuter des comparaisons récurrentes et connecter MCP/Hermes](docs/local-evidence-packs.md) : registre approuvé, exécution locale et sortie agrégée, sans SQL arbitraire ni choix de fichier par l'agent.
