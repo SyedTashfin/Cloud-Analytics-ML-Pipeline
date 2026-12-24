@@ -65,6 +65,8 @@ python scripts/run_investigation_benchmark.py --scripted --output /tmp/conversio
 
 The operator CLI defaults to verified deterministic findings and accepts synthetic case IDs or explicitly selected project-local features. The `--mode single` and `--mode multi` options invoke local agent workers; use only for experiments. Install `requirements.investigation-spark.txt` in the same environment for the optional local Parquet adapter (Java 17 required). See `python scripts/investigate_conversion.py --help`.
 
+An external local agent can also call the deterministic baseline through the optional read-only stdio MCP tool, without invoking nested LLMs. See [local MCP setup](docs/local-investigation-mcp.md) for a client configuration, synthetic default, and explicit local session-feature opt-in. The public workbench remains a static replay; no public MCP endpoint is deployed.
+
 Scripted evaluation tests the actual agent runtime plumbing without model calls. The live comparison is opt-in and uses an existing local `qwen2.5:3b-instruct` model. See the protocol for reproduction and interpretation.
 
 ## Recruiter snapshot
