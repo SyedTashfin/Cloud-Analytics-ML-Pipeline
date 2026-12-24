@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from copy import deepcopy
 import asyncio
 import json
 import logging
@@ -31,7 +32,15 @@ from clickstream.investigation.metrics import (  # noqa: E402
     validate_complete_packet_claims,
 )
 
+from clickstream.investigation.registry import (  # noqa: E402
+    RegistryError, canonical_bytes, definition_contract, load_registry,
+)
+from clickstream.investigation.packs import verify_pack  # noqa: E402
+
 CLI = Path(__file__).resolve().with_name("investigate_conversion.py")
+PACK_WORKER = CLI.with_name("run_investigation_pack_worker.py")
+MAX_PACK_BYTES = 64 * 1024
+
 TIMEOUT_SECONDS = 90
 MAX_RESULT_BYTES = 16_384
 TOOL_NAME = "compare_conversion"
@@ -334,6 +343,130 @@ def create_server(selected: list[str]) -> Server:
     return server
 
 
+
+# Registry-specific schema is separate; the legacy output contract is unchanged.
+_DEF_ID = {"type": "string", "pattern": r"^[a-z][a-z0-9-]{0,47}$"}
+_FIXTURES = _enum(*(f"v2-{i:02}" for i in range(1, 13)))
+_METRIC = _enum("session_conversion_daypart_v1")
+_HASH = {"type": "string", "pattern": r"^[a-f0-9]{64}$"}
+_DEFINITION = {"oneOf": [
+    _object(id=_DEF_ID, metric=_METRIC, source=_enum("synthetic"), fixture_id=_FIXTURES),
+    _object(id=_DEF_ID, metric=_METRIC, source=_enum("local_session_features"), periods=_PERIODS),
+]}
+_LIST_ENTRY = {"oneOf": [
+    _object(id=_DEF_ID, source=_enum("synthetic"), fixture_id=_FIXTURES),
+    _object(id=_DEF_ID, source=_enum("local_session_features"), periods=_PERIODS),
+]}
+_LIST_SCHEMA = _object(investigations={"type": "array", "items": _LIST_ENTRY, "minItems": 1, "maxItems": 16})
+_PACK_RESULT = deepcopy(OUTPUT_SCHEMA)
+_PACK_RESULT["properties"]["case_id"] = _enum(*(f"v2-{i:02}" for i in range(1, 13)), "local-session-features")
+_PACK_SCHEMA = _object(
+    schema_version=_enum(1), definition=_DEFINITION, definition_sha256=_HASH,
+    snapshot=_object(kind=_enum("synthetic", "local_session_features"), row_count=_COUNT, selected_input_sha256=_HASH),
+    calculation=_object(metric_id=_METRIC, version=_enum(1), source_hashes={"oneOf": [
+        _object(**{"metrics.py": _HASH, "spark_input.py": _HASH, "registry.py": _HASH, "packs.py": _HASH}),
+        _object(**{"metrics.py": _HASH, "spark_input.py": _HASH, "registry.py": _HASH, "packs.py": _HASH, "fixtures_v2.py": _HASH}),
+    ]}), result=_PACK_RESULT, pack_sha256=_HASH,
+)
+_PACK_SCHEMA["$schema"] = "https://json-schema.org/draft/2020-12/schema"
+
+
+def registry_args(argv: list[str]) -> dict[str, dict]:
+    parser = Parser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("--registry", required=True)
+    args = parser.parse_args(argv)
+    try:
+        return {key: definition_contract(value) for key, value in load_registry(args.registry).items()}
+    except RegistryError:
+        raise CliError("registry_refused") from None
+
+
+def run_registered(definition: dict, *, timeout: float = TIMEOUT_SECONDS) -> dict:
+    """Fixed subprocess, no registry path or model-controlled argv."""
+    try:
+        contract = definition_contract(definition)
+        with tempfile.TemporaryFile() as output:
+            with subprocess.Popen(
+                [sys.executable, str(PACK_WORKER)], stdin=subprocess.PIPE, stdout=output,
+                stderr=subprocess.DEVNULL, start_new_session=True, env=_child_environment(),
+            ) as child:
+                try:
+                    child.communicate(canonical_bytes(contract), timeout=timeout)
+                except subprocess.TimeoutExpired:
+                    try:
+                        os.killpg(child.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                    child.communicate()
+                    raise AdapterError("comparison_timeout") from None
+                if child.returncode != 0:
+                    raise AdapterError("comparison_failed")
+            output.seek(0)
+            raw = output.read(MAX_PACK_BYTES + 1)
+        if len(raw) > MAX_PACK_BYTES:
+            raise AdapterError("invalid_evidence_response")
+        try:
+            payload = json.loads(raw, object_pairs_hook=_unique_pairs, parse_constant=_reject_constant)
+            validate(payload, _PACK_SCHEMA)
+            if payload["definition"] != contract or not verify_pack(payload)["valid"]:
+                raise ValueError
+        except Exception:
+            raise AdapterError("invalid_evidence_response") from None
+        return payload
+    except AdapterError:
+        raise
+    except Exception:
+        raise AdapterError("comparison_failed") from None
+
+
+def create_registry_server(registry: dict[str, dict]) -> Server:
+    # Copy canonical definitions once; a later file change cannot grant access.
+    approved = {key: definition_contract(value) for key, value in registry.items()}
+    if any(key != definition["id"] for key, definition in approved.items()):
+        raise AdapterError("registry_refused")
+    server = Server("metric-evidence-local")
+    lock = asyncio.Lock()
+    annotations = types.ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)
+
+    @server.list_tools()
+    async def list_tools() -> list[types.Tool]:
+        return [
+            types.Tool(name="list_investigations", description="List approved local investigation identifiers and source selectors.",
+                       inputSchema=_object(), outputSchema=_LIST_SCHEMA, annotations=annotations),
+            types.Tool(name=TOOL_NAME, description="Compare session conversion for an approved investigation. Aggregate evidence pack only; no model, writes or causal claims.",
+                       inputSchema=_object(investigation_id=_enum(*approved)), outputSchema=_PACK_SCHEMA, annotations=annotations),
+        ]
+
+    @server.call_tool(validate_input=False)
+    async def call_tool(name: str, arguments: dict[str, Any]) -> Any:
+        if name == "list_investigations":
+            if arguments != {}:
+                return _error("invalid_arguments")
+            return {"investigations": [deepcopy({k: v for k, v in entry.items() if k != "metric"}) for entry in approved.values()]}
+        if name != TOOL_NAME:
+            return _error("unknown_tool")
+        if not isinstance(arguments, dict) or set(arguments) != {"investigation_id"} or not isinstance(arguments["investigation_id"], str):
+            return _error("invalid_arguments")
+        key = arguments["investigation_id"]
+        if key not in approved:
+            return _error("unknown_investigation")
+        if lock.locked():
+            return _error("comparison_busy")
+        async with lock:
+            try:
+                return await anyio.to_thread.run_sync(run_registered, approved[key])
+            except AdapterError as exc:
+                return _error(str(exc))
+            except Exception:
+                return _error("comparison_failed")
+    return server
+
+
+async def serve_registry(registry: dict[str, dict]) -> None:
+    server = create_registry_server(registry)
+    async with stdio_server() as (reader, writer):
+        await server.run(reader, writer, server.create_initialization_options())
+
 async def serve(selected: list[str]) -> None:
     server = create_server(selected)
     async with stdio_server() as (reader, writer):
@@ -342,11 +475,14 @@ async def serve(selected: list[str]) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     try:
-        selected = operator_args(argv)
+        actual = sys.argv[1:] if argv is None else argv
         # The SDK may log unknown tool names or malformed requests verbatim.
         # Keep server-side diagnostics fixed and avoid retaining caller input.
         logging.disable(logging.CRITICAL)
-        asyncio.run(serve(selected))
+        if any(arg.split("=", 1)[0] == "--registry" for arg in actual):
+            asyncio.run(serve_registry(registry_args(actual)))
+        else:
+            asyncio.run(serve(operator_args(actual)))
         return 0
     except CliError as exc:
         print(f"investigation MCP: {exc}", file=sys.stderr)
