@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "sha256": {
+    "docs/agent-holdout-manifest.json": "6d15dfe97544a70defcbcbf29f1057f33a5dbb00ffff311111f69f32efe0953c",
+    "reports/evidence-packs/acceptance-2026-12-24/run.json": "98797b893875d7698f84632331bdb98eb7fbbf7b1f2aee978b0a68a4b00c8cb5",
+    "reports/evidence-packs/batch-2026-12-24/first-measured-report.json": "b42a21652c09f7c87df9f70b1e1f8bcd11869335da6392736073a639efc29d90",
+    "reports/evidence-packs/batch-2026-12-24/second-measured-report.json": "2f23c1e3fab0b7334496a145b3d6a36286720d30362a0ad2fc8297fe0f1c453d",
+    "reports/evidence-packs/scale-2026-12-24/run.json": "b16d469115d90c1e5670dab8b8d2b747e2443ab91b2773f7d36764f10c34b004",
+    "reports/investigation/holdout-2026-12-24/freeze.json": "42aae6dacc9039e9a07db2ffe73e4795909acdac5c4dab83f5518032a53c94f5",
+    "reports/investigation/holdout-2026-12-24/live-qwen2.5-3b.json": "c7d9fb805586c0276fa34e5946689e72b01c66e6e5eb69932f67b6fafa86c0a9",
+    "reports/investigation/holdout-2026-12-24/scripted.json": "5a8b9f2de8160cad272ae7ee8f8292425169e7f1c7b56bca91656263dfe27239",
+    "reports/investigation/v2/live-qwen2.5-3b.json": "968e30b72b39b9839b5c1714fa5391d884a0c9a93594d1982d16d6d551d630d9",
+    "src/clickstream/investigation/fixtures_holdout.py": "59539700ed8d1bb4377fd32235ef951a015c03a699c40fbf40bdb6047ed299a7",
+    "src/clickstream/investigation/fixtures_v2.py": "4a2185fc956bd1520ce6382256b9530f91e919eec7aa233d880dea427c420168"
+  }
+}
