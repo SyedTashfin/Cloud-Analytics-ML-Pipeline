@@ -33,7 +33,7 @@ function summaryText(c){
   const values=c.cohorts.map(x=>x.delta_pp);
   const overall=c.delta_pp< -1e-8?'Conversion fell.':c.delta_pp>1e-8?'Conversion rose.':'Overall conversion was unchanged.';
   const cohort=values.every(n=>n< -1e-8)?'Both AM and PM conversion rates fell':values.every(n=>n>1e-8)?'Both AM and PM conversion rates rose':values.every(n=>Math.abs(n)<1e-8)?'AM and PM conversion rates were unchanged':'AM and PM conversion rates changed unevenly';
-  const mix=Math.abs(c.mix_pp)<1e-8?'the changing share of AM versus PM sessions had no measured contribution.':'the changing share of AM versus PM sessions contributed '+pp(c.mix_pp)+'.';
+  const mix=Math.abs(c.mix_pp)<1e-8?'differences in the share of AM versus PM sessions had no measured contribution.':'the shift in the share of AM versus PM sessions contributed '+pp(c.mix_pp)+'.';
   return overall+' '+cohort+'; '+mix;
 }
 function Icon({name,size=16}) {
