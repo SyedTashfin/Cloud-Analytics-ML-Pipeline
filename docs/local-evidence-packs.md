@@ -22,6 +22,8 @@ The example is intentionally synthetic: 41/100 before, 22/100 after, a 19 percen
 
 ## Use your approved local data
 
+For teams without the original retail schema, the [minimal operator CSV importer](normalized-event-import.md) prepares compatible Parquet from only opaque session IDs, UTC event timestamps and a purchase/other event classification.
+
 The input adapter consumes the existing pipeline's local `data/processed/session_features` Parquet export, with one session row containing `user_session`, `session_date` (Spark DateType), integer `hour_of_day`, `purchase_in_session`, and `num_purchases`. Duplicate session identifiers, incompatible schema, invalid labels or dates, and an unreadable/changed export fail closed. Insufficient valid sample sizes produce an explicit abstention rather than a rate.
 
 Install the optional, hash-pinned Spark dependencies in an isolated Python environment, plus Java 17:
@@ -76,6 +78,29 @@ Examples for clients using `mcpServers` JSON configuration (use absolute paths o
 ```
 
 Ask the client to call `list_investigations({})`, then `compare_conversion({"investigation_id":"conversion-decline"})`. The ID must be in the startup allowlist; changing the registry file requires restarting the server. No title is treated as an instruction. Tools return a structured pack in memory; they cannot export a file or choose an arbitrary date, model, source path or query. The original [single-comparison MCP mode](local-investigation-mcp.md) still works.
+
+### Hermes Agent
+
+Native stdio interoperability was checked with Hermes Agent v1.0.8 in an isolated profile. Its MCP client discovered both tools and directly called the approved frozen investigation; the returned pack matched the CLI result (41% → 22%, −19 percentage points, SHA-256 `c8e4105157bb0868d0621c9b5e289e226fa96f9e67ec002abe6a39fad96a638a`). No model conversation or provider calls were tested, and no existing Hermes profile was changed.
+
+Add the following to the chosen profile's `config.yaml`, using your own absolute checkout paths:
+
+```yaml
+mcp_servers:
+  metric_evidence:
+    command: "/absolute/clone/.venv-investigation-mcp/bin/python"
+    args: ["/absolute/clone/scripts/serve_investigation_mcp.py", "--registry", "/absolute/clone/examples/registry.frozen.json"]
+    tools:
+      include: [list_investigations, compare_conversion]
+      prompts: false
+      resources: false
+```
+
+Run `hermes mcp test metric_evidence` to discover the two tools. A suitable **example prompt, not an LLM-tested evaluation**, is: “Call list_investigations, then compare_conversion with investigation_id conversion-decline. Cite only returned evidence IDs; do not infer causality or run other tools.” See the [official Hermes MCP guide](https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/guides/use-mcp-with-hermes.md). Your agent's configured model provider may receive the aggregate tool result; the local MCP server itself does not call a model. Do not enable a real-data registry with a cloud-backed agent unless the owner has authorized that disclosure.
+
+## One-command disposable local demo
+
+After installing the optional MCP/Spark runtime and building the web app, run `python scripts/run_local_registry_demo.py` to generate known synthetic data in a new disposable project, import it, and start the local saved-investigation workspace. `--check-only` verifies three investigations against the independent oracle without starting the browser server. The normal server displays a loopback URL and cleans its disposable data on Ctrl-C. It never uses your existing session-feature export. The actual mobile browser demo was exercised for all three local imported comparisons; downloaded packs matched the original Spark pipeline acceptance hashes and passed CLI offline verification.
 
 ## Local review server
 

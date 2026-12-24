@@ -12,6 +12,8 @@ Metric Evidence turns session-level data into a bounded conversion investigation
 
 - [**Try the recorded workbench**](https://syedtashfin.github.io/Cloud-Analytics-ML-Pipeline/) — inspect 12 frozen synthetic cases and the measured local agent experiment.
 - [**Run and verify an evidence pack**](docs/local-evidence-packs.md) — a practical, repeatable CLI/MCP workflow with approved local PySpark session features.
+- [**Prepare your local data**](docs/normalized-event-import.md) — a minimal three-column operator CSV import, not a hosted upload.
+- [**Product hypothesis and feedback plan**](docs/product-hypothesis.md) — grounded in existing analytics products and published Paris practitioner needs.
 - [**Inspect three sample packs**](reports/evidence-packs/synthetic/) — reproducible examples of verified and withheld results.
 - [**Architecture and threat model**](docs/adr/0002-reusable-local-evidence-packs.md) — trust boundaries, deterministic arithmetic, provenance and explicit limitations.
 

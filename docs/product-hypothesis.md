@@ -1,0 +1,35 @@
+# Product hypothesis: local, verifiable metric investigations
+
+**Research checkpoint: 24 December 2026.** This is a market-informed hypothesis, not adoption, testimonials, product-market fit, or evidence that these companies use Metric Evidence.
+
+## Practical user and job-to-be-done
+
+A product analyst notices that a weekly conversion metric has fallen. Before explaining the change to a product manager, they need to reproduce the denominator, compare comparable cohorts, distinguish shifts in cohort conversion from shifts in composition, and check data quality. If their AI assistant summarizes a finding, the supporting counts and evidence must remain inspectable. A team may already have a semantic layer or BI system; forcing them to replace it is unnecessary.
+
+Metric Evidence targets the narrow handoff: a bounded, local conversion comparison that produces a portable, independently checkable evidence pack. A local analyst can prepare an approved export, save investigations, run reports, inspect counts and download the exact JSON used by an existing agent. The model need not calculate the numbers. An inconsistent or inadequate source should yield an explicit error or abstention, not a plausible invented explanation.
+
+## Paris ecosystem signals
+
+| Public evidence | What it tells us | Implication |
+| --- | --- | --- |
+| [Doctolib engineering: monitoring 100+ features](https://medium.com/doctolib/analytics-at-scale-the-frameworks-behind-monitoring-100-features-2-2-212119e60a9c) and [analytics platform role](https://jobs.ashbyhq.com/doctolib/1843d845-2ad5-4dec-b455-3eebf105eccb) | Governed definitions and sourced AI analytics are actual engineering concerns; Doctolib's stated objective concerns certified/sourced answers. | Evidence-grounded calculation is relevant. This does not imply a job offer or demand for this standalone product. |
+| [Dataiku semantic models](https://doc.dataiku.com/agent-management/latest/semantic-models/index.html) and [Dataiku Headless](https://www.dataiku.com/company/news/dataiku-introduces-headless) | Semantic relationships and governed data workflows are integrated into agent tooling. | Do not duplicate the semantic layer or attempt to replace Dataiku. Interoperate with approved exports. |
+| [Pigment Analyst Agent](https://www.pigment.com/ai/analyst-agent) and [vendor-reported ClickUp use case](https://www.pigment.com/customer-stories/clickup) | The first-draft variance/contribution analysis is a practical workflow, already served in a major planning product. | Narrow to a local conversion metric and independent artifact verification, rather than inventing a broad FP&A system. |
+| [Paris dbt community, Dec 8 meetup](https://www.meetup.com/fr-fr/paris-dbt-meetup/events/317467667/) | Oodrive's company-scale agent-served analytics presentation indicates practitioner interest. | A practitioner feedback route, not a user count. |
+| [dbt Semantic Layer](https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl), [dbt MCP](https://docs.getdbt.com/docs/dbt-ai/about-mcp), [MetricFlow](https://github.com/dbt-labs/metricflow) | Existing standards and tools centralize governed metric definitions and agent access. | Evidence packs are a verification/handoff format; this project is not a new query engine or semantic catalog. |
+
+## Differentiation to test
+
+The hypothesis is value for small or mid-size software teams and independent engineers who want a repeatable, offline check against a narrow approved extract, without standing up an analytics platform, configuring warehouse credentials or paying for inference. Mature enterprise teams may already have this capability and would not benefit from a separate product. The protocol is a means of integration, not the innovation: deterministic counts, transparent definitions and reproducible evidence are the useful properties. The MVP cannot interpret arbitrary natural language questions, infer causality, or certify an upstream warehouse definition.
+
+## Validation plan before claiming demand
+
+The [Paris dbt meetup](https://www.meetup.com/paris-dbt-meetup/) and [dbt community](https://community.getdbt.com/) are possible channels for post-holiday feedback. No contact has been made. Ask practitioners who already own conversion analytics to try the synthetic fixture or an independently approved normalized extract, never customer data without authorization.
+
+1. Can a first-time operator reproduce a verified report with the local demo and explain its numerator, denominator and time windows?
+2. Can they map an actual metric definition into the limited input contract without altering its meaning? If not, record the mismatch and do not claim parity.
+3. Can another agent retrieve a saved comparison and cite the same evidence without another calculation or model call?
+4. Does the artifact save manual work in a recurring review? Time the existing workflow and the prototype; measure mistakes and rejected valid inputs, not merely clicks.
+5. Would the participant use the tool for the next similar review, and why? A concrete reuse decision is stronger evidence than a compliment.
+
+If users need arbitrary metrics, relational modeling, privacy-preserving multi-tenancy, or instant high-scale queries, the current narrow local prototype may not solve their problem. Stop rather than add uncontrolled features. Real adoption and production reliability must be established by independent use.
