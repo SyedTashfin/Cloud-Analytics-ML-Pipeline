@@ -1,0 +1,26 @@
+{
+  "registry_version": 1,
+  "investigations": [
+    {
+      "id": "conversion-decline",
+      "title": "Conversion decline (synthetic)",
+      "metric": "session_conversion_daypart_v1",
+      "source": "synthetic",
+      "fixture_id": "v2-05"
+    },
+    {
+      "id": "stable-conversion",
+      "title": "Stable conversion (synthetic)",
+      "metric": "session_conversion_daypart_v1",
+      "source": "synthetic",
+      "fixture_id": "v2-01"
+    },
+    {
+      "id": "duplicate-session",
+      "title": "Duplicate session (synthetic, withhold)",
+      "metric": "session_conversion_daypart_v1",
+      "source": "synthetic",
+      "fixture_id": "v2-10"
+    }
+  ]
+}

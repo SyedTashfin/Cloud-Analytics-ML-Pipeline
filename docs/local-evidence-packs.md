@@ -1,0 +1,102 @@
+# Reusable evidence packs
+
+Metric Evidence provides a narrow capability for product analysts or their AI agents: check how a conversion rate changed between two specified periods and separate the within-cohort effect from the traffic-mix effect. The result is a structured, independently checkable artifact instead of an unsupported narrative. It is not generic root-cause analysis and it is not a substitute for a semantic layer.
+
+A registry is an operator-authored allowlist. It lets an analyst save several commonly used comparisons, run them locally, and share only the intended aggregate evidence with another approved tool. A general agent never needs a shell, SQL access, the source path, or another inference call.
+
+## Try three frozen investigations
+
+Python 3.11 and a local checkout are sufficient for the deterministic synthetic CLI; no token, endpoint or Spark is used.
+
+```sh
+python3.11 scripts/investigation_pack.py list --registry examples/registry.frozen.json
+mkdir -p .investigation-runs
+python3.11 scripts/investigation_pack.py run --registry examples/registry.frozen.json \
+  --investigation conversion-decline --export .investigation-runs/decline.evidence-pack.json
+python3.11 scripts/investigation_pack.py verify .investigation-runs/decline.evidence-pack.json
+python3.11 scripts/investigation_pack.py verify .investigation-runs/decline.evidence-pack.json \
+  --check-source --registry examples/registry.frozen.json
+```
+
+The example is intentionally synthetic: 41/100 before, 22/100 after, a 19 percentage-point decline; within-cohort decline −10 points and traffic mix −9 points. Try `duplicate-session` to see why the comparison is withheld. No model is invoked. Export refuses to overwrite an existing file.
+
+## Use your approved local data
+
+The input adapter consumes the existing pipeline's local `data/processed/session_features` Parquet export, with one session row containing `user_session`, `session_date` (Spark DateType), integer `hour_of_day`, `purchase_in_session`, and `num_purchases`. Duplicate session identifiers, incompatible schema, invalid labels or dates, and an unreadable/changed export fail closed. Insufficient valid sample sizes produce an explicit abstention rather than a rate.
+
+Install the optional, hash-pinned Spark dependencies in an isolated Python environment, plus Java 17:
+
+```sh
+python3.11 -m venv .venv-investigation-mcp
+. .venv-investigation-mcp/bin/activate
+python -m pip install --require-hashes -r requirements.investigation-mcp.txt -r requirements.investigation-spark.txt
+```
+
+Author a local `analysis.registry.local.json` (not committed) with the actual periods that you have permission to inspect:
+
+```json
+{
+  "registry_version": 1,
+  "investigations": [
+    {
+      "id": "week-over-week",
+      "title": "Week over week",
+      "metric": "session_conversion_daypart_v1",
+      "source": "local_session_features",
+      "periods": {
+        "before": ["2027-01-04", "2027-01-10"],
+        "after": ["2027-01-11", "2027-01-17"]
+      }
+    }
+  ]
+}
+```
+
+Each period is inclusive, at most 31 days, chronological, disjoint and UTC. The registry permits at most 16 approved investigations; the adapter limits selected rows to 10,000. That is a collection bound, not a byte or scan-time bound. The operator must keep the export immutable during the read; metadata checks are best-effort change detection, not a file transaction. Use an appropriately sized local dataset. Do not select wider or overlapping windows without considering privacy.
+
+Replace the registry file in the three commands above with your local file and choose `week-over-week`. A source-aware recheck reads the currently approved source again and detects a changed selected projection or definition. Unselected rows and physical Parquet layout are outside this fingerprint's scope.
+
+## Integrate a local MCP client
+
+Examples for clients using `mcpServers` JSON configuration (use absolute paths on your machine):
+
+```json
+{
+  "mcpServers": {
+    "metric-evidence": {
+      "command": "/absolute/clone/.venv-investigation-mcp/bin/python",
+      "args": [
+        "/absolute/clone/scripts/serve_investigation_mcp.py",
+        "--registry",
+        "/absolute/clone/examples/registry.frozen.json"
+      ]
+    }
+  }
+}
+```
+
+Ask the client to call `list_investigations({})`, then `compare_conversion({"investigation_id":"conversion-decline"})`. The ID must be in the startup allowlist; changing the registry file requires restarting the server. No title is treated as an instruction. Tools return a structured pack in memory; they cannot export a file or choose an arbitrary date, model, source path or query. The original [single-comparison MCP mode](local-investigation-mcp.md) still works.
+
+## Local review server
+
+Build the web app, then explicitly enable the registry on the existing loopback-only server:
+
+```sh
+python scripts/export_investigation_replay.py
+(cd web && npm ci && npm run build)
+python scripts/serve_investigation.py --registry examples/registry.frozen.json
+```
+
+The server is bound to 127.0.0.1 and never needs a paid model for registry comparisons. The public website serves the recorded synthetic benchmark only. No local registry, source, or real-data pack is uploaded by these commands.
+
+## What verification establishes
+
+An evidence pack includes its normalized definition, a versioned calculation fingerprint, the selected analytical input's SHA-256, typed result claims with evidence IDs, and a canonical content digest. An independent Fraction-based check derives rates and decomposition from the aggregate counts; the verifier rejects inconsistent fields and a changed digest.
+
+- **Offline verification:** internal arithmetic, references, definition and versioned code, expected hash (if supplied). A self-contained digest is not a digital signature or proof of true source data; a self-consistent forgery is possible.
+- **Expected digest:** compare to a trusted pack SHA-256 obtained independently.
+- **Source-aware verification:** recompute against the currently approved source; matching fingerprints mean the analytical projection and output agree. This still does not establish source authorship or authorization.
+
+Packs never contain raw session IDs, arbitrary model text, file paths or credentials. Aggregates (including counts on abstentions) and hashes can still disclose sensitive business information; overlapping windows may allow differencing. There is no differential privacy or OS sandbox. Keep real-data evidence packs private, and authorize any onward transfer separately before using a cloud-backed agent. Local execution is not permission to publish sensitive data. Use `.investigation-runs/` or the ignored `.evidence-pack.json` suffix for local artifacts.
+
+See the [architecture decision](adr/0002-reusable-local-evidence-packs.md) and [original measured model evaluation](../reports/investigation/v2/README.md).
