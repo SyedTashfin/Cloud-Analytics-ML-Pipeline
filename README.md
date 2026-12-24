@@ -58,6 +58,10 @@ python scripts/import_normalized_events.py \
 
 Create an operator-owned [local registry](docs/local-evidence-packs.md#use-your-approved-local-data) with an approved investigation ID, metric `session_conversion_daypart_v1`, source `local_session_features` and two disjoint inclusive date windows. Replace the frozen registry and investigation ID in the quickstart commands. Read the [import contract](docs/normalized-event-import.md) before using real data: incomplete sessions can misstate conversion; the importer rejects unsafe input and never replaces an existing export.
 
+## Recurring review
+
+Run the entire approved registry in one bounded local operation and export a single independently verifiable evidence bundle. All individual packs remain unchanged; failures prevent partial publication. [Operator batch guide](docs/local-evidence-packs.md#run-an-operator-owned-batch) · [Two timing repetitions](reports/evidence-packs/batch-2026-12-24/).
+
 ## Connect an agent
 
 The local stdio MCP server exposes `list_investigations` and `compare_conversion` for explicitly approved IDs. Clients cannot select arbitrary files, dates, SQL or invoke nested models. [Client configuration and Hermes setup](docs/local-evidence-packs.md#integrate-a-local-mcp-client).
