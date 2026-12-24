@@ -36,6 +36,7 @@ _SCRIPT_NAMES = (
 _INVESTIGATION_MODULES = (
     "__init__.py", "fixtures.py", "fixtures_v2.py", "metrics.py", "normalized_events.py",
     "packs.py", "registry.py", "spark_input.py", "agents.py", "orchestration.py", "worker.py",
+    "local_runtime.py",
 )
 _STATIC_SUFFIXES = {".html", ".js", ".css", ".json", ".svg", ".png", ".jpg",
                     ".webp", ".ico", ".woff", ".woff2", ".ttf", ".avif"}

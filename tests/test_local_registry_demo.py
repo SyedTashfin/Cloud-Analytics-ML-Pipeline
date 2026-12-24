@@ -84,6 +84,7 @@ class DemoTests(unittest.TestCase):
         self.assertFalse((project / "config.yaml").exists())
         self.assertFalse((project / "web").exists())
         self.assertEqual({p.name for p in (project / "scripts").iterdir()}, set(demo._SCRIPT_NAMES))
+        self.assertTrue((project / "src/clickstream/investigation/local_runtime.py").is_file())
 
     def test_invalid_args_fixed_diagnostics(self):
         for args in (["--input", "secret-value"], ["--port", "2"], ["--port", "secret-value"],
