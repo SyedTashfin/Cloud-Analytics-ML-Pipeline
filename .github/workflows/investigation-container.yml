@@ -135,8 +135,28 @@ jobs:
           for id in week-1-vs-2 week-2-vs-3 fortnight-compare; do
             python "$tmp/native/scripts/investigation_pack.py" run --registry "$registry" \
               --investigation "$id" > "$tmp/native-$id.json"
-            docker run "${limits[@]}" "${mounts[@]}" "$image" run --registry /input/registry.json \
-              --investigation "$id" > "$tmp/container-$id.json"
+            if ! docker run "${limits[@]}" "${mounts[@]}" "$image" run --registry /input/registry.json \
+              --investigation "$id" > "$tmp/container-$id.json"; then
+              # This diagnostic is restricted to freshly generated synthetic CI
+              # fixtures. The product CLI retains its fixed redacted errors.
+              docker run "${limits[@]}" "${mounts[@]}" --entrypoint python -i "$image" - <<'PY' || true
+          import sys
+          from pathlib import Path
+          sys.path.insert(0, "/app/scripts")
+          from investigation_pack import _spark_session, load_registry
+          from clickstream.investigation.packs import build_pack
+          definition = load_registry(Path("/input/registry.json"))["week-1-vs-2"]
+          try:
+              with _spark_session(definition) as spark:
+                  build_pack(definition, project_root=Path("/app"), spark=spark)
+          except Exception as exc:
+              while exc is not None:
+                  print(type(exc).__name__, str(exc), file=sys.stderr)
+                  exc = exc.__cause__ or exc.__context__
+              raise
+          PY
+              exit 1
+            fi
             cmp "$tmp/native-$id.json" "$tmp/container-$id.json"
             chmod a+r "$tmp/container-$id.json"
             docker run "${limits[@]}" "${mounts[@]}" \
