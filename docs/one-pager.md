@@ -1,6 +1,6 @@
 # Cloud Analytics ML Pipeline — One‑Pager
 
-> Historical ML pipeline documentation. For the current Metric Evidence product, see the [README](../README.md) and [recorded workbench](https://syedtashfin.github.io/Cloud-Analytics-ML-Pipeline/).
+> Historical ML pipeline documentation. For the current Metric Evidence product, see the [README](../README.md) and [recorded workbench](https://syedtashfin.github.io/Cloud-Analytics-ML-Pipeline/workbench.html).
 
 **One‑liner**: Reproducible Spark ML pipeline (ingest → features → train → evaluate → dashboard artifacts) with local ↔ GCP Dataproc Serverless parity.
 

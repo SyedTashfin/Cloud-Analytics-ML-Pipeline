@@ -41,6 +41,7 @@ function Icon({name,size=16}) {
   return <svg width={size} height={size} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
 }
 function Mark(){return <svg className="mark" width="25" height="25" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 3h4l6 7 6-7h4v18h-4V9l-6 7-6-7v12H2z" fill="#5147c6"/><path d="m2 3 10 7v6L2 9z" fill="#8074e7"/></svg>}
+function Brand(){const content=<><Mark/>Metric Evidence</>;return ['localhost','127.0.0.1','[::1]'].includes(location.hostname)?<div className="brand">{content}</div>:<a className="brand brand-link" href="./" aria-label="Metric Evidence home">{content}</a>}
 function Waterfall({comparison:c}){
   const start=c.before.rate*100, next=start+c.within_pp, end=c.after.rate*100;
   const pts=[0,start,next,end];
@@ -205,7 +206,7 @@ function RegistryWorkspace({definitions,replay,onBack}){
   }
   return <div className="app registry-app">
     <SkipLink/>
-    <header className="top"><div className="brand"><Mark/>Metric Evidence</div><span className="execution">Local workspace</span><button className="workspace-switch" onClick={onBack} disabled={busy}>Recorded demo <Icon name="external"/></button><a className="github" href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline" target="_blank" rel="noreferrer">GitHub <Icon name="external"/></a></header>
+    <header className="top"><Brand/><span className="execution">Local workspace</span><button className="workspace-switch" onClick={onBack} disabled={busy}>Recorded demo <Icon name="external"/></button><a className="github" href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline" target="_blank" rel="noreferrer">GitHub <Icon name="external"/></a></header>
     <div className="workspace">
       <aside className="sidebar"><h2>Saved investigations</h2><p className="registry-side-note">Approved by the local operator</p><nav aria-label="Saved investigations" className="nav-section">{definitions.map(d=><button key={d.id} className={'case-button registry-item'+(selected===d.id?' selected':'')} aria-current={selected===d.id?'true':undefined} disabled={busy} onClick={()=>choose(d.id)}><span>{investigationLabel(d.id)}</span><small>{sourceLabel(d.source)}</small></button>)}</nav><div className="sidebar-footer">Local registry · Read-only</div></aside>
       <main className="main registry-main" id="main-content" tabIndex={-1}>
@@ -260,7 +261,7 @@ function App(){
  if(workspace==='registry'&&registry!==null)return <RegistryWorkspace definitions={registry} replay={replay} onBack={()=>{setWorkspace('replay');requestAnimationFrame(()=>workspaceSwitchRef.current?.focus());}}/>;
  return <div className={'app'+(registry!==null?' registry-enabled':'')}>
    <SkipLink/>
-   <header className="top"><div className="brand"><Mark/>Metric Evidence</div><span className="execution">{live?'Local run':'Recorded demo'}</span>{registry!==null&&<button className="workspace-switch" ref={workspaceSwitchRef} disabled={busy} onClick={()=>setWorkspace('registry')}>Saved investigations <Icon name="external"/></button>}<a className="github" href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline" target="_blank" rel="noreferrer">GitHub <Icon name="external"/></a></header>
+   <header className="top"><Brand/><span className="execution">{live?'Local run':'Recorded demo'}</span>{registry!==null&&<button className="workspace-switch" ref={workspaceSwitchRef} disabled={busy} onClick={()=>setWorkspace('registry')}>Saved investigations <Icon name="external"/></button>}<a className="github" href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline" target="_blank" rel="noreferrer">GitHub <Icon name="external"/></a></header>
    <div className="workspace">
    <aside className="sidebar"><h2>Investigations</h2><nav aria-label="Investigation scenarios"><div className="nav-section">{caseList(valid)}</div><h3>Data quality</h3><div className="nav-section">{caseList(invalid)}</div></nav><div className="sidebar-footer">Synthetic clickstream · v2</div></aside>
    <main className="main" id="main-content" tabIndex={-1}>

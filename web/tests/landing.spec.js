@@ -33,17 +33,18 @@ test('front door uses actual evidence, offers exact download and routes into rea
   expect(errors).toEqual([]);
 });
 
-test('landing works at desktop/mobile widths, no clipping and accessible keyboard navigation',async({page})=>{
+test('landing works at desktop/mobile widths, no clipping and accessible keyboard navigation',async({page},testInfo)=>{
   for(const width of [1440,768,390,320]){
     await page.setViewportSize({width,height:900});
     await page.goto('/');
     await expect(page.getByRole('heading',{level:1})).toBeVisible();
+    await page.screenshot({path:testInfo.outputPath('landing-'+width+'.png'),fullPage:true,animations:'disabled'});
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
     const small=await page.locator('a:not(.skip):visible').evaluateAll(nodes=>nodes.filter(el=>el.getBoundingClientRect().height<24&&el.getBoundingClientRect().width<24).map(el=>el.textContent));
     expect(small).toEqual([]);
     await page.keyboard.press('Tab');
     await expect(page.getByRole('link',{name:'Skip to content'})).toBeFocused();
     await page.keyboard.press('Enter');
-    await expect(page.getByRole('heading',{level:1})).toBeVisible();
+    await expect(page.getByRole('main')).toBeFocused();
   }
 });

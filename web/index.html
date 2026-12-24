@@ -23,7 +23,7 @@
       <a class="button button-small" href="./workbench.html">Open demo <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
-  <main id="content">
+  <main id="content" tabindex="-1">
     <section class="hero frame">
       <div class="hero-copy">
         <p class="overline"><span></span> Conversion analysis · Open source</p>
@@ -58,7 +58,7 @@
     </section>
     <section class="proof frame" aria-label="Verified technical results">
       <div><strong>9/9</strong><span>Identical evidence packs across CLI, MCP and HTTP in integration tests</span></div>
-      <div><strong>0/64</strong><span>False publications in a synthetic agent evaluation</span></div>
+      <div><strong>0/64</strong><span>Unsupported verified outputs in a gated synthetic evaluation</span></div>
       <div><strong>100k</strong><span>Synthetic sessions tested in the experimental Parquet profile</span></div>
     </section>
     <section class="section frame" id="how">
@@ -72,7 +72,7 @@
     </section>
     <section class="developer-section" id="developers">
       <div class="frame developer-inner">
-        <div class="developer-copy"><span class="section-index">02 / For developers</span><h2>Give your agent<br />numbers it can check.</h2><p>Read-only MCP exposes only preapproved investigation IDs. A deterministic Spark runner, versioned schemas and an independent verifier keep arithmetic outside the model.</p><a class="button button-light" href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline/blob/main/docs/local-evidence-packs.md#integrate-a-local-mcp-client">MCP integration guide <span aria-hidden="true">↗</span></a></div>
+        <div class="developer-copy"><span class="section-index">02 / For developers</span><h2>Give your agent<br />numbers it can check.</h2><p>Read-only MCP exposes only preapproved investigation IDs. A deterministic Spark runner, versioned schemas and an independent verifier keep arithmetic outside the model. Agents can still hallucinate outside this gate.</p><a class="button button-light" href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline/blob/main/docs/local-evidence-packs.md#integrate-a-local-mcp-client">MCP integration guide <span aria-hidden="true">↗</span></a></div>
         <div class="terminal" aria-label="Architecture diagram">
           <div class="terminal-header"><span>LOCAL RUNTIME</span><span>v0.1.0</span></div>
           <div class="diagram">

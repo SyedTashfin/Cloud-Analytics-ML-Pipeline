@@ -250,3 +250,5 @@ code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;
 .onboarding-links a{display:inline-flex;align-items:center;gap:3px;min-height:26px;color:#5147c6;text-underline-offset:3px;font-weight:550}
 .onboarding-links span{flex-basis:100%}
 @media(max-width:760px){.onboarding-links{font-size:13px;gap:3px 14px}.onboarding-links a{min-height:28px}}
+
+.brand-link{text-decoration:none}.brand-link:hover{text-decoration:underline}

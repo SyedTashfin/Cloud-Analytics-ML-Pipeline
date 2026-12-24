@@ -116,6 +116,9 @@ test('public static host does not attempt registry discovery or show registry co
  await expect(page.getByRole('heading',{name:'Conversion change'})).toBeVisible();
  await expect(page.getByRole('button',{name:'Saved investigations'})).toHaveCount(0);
  expect(requests.some(url=>url.includes('/api/'))).toBe(false);
+ await page.getByRole('link',{name:'Metric Evidence home'}).click();
+ await expect(page.getByRole('heading',{name:'Conversion dropped. What changed?'})).toBeVisible();
+ expect(requests.some(url=>url.includes('/api/'))).toBe(false);
 });
 
 test('saved workspace at 320px and 390px stays within viewport with wide fonts',async({page})=>{
