@@ -230,7 +230,7 @@ function RegistryWorkspace({definitions,replay,onBack}){
   </div>;
 }
 function App(){
- const [replay,setReplay]=useState(null),[error,setError]=useState(''),[caseId,setCaseId]=useState('v2-05'),[mode,setMode]=useState('baseline'),[local,setLocal]=useState(false),[live,setLive]=useState(null),[busy,setBusy]=useState(false),[tab,setTab]=useState('Overview'),[registry,setRegistry]=useState(null),[workspace,setWorkspace]=useState('replay');
+ const [replay,setReplay]=useState(null),[error,setError]=useState(''),[caseId,setCaseId]=useState(()=>location.hash==='#duplicate-session'?'v2-10':'v2-05'),[mode,setMode]=useState('baseline'),[local,setLocal]=useState(false),[live,setLive]=useState(null),[busy,setBusy]=useState(false),[tab,setTab]=useState('Overview'),[registry,setRegistry]=useState(null),[workspace,setWorkspace]=useState('replay');
  const tabRefs=useRef({}),workspaceSwitchRef=useRef(null);
  useEffect(()=>{
   let cancelled=false;

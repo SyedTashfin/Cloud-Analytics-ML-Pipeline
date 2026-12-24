@@ -44,7 +44,7 @@ async function targetSizes(page){
 test('visible report text meets 4.5:1 across all replay cases and modes at desktop and mobile',async({page})=>{
  for(const width of [1440,390,320]){
    await page.setViewportSize({width,height:900});
-   await page.goto('/');
+   await page.goto('/workbench.html');
    await expect(page.getByRole('heading',{name:'Conversion change'})).toBeVisible();
    for(const mode of ['baseline','single','multi']){
      await page.getByRole('button',{name:modeLabel[mode],exact:true}).click();
@@ -65,7 +65,7 @@ test('visible report text meets 4.5:1 across all replay cases and modes at deskt
  }
 });
 test('keyboard skip, scenario, mode, tabs and visible focus keep meaningful state',async({page})=>{
- await page.goto('/');
+ await page.goto('/workbench.html');
  await expect(page.getByRole('heading',{name:'Conversion investigation'})).toBeVisible();
  expect(await page.getByRole('heading',{level:1}).count()).toBe(1);
  await page.keyboard.press('Tab');
@@ -96,7 +96,7 @@ test('keyboard skip, scenario, mode, tabs and visible focus keep meaningful stat
  expect(await page.getByRole('tabpanel',{name:'Benchmark'}).evaluate(el=>getComputedStyle(el).outlineStyle)).toBe('solid');
 });
 test('mobile native case selection, touch sizes and reduced motion',async({page})=>{
- await page.setViewportSize({width:320,height:844});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/');
+ await page.setViewportSize({width:320,height:844});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/workbench.html');
  await expect(page.getByRole('heading',{name:'Conversion change'})).toBeVisible();
  const select=page.getByRole('combobox',{name:'Case'});
  await select.focus();await expect(select).toBeFocused();await select.selectOption('v2-02');
@@ -115,7 +115,7 @@ test('local workspace keyboard focus, status/error semantics and contrast at nar
    if(id===withheld.definition.id)return r.fulfill({status:500,json:{error:'safe_failure'}});
    await new Promise(resolve=>{pending=resolve});return r.fulfill({body:verifiedRaw,contentType:'application/json'});
  });
- await page.goto('/');
+ await page.goto('/workbench.html');
  const enter=page.getByRole('button',{name:'Saved investigations'});await enter.focus();await page.keyboard.press('Enter');
  await expect(page.getByRole('main')).toBeFocused();
  await targetSizes(page);await textContrast(page,'registry ready');

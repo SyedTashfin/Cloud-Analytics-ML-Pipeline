@@ -397,3 +397,11 @@ def test_rejected_worker_decisions_remain_safe_renderable_abstentions(
         }:
             assert report["trace_redacted"] is True
         assert "delta_pp" not in json.dumps(report)
+
+
+def test_local_root_preserves_workbench_after_public_landing_added(tmp_path):
+    with running_server(tmp_path) as port:
+        (tmp_path / "dist" / "workbench.html").write_text("workbench", encoding="utf-8")
+        assert request(port, "GET", "/")[:2] == (200, b"workbench")
+        assert request(port, "GET", "/index.html")[:2] == (200, b"workbench")
+        assert request(port, "GET", "/workbench.html")[:2] == (200, b"workbench")

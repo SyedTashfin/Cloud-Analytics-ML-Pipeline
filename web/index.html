@@ -3,9 +3,93 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f5f3ef" />
-  <meta name="description" content="Examine verified conversion rates and evidence-grounded investigations on a frozen synthetic clickstream fixture suite." />
-  <title>Metric Evidence · Conversion investigation</title>
+  <meta name="theme-color" content="#f5f3ed" />
+  <meta name="description" content="Metric Evidence checks what changed in checkout conversion and produces portable, verifiable evidence for product teams and AI agents." />
+  <title>Metric Evidence — Make sense of conversion changes</title>
+  <link rel="icon" type="image/svg+xml" href="./src/mark.svg" />
+  <link rel="stylesheet" href="./src/landing.css" />
 </head>
-<body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header frame">
+    <a class="wordmark" href="./" aria-label="Metric Evidence home">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 3h4l6 7 6-7h4v18h-4V9l-6 7-6-7v12H2z" fill="#5147c6"/><path d="m2 3 10 7v6L2 9z" fill="#8074e7"/></svg>
+      Metric Evidence
+    </a>
+    <nav aria-label="Main navigation">
+      <a class="nav-info" href="#how">How it works</a>
+      <a class="nav-info" href="#developers">Developers</a>
+      <a class="nav-source" href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="button button-small" href="./workbench.html">Open demo <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="content">
+    <section class="hero frame">
+      <div class="hero-copy">
+        <p class="overline"><span></span> Conversion analysis · Open source</p>
+        <h1>Conversion dropped.<br />What changed?</h1>
+        <p class="hero-description">Find out whether fewer visitors are buying or the mix of visitors has changed. Check the underlying numbers before your team decides what to do next.</p>
+        <div class="hero-actions">
+          <a class="button" href="./workbench.html">Explore the demo <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline#quickstart-no-model-or-spark">Run locally <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="quiet">No account, API key or upload required for the demo.</p>
+      </div>
+      <figure class="evidence-artifact">
+        <div class="artifact-top"><span><span class="artifact-dot"></span> Checkout / conversion decline</span><span class="artifact-state">✓ Verified</span></div>
+        <div class="artifact-main">
+          <div class="artifact-title"><span>Purchase conversion</span><span class="artifact-change">−19 pp</span></div>
+          <div class="artifact-numbers"><strong>41<span>%</span></strong><span class="arrow" aria-hidden="true">→</span><strong>22<span>%</span></strong></div>
+          <div class="artifact-counts"><span>41 of 100 sessions before</span><span>22 of 100 after</span></div>
+          <div class="waterfall" role="img" aria-label="Conversion declined from 41 percent to 22 percent: 10 percentage points from conversion within dayparts, and 9 percentage points from traffic mix.">
+            <div class="chart-lines" aria-hidden="true"><span>40%</span><span>20%</span><span>0%</span></div>
+            <div class="chart" aria-hidden="true">
+              <div class="column"><span class="bar start"></span><span class="bar-label label-start">41%</span><span class="column-label">Before</span></div>
+              <div class="column"><span class="bar within"></span><span class="bar-label label-within">−10 pp</span><span class="column-label">Within groups</span></div>
+              <div class="column"><span class="bar mix"></span><span class="bar-label label-mix">−9 pp</span><span class="column-label">Traffic mix</span></div>
+              <div class="column"><span class="bar end"></span><span class="bar-label label-end">22%</span><span class="column-label">After</span></div>
+            </div>
+          </div>
+          <div class="artifact-finding"><strong>Both effects mattered.</strong> Conversion weakened within dayparts and traffic composition also shifted.</div>
+          <div class="artifact-footer"><span>0 model calls · 200 source rows</span><a id="sample-pack" href="https://raw.githubusercontent.com/SyedTashfin/Cloud-Analytics-ML-Pipeline/main/reports/evidence-packs/synthetic/conversion-decline.json" download="conversion-decline.evidence-pack.json">Download evidence <span aria-hidden="true">↓</span></a></div>
+        </div>
+        <figcaption>Recorded synthetic example. The breakdown is arithmetic, not proof of cause.</figcaption>
+      </figure>
+    </section>
+    <section class="proof frame" aria-label="Verified technical results">
+      <div><strong>9/9</strong><span>Identical evidence packs across CLI, MCP and HTTP in integration tests</span></div>
+      <div><strong>0/64</strong><span>False publications in a synthetic agent evaluation</span></div>
+      <div><strong>100k</strong><span>Synthetic sessions tested in the experimental Parquet profile</span></div>
+    </section>
+    <section class="section frame" id="how">
+      <header class="section-heading"><span class="section-index">01 / The workflow</span><div><h2>Keep your dashboard.<br />Verify the decision.</h2><p>Metric Evidence sits between approved session data and the report you share with your team. It is not another analytics platform.</p></div></header>
+      <ol class="workflow">
+        <li><span>01</span><h3>Choose two periods.</h3><p>Use an approved local CSV or Parquet export. Define the baseline and comparison window explicitly.</p></li>
+        <li><span>02</span><h3>Check the change.</h3><p>See how much came from conversion within dayparts and how much from the mix of sessions. Invalid data stops the calculation.</p></li>
+        <li><span>03</span><h3>Share the evidence.</h3><p>Download a versioned pack of counts, arithmetic and fingerprints. Recheck it against the source before acting.</p></li>
+      </ol>
+      <div class="refusal"><span class="refusal-icon" aria-hidden="true">!</span><div><h3>Bad data should not become a confident answer.</h3><p>Duplicate sessions or inconsistent purchase labels cause the comparison to be withheld, rather than filled in by a language model.</p></div><a class="text-link" href="./workbench.html#duplicate-session">Try a failed quality check <span aria-hidden="true">↗</span></a></div>
+    </section>
+    <section class="developer-section" id="developers">
+      <div class="frame developer-inner">
+        <div class="developer-copy"><span class="section-index">02 / For developers</span><h2>Give your agent<br />numbers it can check.</h2><p>Read-only MCP exposes only preapproved investigation IDs. A deterministic Spark runner, versioned schemas and an independent verifier keep arithmetic outside the model.</p><a class="button button-light" href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline/blob/main/docs/local-evidence-packs.md#integrate-a-local-mcp-client">MCP integration guide <span aria-hidden="true">↗</span></a></div>
+        <div class="terminal" aria-label="Architecture diagram">
+          <div class="terminal-header"><span>LOCAL RUNTIME</span><span>v0.1.0</span></div>
+          <div class="diagram">
+            <div class="node"><span>01</span><strong>Approved export</strong><small>CSV / Parquet</small></div>
+            <div class="flow-arrow" aria-hidden="true">↓</div>
+            <div class="node"><span>02</span><strong>Spark + quality gate</strong><small>Counts &amp; decomposition</small></div>
+            <div class="flow-arrow" aria-hidden="true">↓</div>
+            <div class="node evidence-node"><span>03</span><strong>Evidence pack</strong><small>JSON · SHA-256 · verifier</small></div>
+            <div class="fanout" aria-hidden="true"></div>
+            <div class="outputs"><span>CLI</span><span>MCP</span><span>Local browser</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="closing frame"><div><h2>Check one conversion change.</h2><p>Start with the recorded example, then run an approved local investigation when you're ready.</p></div><a class="button" href="./workbench.html">Open the workbench <span aria-hidden="true">↗</span></a></section>
+  </main>
+  <footer class="footer frame"><span>Metric Evidence · Open-source v0.1.0</span><div><a href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline/releases/tag/v0.1.0">Release notes</a><a href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline/blob/main/README.fr.md" lang="fr">Guide en français</a><a href="https://syedtashfin.com/case-studies/cloud-analytics-ml-pipeline">Case study</a></div></footer>
+  <script type="module" src="./src/landing.js"></script>
+</body>
 </html>

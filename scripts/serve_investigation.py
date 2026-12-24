@@ -490,7 +490,8 @@ class Handler(BaseHTTPRequestHandler):
     def _static(self, *, head: bool) -> None:
         # Reject encoded separators, dot segments, queries and arbitrary paths.
         if self.path in {"/", "/index.html"}:
-            relative = "index.html"
+            # Keep the existing local workbench URL. GitHub Pages serves the landing index directly.
+            relative = "workbench.html" if (self.server.static_root / "workbench.html").is_file() else "index.html"
         elif self.path.startswith("/"):
             parts = self.path[1:].split("/")
             if not all(
