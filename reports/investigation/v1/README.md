@@ -12,9 +12,12 @@ All 36 live worker invocations obtained aggregate evidence, but reported `no_fin
 
 The 12 fixed synthetic cases and independent arithmetic oracle are defined in the repository. This measures a narrow evidence-reporting protocol, not general agent intelligence or business impact. Both methods use the same local `qwen2.5:3b-instruct` model with `smolagents==1.26.0`, six maximum model calls per case, and a 45-second per-worker timeout. Model calls were local and incurred no API bill. Concurrent workers shared one Ollama server.
 
-Reproduce from the source versions in the JSON file:
+Reproduce using the original code snapshot (commit `41c773a922d931e898f5d035ec84fcac13c24b3d`); later protocol changes are not the same experiment:
 
 ```bash
+git worktree add --detach /tmp/investigation-v1 41c773a922d931e898f5d035ec84fcac13c24b3d
+cd /tmp/investigation-v1
+# Install the pinned requirements.investigation.txt in an isolated Python 3.11 env.
 python scripts/run_investigation_benchmark.py --model qwen2.5:3b-instruct \
   --max-model-calls 6 --timeout-seconds 45 --output /tmp/investigation-live-new.json
 ```
