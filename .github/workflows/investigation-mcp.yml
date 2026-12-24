@@ -47,6 +47,7 @@ jobs:
           from pathlib import Path
           historical = json.loads(Path("reports/evidence-packs/acceptance-2026-12-24/run.json").read_bytes())
           current = json.loads((Path(os.environ["RUNNER_TEMP"]) / "registry-acceptance.json").read_bytes())
+          assert current["environment"]["spark"] == "3.5.10"
           assert set(current["investigations"]) == set(historical["investigations"])
           for name, result in historical["investigations"].items():
               for transport in ("cli", "mcp", "http"):
