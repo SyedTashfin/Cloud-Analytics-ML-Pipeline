@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
+import samplePackUrl from '../../reports/evidence-packs/synthetic/conversion-decline.json?url';
 import {registryDefinitions,readPackResponse,downloadPack} from './registry.js';
 
 const modeText = { baseline:'Baseline', single:'Single analyst', multi:'Specialist pair' };
@@ -229,7 +230,7 @@ function RegistryWorkspace({definitions,replay,onBack}){
   </div>;
 }
 function App(){
- const [replay,setReplay]=useState(null),[error,setError]=useState(''),[caseId,setCaseId]=useState('v2-05'),[mode,setMode]=useState('multi'),[local,setLocal]=useState(false),[live,setLive]=useState(null),[busy,setBusy]=useState(false),[tab,setTab]=useState('Overview'),[registry,setRegistry]=useState(null),[workspace,setWorkspace]=useState('replay');
+ const [replay,setReplay]=useState(null),[error,setError]=useState(''),[caseId,setCaseId]=useState('v2-05'),[mode,setMode]=useState('baseline'),[local,setLocal]=useState(false),[live,setLive]=useState(null),[busy,setBusy]=useState(false),[tab,setTab]=useState('Overview'),[registry,setRegistry]=useState(null),[workspace,setWorkspace]=useState('replay');
  const tabRefs=useRef({}),workspaceSwitchRef=useRef(null);
  useEffect(()=>{
   let cancelled=false;
@@ -265,7 +266,7 @@ function App(){
    <main className="main" id="main-content" tabIndex={-1}>
      <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">{reportAnnouncement(report,(caseText[caseId]||caseId)+', '+modeText[mode])}</p>
      <label className="mobile-case"><span className="sr-only">Case</span><select aria-label="Case" value={caseId} onChange={e=>changeCase(e.target.value)} disabled={busy||!replay}>{scenarios.map(x=><option key={x.case_id} value={x.case_id}>{caseText[x.case_id]||x.label}</option>)}</select></label>
-     <header className="page-heading"><h1>Conversion investigation</h1><p>Understand what changed in conversion and inspect the evidence.</p></header>
+     <header className="page-heading"><h1>Conversion investigation</h1><p>Check a conversion change against source counts before your team acts. No new BI platform required.</p><div className="onboarding-links"><a href={samplePackUrl} download="conversion-decline.evidence-pack.json">Download sample pack (decline)</a><a href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline#quickstart-no-model-or-spark" target="_blank" rel="noreferrer">Run locally <Icon name="external"/></a><span>Baseline needs no model. Analyst modes are experimental.</span></div></header>
      <div className="toolbar">
       <div className="mode-control"><span>Mode</span><div className="segmented" role="group" aria-label="Investigation mode">{Object.entries(modeText).map(([k,v])=><button key={k} aria-pressed={mode===k} disabled={busy||!replay} onClick={()=>changeMode(k)}>{v}</button>)}</div></div>
       {report?.periods&&<div className="periods"><div><span>Before</span><span className="date-box"><Icon name="calendar"/>{dateRange(report.periods.before,true)}</span></div><div><span>After</span><span className="date-box"><Icon name="calendar"/>{dateRange(report.periods.after,true)}</span></div></div>}
