@@ -116,6 +116,17 @@ Open the printed local URL, select **Saved investigations**, choose an approved 
 
 The server is bound to 127.0.0.1 and never needs a paid model for registry comparisons. The public website serves the recorded synthetic benchmark only. No local registry, source, or real-data pack is uploaded by these commands.
 
+## Create a readable stakeholder handoff
+
+The deterministic renderer checks an existing pack offline before producing a bounded Markdown report. It never recalculates from Parquet or invokes a model. It includes counts, rates, percentage-point components, evidence references, and the pack digest; a withheld result discloses a fixed reason and no conversion or small-cell figures.
+
+```sh
+python scripts/render_evidence_report.py .investigation-runs/decline.evidence-pack.json \
+  --output .investigation-runs/decline.md
+```
+
+See the [verified synthetic report](../reports/evidence-packs/synthetic/conversion-decline.md) and [withheld report](../reports/evidence-packs/synthetic/duplicate-session.md). The report is still sensitive aggregate information and not proof of source authenticity. Export is private and no-overwrite, and nothing is sent automatically.
+
 ## What verification establishes
 
 An evidence pack includes its normalized definition, a versioned calculation fingerprint, the selected analytical input's SHA-256, typed result claims with evidence IDs, and a canonical content digest. An independent Fraction-based check derives rates and decomposition from the aggregate counts; the verifier rejects inconsistent fields and a changed digest.
