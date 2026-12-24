@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install --require-hashes -r requirements.investigation.txt
-      - run: python -m ruff check src/clickstream/investigation tests scripts/run_investigation_benchmark.py scripts/investigate_conversion.py
+      - run: python -m ruff check src/clickstream/investigation tests scripts/run_investigation_benchmark.py scripts/investigate_conversion.py scripts/serve_investigation.py scripts/export_investigation_replay.py
       - run: python -m pytest -q tests
       - run: python -m compileall -q src/clickstream/investigation
       - name: Scripted end-to-end evidence benchmark (no model calls)

@@ -36,7 +36,22 @@ The existing Spark pipeline now has an investigation extension for session conve
 
 This is an experimental engineering extension, not a hosted analytics product. The workers have isolated execution state, not an OS-level security sandbox. Model tools report precomputed evidence; they do not prove causal explanations or independently calculate metrics. The legacy Spark and Streamlit paths are unchanged.
 
-[Architecture decision](docs/adr/0001-evidence-bound-investigation.md) · [Evaluation protocol](docs/investigation-evaluation.md)
+[Architecture decision](docs/adr/0001-evidence-bound-investigation.md) · [Evaluation protocol](docs/investigation-evaluation.md) · [Measured V2 results](reports/investigation/v2/README.md)
+
+### Metric Evidence workbench
+
+[Open the recorded investigation workbench](https://syedtashfin.github.io/Cloud-Analytics-ML-Pipeline/). Select a synthetic case and compare the deterministic baseline, single analyst, and specialist pair. The report shows observed counts and the within-cohort/traffic-mix decomposition, plus the actual bounded worker trace. Invalid data never produces published conversion estimates. Public Pages serves a static, verified export of the recorded benchmark; it does not run a model or accept uploads.
+
+The local operator UI runs the same report interface with an explicit run button. It serves only loopback, uses fixed synthetic fixtures, and can call the existing local Ollama model in the agent modes.
+
+```bash
+python scripts/export_investigation_replay.py
+cd web && npm ci && npm run build && cd ..
+python scripts/serve_investigation.py
+```
+
+Open the printed local URL. The deterministic baseline remains the reliable default; the two agent modes are an engineering experiment, not a guarantee of higher numerical accuracy. The report records real models' selections, not model-generated numbers. The V2 suite confirmed 8 verifiable cases and blocked all 4 invalid cases in both agent modes; specialist reference selection was complete in 12/12 cases versus 8/12 for single-agent, using 48 versus 24 model calls. Long-term user value and production scale have not been established.
+
 
 ```bash
 python3.11 -m venv .venv-investigation
