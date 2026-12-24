@@ -170,6 +170,14 @@ def _spark_session(definition: dict[str, Any]) -> Iterator[Any]:
     if definition["source"] == "synthetic":
         yield None
         return
+    from clickstream.investigation.local_runtime import (
+        LocalRuntimeError, require_fresh_local_runtime, require_owned_local_session,
+    )
+
+    try:
+        require_fresh_local_runtime()
+    except LocalRuntimeError as exc:
+        raise PackCliError(str(exc)) from None
     try:
         from pyspark.sql import SparkSession
     except ImportError:
@@ -191,6 +199,10 @@ def _spark_session(definition: dict[str, Any]) -> Iterator[Any]:
                 .config("spark.hadoop.fs.defaultFS", "file:///")
                 .getOrCreate()
             )
+            try:
+                require_owned_local_session(spark)
+            except LocalRuntimeError as exc:
+                raise PackCliError(str(exc)) from None
             spark.sparkContext.setLogLevel("ERROR")
             yield spark
         finally:

@@ -128,6 +128,14 @@ def _periods(args: argparse.Namespace) -> dict[str, list[str]] | None:
 
 def _load_local(periods: dict[str, list[str]]) -> Case:
     # Optional Spark installation is not needed for the default synthetic path.
+    from clickstream.investigation.local_runtime import (
+        LocalRuntimeError, require_fresh_local_runtime, require_owned_local_session,
+    )
+
+    try:
+        require_fresh_local_runtime()
+    except LocalRuntimeError as exc:
+        raise CliError(str(exc)) from None
     try:
         from pyspark.sql import SparkSession
     except ImportError:
@@ -149,6 +157,10 @@ def _load_local(periods: dict[str, list[str]]) -> Case:
                 .config("spark.hadoop.fs.defaultFS", "file:///")
                 .getOrCreate()
             )
+            try:
+                require_owned_local_session(spark)
+            except LocalRuntimeError as exc:
+                raise CliError(str(exc)) from None
             spark.sparkContext.setLogLevel("ERROR")
             return load_session_features_case(
                 spark,
