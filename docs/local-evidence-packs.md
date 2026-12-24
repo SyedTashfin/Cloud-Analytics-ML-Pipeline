@@ -104,6 +104,14 @@ After installing the optional MCP/Spark runtime and building the web app, run `p
 
 ## Local review server
 
+The registry HTTP runtime requires the MCP dependency lock even for frozen synthetic cases. The pure-Python CLI preview does not. Install the optional environment before enabling the saved workspace; for actual Parquet data, also install the Spark lock with Java 17.
+
+```sh
+python3.11 -m venv .venv-investigation-mcp
+. .venv-investigation-mcp/bin/activate
+python -m pip install --require-hashes -r requirements.investigation-mcp.txt -r requirements.investigation-spark.txt
+```
+
 Build the web app, then explicitly enable the registry on the existing loopback-only server:
 
 ```sh
