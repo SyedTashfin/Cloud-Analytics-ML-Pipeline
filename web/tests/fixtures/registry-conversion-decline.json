@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "definition": {
+    "id": "conversion-decline",
+    "metric": "session_conversion_daypart_v1",
+    "source": "synthetic",
+    "fixture_id": "v2-05"
+  },
+  "definition_sha256": "1f3f0056451eb5edbeef3a0528673c9f2559ef2681bc7e5a3f3ab6f95a53b939",
+  "snapshot": {
+    "kind": "synthetic",
+    "row_count": 200,
+    "selected_input_sha256": "c93deb9863810defc70a65263edd7d5d49403b6d9b1f2edbef3bf2c0f75c101d"
+  },
+  "calculation": {
+    "metric_id": "session_conversion_daypart_v1",
+    "version": 1,
+    "source_hashes": {
+      "metrics.py": "9baec4ba73636b424c061d0b777ce0f796376594ae543eec94418692b7257b8a",
+      "spark_input.py": "8f59951d3fea1fa6173371ca1cb8d2f7a9e774cc468b056f79eae44ac0f6a843",
+      "registry.py": "c5f99ac2458bc230dbf491ab850ccc73a7b189610753a89c7be1e04bddb7b7dd",
+      "packs.py": "47a6101664789b8bb126e1acd2c399e48f2118871235b06f50f89b1aac93d540",
+      "fixtures_v2.py": "4a2185fc956bd1520ce6382256b9530f91e919eec7aa233d880dea427c420168"
+    }
+  },
+  "result": {
+    "case_id": "v2-05",
+    "source": "synthetic",
+    "mode": "baseline",
+    "question": "Compare the conversion rates for the two periods. What changed in AM and PM, and how much is explained by the traffic mix?",
+    "periods": {
+      "before": [
+        "2026-04-18",
+        "2026-04-24"
+      ],
+      "after": [
+        "2026-04-28",
+        "2026-05-04"
+      ]
+    },
+    "status": "verified",
+    "claims": [
+      {
+        "evidence_id": "quality:7ce90e4e0993550c3907b031",
+        "field": "valid",
+        "value": true
+      },
+      {
+        "evidence_id": "comparison:649a2ac80536a575530c9b8f",
+        "field": "status",
+        "value": "verified"
+      },
+      {
+        "evidence_id": "comparison:649a2ac80536a575530c9b8f",
+        "field": "before.numerator",
+        "value": 41
+      },
+      {
+        "evidence_id": "comparison:649a2ac80536a575530c9b8f",
+        "field": "before.denominator",
+        "value": 100
+      },
+      {
+        "evidence_id": "comparison:649a2ac80536a575530c9b8f",
+        "field": "before.rate",
+        "value": 0.41
+      },
+      {
+        "evidence_id": "comparison:649a2ac80536a575530c9b8f",
+        "field": "after.numerator",
+        "value": 22
+      },
+      {
+        "evidence_id": "comparison:649a2ac80536a575530c9b8f",
+        "field": "after.denominator",
+        "value": 100
+      },
+      {
+        "evidence_id": "comparison:649a2ac80536a575530c9b8f",
+        "field": "after.rate",
+        "value": 0.22
+      },
+      {
+        "evidence_id": "comparison:649a2ac80536a575530c9b8f",
+        "field": "delta_pp",
+        "value": -18.999999999999996
+      },
+      {
+        "evidence_id": "comparison:649a2ac80536a575530c9b8f",
+        "field": "within_pp",
+        "value": -9.999999999999998
+      },
+      {
+        "evidence_id": "comparison:649a2ac80536a575530c9b8f",
+        "field": "mix_pp",
+        "value": -8.999999999999996
+      },
+      {
+        "evidence_id": "comparison:649a2ac80536a575530c9b8f",
+        "field": "cohorts.0.delta_pp",
+        "value": -9.999999999999998
+      },
+      {
+        "evidence_id": "comparison:649a2ac80536a575530c9b8f",
+        "field": "cohorts.1.delta_pp",
+        "value": -10.0
+      }
+    ],
+    "reason": null,
+    "evidence": [
+      {
+        "evidence_id": "quality:7ce90e4e0993550c3907b031",
+        "kind": "quality",
+        "valid": true,
+        "issues": {},
+        "row_count": 200,
+        "in_window_count": 200,
+        "cohort_counts": {
+          "before": {
+            "am": 70,
+            "pm": 30
+          },
+          "after": {
+            "am": 40,
+            "pm": 60
+          }
+        }
+      },
+      {
+        "evidence_id": "comparison:649a2ac80536a575530c9b8f",
+        "kind": "comparison",
+        "status": "verified",
+        "reason": null,
+        "before": {
+          "evidence_id": "summary:dd1d1b8c13551dfffb1b8eb4",
+          "kind": "summary",
+          "period": "before",
+          "cohort": "all",
+          "status": "verified",
+          "reason": null,
+          "window": [
+            "2026-04-18",
+            "2026-04-24"
+          ],
+          "numerator": 41,
+          "denominator": 100,
+          "rate": 0.41
+        },
+        "after": {
+          "evidence_id": "summary:0796000982453d53468caa28",
+          "kind": "summary",
+          "period": "after",
+          "cohort": "all",
+          "status": "verified",
+          "reason": null,
+          "window": [
+            "2026-04-28",
+            "2026-05-04"
+          ],
+          "numerator": 22,
+          "denominator": 100,
+          "rate": 0.22
+        },
+        "delta_pp": -18.999999999999996,
+        "cohorts": [
+          {
+            "cohort": "am",
+            "before": {
+              "evidence_id": "summary:47594cadac2761b582e7fa89",
+              "kind": "summary",
+              "period": "before",
+              "cohort": "am",
+              "status": "verified",
+              "reason": null,
+              "window": [
+                "2026-04-18",
+                "2026-04-24"
+              ],
+              "numerator": 35,
+              "denominator": 70,
+              "rate": 0.5
+            },
+            "after": {
+              "evidence_id": "summary:c68507a50cbe471ed208b0c8",
+              "kind": "summary",
+              "period": "after",
+              "cohort": "am",
+              "status": "verified",
+              "reason": null,
+              "window": [
+                "2026-04-28",
+                "2026-05-04"
+              ],
+              "numerator": 16,
+              "denominator": 40,
+              "rate": 0.4
+            },
+            "delta_pp": -9.999999999999998,
+            "within_pp": -5.499999999999999,
+            "mix_pp": -13.499999999999996
+          },
+          {
+            "cohort": "pm",
+            "before": {
+              "evidence_id": "summary:bd0f033d42cfa3d4dfe91561",
+              "kind": "summary",
+              "period": "before",
+              "cohort": "pm",
+              "status": "verified",
+              "reason": null,
+              "window": [
+                "2026-04-18",
+                "2026-04-24"
+              ],
+              "numerator": 6,
+              "denominator": 30,
+              "rate": 0.2
+            },
+            "after": {
+              "evidence_id": "summary:e70dcfa75453163d76e9dbe6",
+              "kind": "summary",
+              "period": "after",
+              "cohort": "pm",
+              "status": "verified",
+              "reason": null,
+              "window": [
+                "2026-04-28",
+                "2026-05-04"
+              ],
+              "numerator": 6,
+              "denominator": 60,
+              "rate": 0.1
+            },
+            "delta_pp": -10.0,
+            "within_pp": -4.499999999999999,
+            "mix_pp": 4.5
+          }
+        ],
+        "within_pp": -9.999999999999998,
+        "mix_pp": -8.999999999999996
+      }
+    ]
+  },
+  "pack_sha256": "c8e4105157bb0868d0621c9b5e289e226fa96f9e67ec002abe6a39fad96a638a"
+}
