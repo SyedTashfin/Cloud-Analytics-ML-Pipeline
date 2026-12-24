@@ -28,6 +28,7 @@ ACCEPTANCE = "reports/evidence-packs/acceptance-2026-12-24/run.json"
 SCALE = "reports/evidence-packs/scale-2026-12-24/run.json"
 BATCH = "reports/evidence-packs/batch-2026-12-24/"
 LARGE = "reports/evidence-packs/large-profile-2026-12-24/"
+RUNTIME = "reports/evidence-packs/runtime-compatibility-2026-12-24/run.json"
 V2 = "reports/investigation/v2/live-qwen2.5-3b.json"
 HOLDOUT = "reports/investigation/holdout-2026-12-24/"
 HOLDOUT_MANIFEST = "docs/agent-holdout-manifest.json"
@@ -36,6 +37,7 @@ FILES = frozenset([
     ACCEPTANCE, SCALE, BATCH + "first-measured-report.json", BATCH + "second-measured-report.json",
     LARGE + "aggregation-study.json", LARGE + "diversity-study.json",
     LARGE + "large-pack-v2.json", LARGE + "acceptance-receipt.json",
+    LARGE + "large-pack-v2-current.json", LARGE + "acceptance-current.json", RUNTIME,
     V2, HOLDOUT + "scripted.json", HOLDOUT + "live-qwen2.5-3b.json", HOLDOUT + "freeze.json",
     HOLDOUT_MANIFEST, "src/clickstream/investigation/fixtures_v2.py",
     "src/clickstream/investigation/fixtures_holdout.py",
@@ -296,8 +298,20 @@ def audit_large(data):
     require(cap["synthetic_unique_groups"] == 20000 and cap["observed"]["result"]["snapshot"]["group_count"] == 20000
             and refused["synthetic_unique_groups"] == 20001 and refused["observed"]["reason"] == "group_limit_exceeded"
             and [r["rows"] for r in refused["observed"]["driver_collections"]] == [1, 4], "large_group_cap_drift")
-    pack = data[LARGE + "large-pack-v2.json"]
-    receipt = data[LARGE + "acceptance-receipt.json"]
+    historical = data[LARGE + "large-pack-v2.json"]
+    historical_receipt = data[LARGE + "acceptance-receipt.json"]
+    pack = data[LARGE + "large-pack-v2-current.json"]
+    receipt = data[LARGE + "acceptance-current.json"]
+    # The historical v2 predecessor is pinned and independently compared,
+    # but is deliberately not accepted by the current source-bound verifier.
+    require(historical["pack_sha256"] == canonical_sha256({k: v for k, v in historical.items() if k != "pack_sha256"})
+            and historical_receipt["pack_sha256"] == historical["pack_sha256"]
+            and historical_receipt["artifact_sha256"] == hashlib.sha256(canonical_bytes(historical) + b"\n").hexdigest()
+            and historical["snapshot"] == pack["snapshot"]
+            and historical["pack_sha256"] != pack["pack_sha256"]
+            and {k: v for k, v in historical["result"]["evidence"][1].items() if k != "evidence_id"}
+            == {k: v for k, v in pack["result"]["evidence"][1].items() if k != "evidence_id"}
+            and receipt["environment"]["spark"] == "3.5.10", "large_historical_parity")
     require(verify_large_pack(pack)["valid"] and receipt["status"] == "passed" and receipt["synthetic"] is True
             and receipt["sessions"] == pack["snapshot"]["row_count"] == 25000
             and receipt["pack_sha256"] == pack["pack_sha256"]
@@ -320,6 +334,14 @@ def audit_release(root=ROOT):
     try:
         data = load_pinned(root)
         acceptance = audit_acceptance(data[ACCEPTANCE])
+        native = data[RUNTIME]
+        native_count = audit_acceptance(native)
+        require(native["environment"]["spark"] == "3.5.10" and
+                set(native["investigations"]) == set(data[ACCEPTANCE]["investigations"]), "runtime_parity")
+        for name, result in native["investigations"].items():
+            for interface in ("cli", "mcp", "http"):
+                require(result[interface]["pack"] == data[ACCEPTANCE]["investigations"][name][interface]["pack"], "runtime_parity")
+        require(native["verification"]["changed_pack"] == data[ACCEPTANCE]["verification"]["changed_pack"], "runtime_parity")
         scale = audit_scale(data[SCALE])
         batch = audit_batches([data[BATCH + name] for name in
                                ("first-measured-report.json", "second-measured-report.json")])
@@ -350,7 +372,7 @@ def audit_release(root=ROOT):
             holdout[name] = audit_runs(report["runs"], report["summary"], holdout_cases, ("single", "multi"))
         return {"valid": True, "pinned_files": len(FILES), "acceptance_packs": acceptance,
                 "scale_packs": scale, "batch_pack_instances": batch, "v2": v2_stats, "holdout": holdout,
-                "large_profile": audit_large(data),
+                "large_profile": audit_large(data), "native_runtime_packs": native_count,
                 "scope": "stored_content_and_selected_metrics_not_fresh_measurement_or_authenticity"}
     except AuditError:
         raise

@@ -27,7 +27,7 @@ jobs:
       - run: python -m ruff check src/clickstream/investigation tests scripts/run_investigation_benchmark.py scripts/investigate_conversion.py scripts/serve_investigation.py scripts/export_investigation_replay.py scripts/investigation_batch.py scripts/run_investigation_batch_worker.py scripts/run_registry_batch_study.py scripts/run_agent_holdout.py scripts/audit_release_evidence.py scripts/investigation_large.py scripts/run_investigation_large_worker.py scripts/run_large_pack_acceptance.py scripts/run_spark_aggregation_study.py scripts/run_spark_aggregation_diversity_study.py
       - run: python -m pytest -q tests
       - run: python scripts/audit_release_evidence.py
-      - run: python scripts/investigation_large.py verify reports/evidence-packs/large-profile-2026-12-24/large-pack-v2.json --expected-sha256 0b16d3f4fc9c31ba04b5bb16dd06057c5d1d458df2af8168fd1fe14a393a4796
+      - run: python scripts/investigation_large.py verify reports/evidence-packs/large-profile-2026-12-24/large-pack-v2-current.json --expected-sha256 c6847f5d09f220fd8dc3f89b4fbe6dd950d32715edfe23abb1b1c96fb4c737ec
       - run: python -m compileall -q src/clickstream/investigation
       - name: Scripted end-to-end evidence benchmark (no model calls)
         run: |
@@ -72,7 +72,7 @@ jobs:
           export PYSPARK_PYTHON="$(command -v python)"
           export PYSPARK_DRIVER_PYTHON="$PYSPARK_PYTHON"
           python scripts/run_large_pack_acceptance.py --output-dir "$RUNNER_TEMP/large-pack-acceptance"
-          cmp "$RUNNER_TEMP/large-pack-acceptance/large-pack-v2.json" reports/evidence-packs/large-profile-2026-12-24/large-pack-v2.json
+          cmp "$RUNNER_TEMP/large-pack-acceptance/large-pack-v2.json" reports/evidence-packs/large-profile-2026-12-24/large-pack-v2-current.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: large-profile-synthetic-acceptance

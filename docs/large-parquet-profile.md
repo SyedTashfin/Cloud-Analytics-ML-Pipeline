@@ -14,11 +14,11 @@ python scripts/investigation_large.py verify .investigation-runs/large-week.evid
   --check-source --registry analysis.registry.local.json
 ```
 
-A [synthetic 25,000-session v2 pack](../reports/evidence-packs/large-profile-2026-12-24/large-pack-v2.json) can be checked without Java or Spark:
+A [synthetic 25,000-session v2 pack](../reports/evidence-packs/large-profile-2026-12-24/large-pack-v2-current.json) can be checked without Java or Spark:
 
 ```sh
-python scripts/investigation_large.py verify reports/evidence-packs/large-profile-2026-12-24/large-pack-v2.json \
-  --expected-sha256 0b16d3f4fc9c31ba04b5bb16dd06057c5d1d458df2af8168fd1fe14a393a4796
+python scripts/investigation_large.py verify reports/evidence-packs/large-profile-2026-12-24/large-pack-v2-current.json \
+  --expected-sha256 c6847f5d09f220fd8dc3f89b4fbe6dd950d32715edfe23abb1b1c96fb4c737ec
 ```
 
 The v2 result has a strict separate profile and versioned calculation fingerprint, quality and comparison evidence, ordered claims, and two projection fingerprints. The streamed selected-input encoding agrees with v1 on equivalent data, but the **pack format, evidence IDs and pack digest are different**. Use the version-matched verifier, and retain the original JSON bytes. A trusted independent digest checks the expected artifact; source-aware verification reruns the approved investigation and compares the complete digest. Neither proves source authorship or authorization. Invalid data fails closed; insufficient data yields a valid withheld pack without rates or converted counts.

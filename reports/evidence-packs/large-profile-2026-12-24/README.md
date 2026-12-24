@@ -20,6 +20,12 @@ Every diverse case matched its independent Fraction oracle and projection encodi
 
 A separate real operator CLI run on 25,000 diverse synthetic sessions produced a 4,424-byte version-2 pack with 2,598 groups, 13 claims and a −0.787192792 percentage-point change, verified with independent arithmetic. Offline verification and a source-aware rerun succeeded. Changing one selected session from nonpurchase to purchase changed the digest; source verification of the original correctly refused, while the original pack remained internally valid offline. Only the aggregate artifact and receipt are published. The experimental profile is opt-in and does not change v1, the normalized importer, MCP or HTTP interfaces.
 
+## Release-candidate verification after independent review
+
+An independent source review found that a rehashed offline pack could assert fewer projection groups than its four populated period/cohort cells permit. Before release, the verifier was tightened to check the minimum group count implied by all nonempty cells and both conversion labels in verified cells; cache cleanup now attempts both frames even if the first unpersist fails. A combined Spark test invocation also correctly refused a pre-existing worker gateway; the integration suites now use fresh interpreters rather than weaken that guard.
+
+The corrected operator profile was rerun on native macOS with the patched Spark **3.5.10** lock. Actual tests: 11 aggregation, 11 pack and 12 CLI tests passed in separate interpreters. The [current 25,000-session pack](large-pack-v2-current.json) and [current receipt](acceptance-current.json) reproduce the same numerical comparison and both projection fingerprints as the predecessor. Because the verified calculation source changed, the pack digest and evidence IDs deliberately differ. Offline/source verification and mutation refusal again passed. The original 3.5.1 synthetic artifacts are kept unchanged as historical evidence, not the current sample. Use `study/large-profile-verified-2026-12-24` for the corrected measurement source, `bab7a5fd54f15365c9bbfe6dcd801781a9a77a37`.
+
 ## Reproduction
 
 Fetch the exact source tag `study/spark-large-profile-2026-12-24` for the acceptance runner. Its ancestors `946ea7a3bac9f13b45d732b78e2e248a1835fc20` and `237416418538709c70f60a90cb95108ae6fc883d` are the original study and diversity sources. Use the archived pinned Python3.11/Java17/Spark lock from those exact source versions for reproduction, not arbitrary package upgrades; current product runtime compatibility is tested separately. Never use the archived runtime for untrusted source data.
@@ -34,13 +40,15 @@ python scripts/run_spark_aggregation_diversity_study.py --output /tmp/aggregatio
 python scripts/run_large_pack_acceptance.py --output-dir /tmp/large-pack-acceptance-new
 ```
 
-The first two commands run their respective committed studies; the final command creates a disposable synthetic export and invokes the actual v2 operator CLI. Keep historical raw results unchanged.
+The first two commands run their respective committed studies; the final command creates a disposable synthetic export and invokes the actual v2 operator CLI. For the current corrected pack, switch to `study/large-profile-verified-2026-12-24` and use its patched lock, then run only the final command with a new output directory. Keep historical raw results unchanged.
 
 | Recorded artifact | SHA-256 |
 | --- | --- |
 | [Aggregation study](aggregation-study.json) | `e6bfa8004dc47741fd5a910026fb3e47fa9d4c6274edefe8a219f87b63080297` |
 | [Diversity study](diversity-study.json) | `ab9b95a60075b4959a6751b558374024f6a13fd858fd45f4c90150d7d773e13f` |
 | [Actual CLI pack](large-pack-v2.json) | `aaee551cd70712da0229199450ab7dfeff0d308c9db638689c05077db5281544` |
-| [Acceptance receipt](acceptance-receipt.json) | `b3dc7515b9dbab5c5034b8010e94c02e7ce540db20fae70db6271077fa009f50` |
+| [Historical acceptance receipt](acceptance-receipt.json) | `b3dc7515b9dbab5c5034b8010e94c02e7ce540db20fae70db6271077fa009f50` |
+| [Current verified CLI pack](large-pack-v2-current.json) | `11a910019188deed883cb9c43070757dc58f83fc3528fbfe357bcf2a28e72997` |
+| [Current acceptance receipt](acceptance-current.json) | `3286b8e194d2618cc441831093a57ecef279333eedb76a7da79f7309217c77b2` |
 
 [Experimental operator guide](../../../docs/large-parquet-profile.md).

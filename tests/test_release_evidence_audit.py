@@ -15,8 +15,9 @@ from clickstream.investigation import fixtures_holdout  # noqa: E402
 def test_release_audit():
     result = audit.audit_release()
     assert result["valid"]
-    assert result["pinned_files"] == 15
+    assert result["pinned_files"] == 18
     assert result["acceptance_packs"] == 10
+    assert result["native_runtime_packs"] == 10
     assert result["scale_packs"] == 3
     assert result["batch_pack_instances"] == 76
     assert result["large_profile"]["diverse_group_counts"] == [1927, 2598, 3740]
@@ -99,6 +100,6 @@ def test_large_driver_collection_and_receipt_drift_refused():
     with pytest.raises(audit.AuditError, match="large_driver_drift"):
         audit.audit_large(data)
     data = audit.load_pinned(ROOT)
-    data[audit.LARGE + "acceptance-receipt.json"]["mutation"]["old_offline_valid"] = False
+    data[audit.LARGE + "acceptance-current.json"]["mutation"]["old_offline_valid"] = False
     with pytest.raises(audit.AuditError, match="large_mutation_drift"):
         audit.audit_large(data)
