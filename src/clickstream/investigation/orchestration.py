@@ -128,12 +128,32 @@ def evaluate_workers(packet: dict[str, Any], baseline: dict[str, Any], workers: 
     if not workers or any(worker["status"] != "ok" for worker in workers):
         reason = "worker_error" if any(w["status"] == "error" for w in workers) else "worker_abstained"
         return "abstained", [], reason
+    aliases = {f"E{i:02d}": record for i, record in enumerate(packet["evidence"], 1)}
+    role_kinds = {"single": {"quality", "comparison"}, "analyst": {"comparison"}, "verification": {"quality"}}
+    tool_for_kind = {"quality": "read_quality", "comparison": "compare_rates"}
+    expected_roles = {"single"} if len(workers) == 1 else {"analyst", "verification"}
+    if len(workers) != len(expected_roles) or {worker.get("role") for worker in workers} != expected_roles:
+        return "abstained", [], "worker_role_mismatch"
     raw = [claim for worker in workers for claim in worker["claims"]]
     published: list[Any] = []
     claim_map: dict[tuple[str, str], Any] = {}
     for worker in workers:
         if worker["claim_origin"] != "tool_projected" or worker["final_transport"] != "structured_text" or not worker["raw_decision"] or worker["raw_decision"].get("decision") != "ready":
             return "abstained", [], "unsupported_decision"
+        selection = worker["raw_decision"]
+        ids = selection.get("evidence_ids")
+        expected_aliases = {alias for alias, record in aliases.items() if record["kind"] in role_kinds[worker["role"]]}
+        if set(selection) != {"decision", "evidence_ids", "reason_code"} or selection.get("reason_code") != "evidence_ready" or not isinstance(ids, list) or not all(isinstance(alias, str) for alias in ids) or len(ids) != len(expected_aliases) or set(ids) != expected_aliases:
+            return "abstained", [], "unsupported_decision_selection"
+        canonical_ids = {aliases[alias]["evidence_id"] for alias in expected_aliases}
+        expected_trace = {(tool_for_kind[aliases[alias]["kind"]], alias) for alias in expected_aliases}
+        trace = worker.get("tool_trace")
+        if not isinstance(trace, list) or any(not isinstance(item, dict) or set(item) != {"tool", "alias"} or not all(isinstance(v, str) for v in item.values()) for item in trace):
+            return "abstained", [], "worker_trace_mismatch"
+        if len(trace) != len(expected_trace) or {(item["tool"], item["alias"]) for item in trace} != expected_trace:
+            return "abstained", [], "worker_trace_mismatch"
+        if set(worker["evidence_ids"]) != canonical_ids or set(worker["selected_evidence_ids"]) != canonical_ids:
+            return "abstained", [], "selection_projection_mismatch"
         if set(worker["selected_evidence_ids"]) != {claim["evidence_id"] for claim in worker["claims"] if isinstance(claim, dict) and isinstance(claim.get("evidence_id"), str)}:
             return "abstained", [], "selection_projection_mismatch"
         if not validate_packet_claims(packet, worker["claims"])["valid"]:
@@ -202,6 +222,7 @@ def run_case(case: dict[str, Any], mode: str = "single", model_id: str = MODEL_I
             "raw_claims": [claim for worker in workers for claim in worker["claims"]], "reason": reason,
             "projected_claims": [claim for worker in workers for claim in worker["claims"]],
             "claim_origin": "tool_projected", "selection_protocol": "v2_structured_reference",
+            "published_claim_origin": "deterministic_quality_gate" if deterministic_gate else "verified_tool_projection" if status == "verified" else None,
             "workers": workers, "model_calls": _total(workers, "model_calls"),
             "prompt_tokens": _total(workers, "prompt_tokens"), "completion_tokens": _total(workers, "completion_tokens"),
             "elapsed_seconds": monotonic() - started, "execution": "scripted" if scripted else "local_model",

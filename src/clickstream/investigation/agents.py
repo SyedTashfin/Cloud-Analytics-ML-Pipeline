@@ -310,7 +310,7 @@ def execute_worker(packet: dict[str, Any], role: str, model: Model, max_model_ca
             else:
                 decision, reason = _parse_answer(reply.content)
                 if decision is not None:
-                    raw_output = _json(decision)  # safe structured model output, never prose
+                    raw_output = reply.content  # exact bounded model JSON, not rewritten prose
                     claims, selected = _project(decision, reader.observed_aliases())
                     if reason == "ok":
                         if set(decision["evidence_ids"]) != set(reader.observed_aliases()):

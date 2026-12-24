@@ -79,6 +79,12 @@ def test_parent_refuses_wrong_or_incomplete_claims():
     unobserved = deepcopy(good)
     unobserved["evidence_ids"].pop()
     assert evaluate_workers(packet, baseline, [unobserved])[:2] == ("abstained", [])
+    forged_decision = deepcopy(good)
+    forged_decision["raw_decision"]["evidence_ids"] = ["E99", "E01"]
+    assert evaluate_workers(packet, baseline, [forged_decision])[:2] == ("abstained", [])
+    forged_trace = deepcopy(good)
+    forged_trace["tool_trace"].pop()
+    assert evaluate_workers(packet, baseline, [forged_trace])[:2] == ("abstained", [])
 
 
 class _UnsafeModel(Model):
