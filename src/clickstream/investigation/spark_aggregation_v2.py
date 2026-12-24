@@ -264,9 +264,12 @@ def aggregate(
     except Exception:
         raise AggregationError("session_features_read_failed") from None
     finally:
+        cleanup_failed = False
         for frame_to_release in (grouped, selected):
             if frame_to_release is not None:
                 try:
                     frame_to_release.unpersist(blocking=True)
                 except Exception:
-                    raise AggregationError("session_features_cleanup_failed") from None
+                    cleanup_failed = True
+        if cleanup_failed:
+            raise AggregationError("session_features_cleanup_failed") from None

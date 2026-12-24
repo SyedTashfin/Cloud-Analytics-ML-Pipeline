@@ -147,6 +147,22 @@ class LargePackTests(unittest.TestCase):
         with self.assertRaisesRegex(lp.LargePackError, "row_count_mismatch"):
             lp.verify_large_pack(attack)
 
+    def test_rehashed_impossible_group_count_refused(self):
+        # Four populated mixed-label cells require at least eight groups.
+        for impossible in (1, 7):
+            attack = deepcopy(self.pack)
+            attack["snapshot"]["group_count"] = impossible
+            bind_and_rehash(attack)
+            with self.subTest(impossible=impossible), self.assertRaisesRegex(lp.LargePackError, "group_count_mismatch"):
+                lp.verify_large_pack(attack)
+        # Withheld packs reveal no converted counts, but each nonempty cell
+        # necessarily has at least one group.
+        withheld = lp._assemble(DEFINITION, computed(insufficient=True))
+        withheld["snapshot"]["group_count"] = 3
+        bind_and_rehash(withheld)
+        with self.assertRaisesRegex(lp.LargePackError, "group_count_mismatch"):
+            lp.verify_large_pack(withheld)
+
     def test_definition_privacy_and_wrong_profile_rejected(self):
         private = {**DEFINITION, "title": "Private operator name"}
         with patch.object(lp, "aggregate", return_value=computed()) as runner:

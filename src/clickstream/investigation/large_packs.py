@@ -314,6 +314,18 @@ def verify_large_pack(pack: dict, *, expected_pack_sha256: str | None = None) ->
         quality, comparison = result["evidence"]
         counts = _verify_quality(quality, snapshot)
         _verify_comparison(comparison, counts)
+        # Distinct dates/windows and AM/PM cells cannot share a typed projection
+        # group. For verified cells, converted and nonconverted labels also
+        # require separate groups. This lower bound is independently inferable
+        # from published counts, even though the full histogram stays private.
+        minimum_groups = sum(value > 0 for cells in counts.values() for value in cells.values())
+        if comparison["status"] == "verified":
+            minimum_groups = sum(
+                int(item[period]["numerator"] > 0)
+                + int(item[period]["numerator"] < item[period]["denominator"])
+                for item in comparison["cohorts"] for period in _PERIODS
+            )
+        _require(snapshot["group_count"] >= minimum_groups, "group_count_mismatch")
         _verify_evidence_id(quality, "quality", pack["definition_sha256"], snapshot)
         _verify_evidence_id(comparison, "comparison", pack["definition_sha256"], snapshot)
         _require(result["status"] == comparison["status"] and result["reason"] == comparison["reason"],
