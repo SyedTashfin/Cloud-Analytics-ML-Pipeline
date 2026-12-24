@@ -44,7 +44,7 @@ remains invalid. The original raw receipt is preserved.
 
 - [Raw receipt](raw.json), SHA-256 `2d4c00e05d4b6e108fa8afaaa63156b759a2b99844b81b245ae2a113c1b773ff`
 - [Separate interpretation](interpretation.json), SHA-256 `b8e72109a048192de9cce729cb26a29e311f12a98050c68611c0a378ffec110f`
-- [Portable reference harness](harness-reference.py): original scratch location replaced by an explicit `METRIC_EVIDENCE_ROOT` environment variable; original harness SHA-256 `6c64bbf1f547198b0e99c1be1ed4f050079eaadba21493a214efd0b1461acddf`. The original rounding comparison is deliberately retained. The portable adaptation was not rerun.
+- [Portable reference harness](harness-reference.py): original scratch location replaced by an explicit `METRIC_EVIDENCE_ROOT` environment variable and a pinned source/SDK preflight; original harness SHA-256 `6c64bbf1f547198b0e99c1be1ed4f050079eaadba21493a214efd0b1461acddf`. The original rounding comparison is deliberately retained. The portable adaptation was not rerun.
 
 To independently repeat the smoke, use a checkout at the pinned source commit,
 the documented MCP lock, and an already installed local Ollama model named above.

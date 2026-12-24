@@ -27,6 +27,7 @@ jobs:
       - run: python -m ruff check src/clickstream/investigation tests scripts/run_investigation_benchmark.py scripts/investigate_conversion.py scripts/serve_investigation.py scripts/export_investigation_replay.py scripts/investigation_batch.py scripts/run_investigation_batch_worker.py scripts/run_registry_batch_study.py scripts/run_agent_holdout.py scripts/audit_release_evidence.py scripts/investigation_large.py scripts/run_investigation_large_worker.py scripts/run_large_pack_acceptance.py scripts/run_spark_aggregation_study.py scripts/run_spark_aggregation_diversity_study.py
       - run: python -m pytest -q tests
       - run: python scripts/audit_release_evidence.py
+      - run: python reports/investigation/mcp-model-smoke-2026-12-24/verify-receipt.py
       - run: python scripts/investigation_large.py verify reports/evidence-packs/large-profile-2026-12-24/large-pack-v2-current.json --expected-sha256 c6847f5d09f220fd8dc3f89b4fbe6dd950d32715edfe23abb1b1c96fb4c737ec
       - run: python -m compileall -q src/clickstream/investigation
       - name: Scripted end-to-end evidence benchmark (no model calls)

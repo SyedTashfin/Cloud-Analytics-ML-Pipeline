@@ -1,12 +1,17 @@
-"""Portable reference of the original two-case smoke (path only adapted).
+"""Portable reference of the original two-case smoke (path and preflight adapted).
 Run against the source commit cited in README; the original strict comparison
 is deliberately preserved, including its rounding discrepancy.
 """
 import asyncio,json,hashlib,time,sys,urllib.request,urllib.error,os
 from pathlib import Path
+from importlib.metadata import version
+import subprocess
 from mcp import ClientSession,StdioServerParameters
 from mcp.client.stdio import stdio_client
 ROOT=Path(os.environ["METRIC_EVIDENCE_ROOT"]).resolve(strict=True)
+PINNED_COMMIT="cdf0c439f18f1b027972f2943244caac279ffa6e"
+if subprocess.check_output(["git","-C",str(ROOT),"rev-parse","HEAD"],text=True).strip()!=PINNED_COMMIT or version("mcp")!="1.30.0":
+    raise SystemExit("Require the pinned source checkout and MCP SDK 1.30.0")
 MODEL="qwen2.5:3b-instruct"
 URL="http://127.0.0.1:11434/v1/chat/completions"
 MAX_TURNS=3
