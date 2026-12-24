@@ -1,5 +1,7 @@
 # Metric Evidence
 
+[Présentation et démarrage en français](README.fr.md)
+
 **A conversion rate changed. Can you verify the number before deciding what to do?**
 
 Metric Evidence investigates session conversion between approved periods. It separates changes within dayparts from changes in traffic composition, shows underlying counts, and withholds findings when the comparison is invalid. The output is a portable evidence pack that an analyst or another AI agent can check without asking a language model to calculate the numbers.
@@ -38,6 +40,8 @@ python scripts/run_local_registry_demo.py
 ```
 
 Check-only runs three synthetic comparisons against an independent oracle without starting the browser server. Normal mode imports disposable synthetic data and starts a loopback-only workspace. Open the printed URL, choose a saved investigation, review its evidence and download the JSON pack. Ctrl-C cleans the disposable data. Neither mode reads an existing local export.
+
+For Linux amd64 users who already have Docker, the [optional no-network CLI image](docs/local-cli-container.md) offers the same deterministic v1 workflow without installing Java or Python separately. No image is pushed, and no server or model is exposed.
 
 ## Use your own approved data
 

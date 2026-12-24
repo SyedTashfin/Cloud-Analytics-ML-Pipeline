@@ -126,3 +126,15 @@ use only operator-generated and trusted CSV/Parquet, do not accept public
 uploads or untrusted schemas, do not expose Spark/History UI, do not deploy
 as a distributed or public multitenant service. Loopback and bounded row counts
 are not a sandbox and do not make a malicious binary input safe.
+
+### Dependency monitoring
+
+GitHub dependency alerts were enabled on December 24. At that check, ten
+alerts referred to the historical pipeline/dashboard manifests, including
+two high-severity PyArrow alerts ([GHSA-rgxp-2hwp-jwgg](https://github.com/advisories/GHSA-rgxp-2hwp-jwgg)).
+One medium alert referred to Pillow in the investigation dependency list
+([GHSA-rr9w-vmjp-9cg9](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9)),
+with no patched version listed at the time. The investigation workflow
+does not ingest images; this is not a claim that the dependency is safe.
+The original dashboard is archival and is not included in the supported
+local CLI container. Alerts remain open for triage; none were dismissed.

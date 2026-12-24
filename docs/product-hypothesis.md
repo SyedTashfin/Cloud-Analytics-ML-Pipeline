@@ -41,4 +41,17 @@ The [Paris dbt meetup](https://www.meetup.com/paris-dbt-meetup/) and [dbt commun
 4. Does the artifact save manual work in a recurring review? Time the existing workflow and the prototype; measure mistakes and rejected valid inputs, not merely clicks.
 5. Would the participant use the tool for the next similar review, and why? A concrete reuse decision is stronger evidence than a compliment.
 
+### A practical first pilot (not an adoption claim)
+
+Use the public synthetic fixture only for the first 15-minute walkthrough. Do not request customer data or access to a participant's warehouse.
+
+| Task | Observable evidence |
+| --- | --- |
+| Open the recorded workbench and explain the 41%→22% change | Can the participant distinguish the two contributions from causation without coaching? |
+| Download the evidence pack; run the offline verification command | Did it pass, and could they identify what was and was not verified? |
+| Select the invalid duplicate-session example | Did they recognize the withholding as a data-quality safeguard, rather than a missing report? |
+| Describe a real recurring conversion review | Is the session/purchase definition compatible? What existing tools, time and manual work does the current process require? |
+
+For public synthetic-workflow feedback, use the [local workflow feedback form](https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline/issues/new?template=local-feedback.yml). For an independent second session, only if the participant has permission to use a suitable local export, compare elapsed time, rejected inputs and confidence in source evidence with their existing process. Record anonymized pass/fail, time and qualitative feedback with consent; no automatic telemetry is required. A useful next-step signal is at least one concrete request to use the tool for a recurring review and two independent operators completing the synthetic check without assistance. Even that is not product-market fit. If their workflow is already well served or the data contract does not match, do not broaden inputs or claim demand; record the reason.
+
 If users need arbitrary metrics, relational modeling, privacy-preserving multi-tenancy, or instant high-scale queries, the current narrow local prototype may not solve their problem. Stop rather than add uncontrolled features. Real adoption and production reliability must be established by independent use.

@@ -2,6 +2,8 @@
 
 Historical documentation for the clickstream ingestion, ML training, evaluation and GCP Dataproc execution paths. The current [Metric Evidence README](../README.md) documents the separate investigation extension.
 
+> **Archived path:** the original dependency manifests and dashboard have unresolved dependency advisories. Do not use this historical quickstart for new installations, untrusted inputs or public services. The separately tested [current local runtime](runtime-compatibility.md) is the supported path for Metric Evidence.
+
 Case study: [EN](case-study.md) · [FR](case-study.fr.md) · One-pager: [EN](one-pager.md) · [FR](one-pager.fr.md).
 
 ## Highlights

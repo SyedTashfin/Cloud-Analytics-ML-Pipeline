@@ -32,8 +32,8 @@ function dateRange(pair,year=false){
 function summaryText(c){
   const values=c.cohorts.map(x=>x.delta_pp);
   const overall=c.delta_pp< -1e-8?'Conversion fell.':c.delta_pp>1e-8?'Conversion rose.':'Overall conversion was unchanged.';
-  const cohort=values.every(n=>n< -1e-8)?'Both daypart conversion rates fell':values.every(n=>n>1e-8)?'Both daypart conversion rates rose':values.every(n=>Math.abs(n)<1e-8)?'Daypart conversion rates were unchanged':'Daypart conversion rates changed unevenly';
-  const mix=Math.abs(c.mix_pp)<1e-8?'traffic mix had no measured contribution.':'traffic mix contributed '+pp(c.mix_pp)+'.';
+  const cohort=values.every(n=>n< -1e-8)?'Both AM and PM conversion rates fell':values.every(n=>n>1e-8)?'Both AM and PM conversion rates rose':values.every(n=>Math.abs(n)<1e-8)?'AM and PM conversion rates were unchanged':'AM and PM conversion rates changed unevenly';
+  const mix=Math.abs(c.mix_pp)<1e-8?'differences in the share of AM versus PM sessions had no measured contribution.':'the shift in the share of AM versus PM sessions contributed '+pp(c.mix_pp)+'.';
   return overall+' '+cohort+'; '+mix;
 }
 function Icon({name,size=16}) {
@@ -266,7 +266,7 @@ function App(){
    <main className="main" id="main-content" tabIndex={-1}>
      <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">{reportAnnouncement(report,(caseText[caseId]||caseId)+', '+modeText[mode])}</p>
      <label className="mobile-case"><span className="sr-only">Case</span><select aria-label="Case" value={caseId} onChange={e=>changeCase(e.target.value)} disabled={busy||!replay}>{scenarios.map(x=><option key={x.case_id} value={x.case_id}>{caseText[x.case_id]||x.label}</option>)}</select></label>
-     <header className="page-heading"><h1>Conversion investigation</h1><p>Check a conversion change against source counts before your team acts. No new BI platform required.</p><div className="onboarding-links"><a href={samplePackUrl} download="conversion-decline.evidence-pack.json">Download sample pack (decline)</a><a href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline#quickstart-no-model-or-spark" target="_blank" rel="noreferrer">Run locally <Icon name="external"/></a><span>Baseline needs no model. Analyst modes are experimental.</span></div></header>
+     <header className="page-heading"><h1>Conversion investigation</h1><p>Check changes in the share of sessions with a purchase against source counts. No new BI platform required.</p><div className="onboarding-links"><a href={samplePackUrl} download="conversion-decline.evidence-pack.json">Download sample pack (decline)</a><a href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline#quickstart-no-model-or-spark" target="_blank" rel="noreferrer">Run locally <Icon name="external"/></a><span>Baseline needs no model. Analyst modes are experimental.</span></div></header>
      <div className="toolbar">
       <div className="mode-control"><span>Mode</span><div className="segmented" role="group" aria-label="Investigation mode">{Object.entries(modeText).map(([k,v])=><button key={k} aria-pressed={mode===k} disabled={busy||!replay} onClick={()=>changeMode(k)}>{v}</button>)}</div></div>
       {report?.periods&&<div className="periods"><div><span>Before</span><span className="date-box"><Icon name="calendar"/>{dateRange(report.periods.before,true)}</span></div><div><span>After</span><span className="date-box"><Icon name="calendar"/>{dateRange(report.periods.after,true)}</span></div></div>}

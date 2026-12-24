@@ -95,3 +95,17 @@ The SDK performs real stdio initialization, tool discovery and calls; tests comp
 the responses with the CLI, including valid and abstained cases, unknown inputs,
 timeouts and optional synthetic Parquet input. Spark tests require the optional
 lock and Java 17. No model calls are needed.
+
+## Native Hermes interoperability
+
+A disposable Hermes 1.0.8 profile on native macOS used its own stdio MCP
+client against the patched Spark 3.5.10 runtime. On the local 400-session
+synthetic Parquet demo, it discovered all three approved investigations and
+returned the exact CLI evidence pack for `week-1-vs-2` (8/100 to 5/100;
+−3 percentage points), including the historical reference hash. The measured
+single tool call took 2.474 seconds on the operator's laptop. This is a
+client interoperability check, not an LLM benchmark: no model calls or
+production Hermes configuration changes were made.
+
+[Sanitized verification receipt](../reports/evidence-packs/runtime-compatibility-2026-12-24/hermes-local-receipt.json)
+(SHA-256 `09309af34f4ca3c7fafe2a3e08b5dd0745d1266c46824f0b9ed7cc3b560ea151`).
