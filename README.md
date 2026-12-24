@@ -64,7 +64,7 @@ Run the entire approved registry in one bounded local operation and export a sin
 
 ## Connect an agent
 
-The local stdio MCP server exposes `list_investigations` and `compare_conversion` for explicitly approved IDs. Clients cannot select arbitrary files, dates, SQL or invoke nested models. [Client configuration and Hermes setup](docs/local-evidence-packs.md#integrate-a-local-mcp-client).
+The local stdio MCP server exposes `list_investigations` and `compare_conversion` for explicitly approved IDs. Clients cannot select arbitrary files, dates, SQL or invoke nested models. [Client configuration and Hermes setup](docs/local-evidence-packs.md#integrate-a-local-mcp-client) · [Versioned JSON Schemas](schemas/).
 
 Hermes Agent v1.0.8 discovered and directly invoked both tools in an isolated profile, returning the same synthetic pack as the CLI. This verifies MCP interoperability, not an end-to-end LLM conversation. A cloud-backed client may send aggregate tool results to its model provider.
 

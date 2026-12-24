@@ -1,5 +1,7 @@
 # Case Study — Cloud Analytics ML Pipeline (PySpark)
 
+> Historical ML pipeline documentation. For the current Metric Evidence product, see the [README](../README.md) and [recorded workbench](https://syedtashfin.github.io/Cloud-Analytics-ML-Pipeline/).
+
 ## Executive Summary
 This project is a reproducible clickstream analytics pipeline built on Spark MLlib. It ingests raw events, generates session‑level features, trains and evaluates a baseline conversion model, and exports dashboard‑ready aggregates. The key focus is **deterministic outputs across local and GCP Dataproc Serverless** using a configuration‑only portability model.
 
