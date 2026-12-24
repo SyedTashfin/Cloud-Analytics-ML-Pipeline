@@ -1,0 +1,5 @@
+# Batch timing replication
+
+Both runs measured commit `a4f4099fb843f51e7a348f14121adc39f11b6a5c` using the same normalized 959-event, 400-session synthetic fixture. All bundle and individual pack objects were byte-equivalent under canonical JSON across modes and repetitions. First run: 3-case sequential-first 8.451s vs 3.123s batch; 16-case batch-first 46.042s vs 4.493s batch. Second, reversed: 3-case 7.776s vs 3.028s; 16-case 46.448s vs 4.491s.
+
+The second repetition overlapped a brief independent local Spark regression test. Neither experiment controls OS/filesystem warmup or laptop scheduler effects; results are exploratory measurements, not controlled latency distributions, throughput, production capacity, or SLA guarantees. Both include process/JVM startup and atomic artifact export, with bundle offline verification timed separately. The benefit is mainly shared runtime startup. No live model calls or production data were used. The raw report/harness files are preserved unchanged; this note records the externally observed overlap limitation.

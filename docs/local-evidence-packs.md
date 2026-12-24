@@ -135,6 +135,22 @@ python scripts/render_evidence_report.py .investigation-runs/decline.evidence-pa
 
 See the [verified synthetic report](../reports/evidence-packs/synthetic/conversion-decline.md) and [withheld report](../reports/evidence-packs/synthetic/duplicate-session.md). The report is still sensitive aggregate information and not proof of source authenticity. Export is private and no-overwrite, and nothing is sent automatically.
 
+## Run an operator-owned batch
+
+For a recurring review, process the entire approved registry in definition order with one local Spark runtime (no model). Existing individual packs are preserved exactly inside a versioned bundle. A valid abstention is a complete result; an execution failure or detected source change prevents a partial bundle from being published.
+
+```sh
+mkdir -p .investigation-runs
+python scripts/investigation_batch.py run --registry examples/registry.frozen.json \
+  --output .investigation-runs/weekly.evidence-bundle.json
+python scripts/investigation_batch.py verify .investigation-runs/weekly.evidence-bundle.json \
+  --check-source --registry examples/registry.frozen.json
+```
+
+Limits: at most 16 approved definitions, 10,000 selected rows each, 160,000 rows summed across comparisons, 256 KiB output and a 180-second child-process deadline. Repeated overlapping windows count toward the total. The local operator must provide an immutable source throughout the batch; metadata checks are best-effort, not a filesystem transaction. The batch is a CLI-only operation, not a new MCP or HTTP endpoint. Ctrl-C/SIGTERM clean up the child process group; an interrupted or failed prepublication run does not publish an artifact. If a link was already committed but directory durability fails, the complete file is retained and `publication_uncertain` is returned; inspect it rather than blindly retrying. Store real-data bundles in a private ignored directory, never in the public build or git.
+
+Two [bounded timing repetitions](../reports/evidence-packs/batch-2026-12-24/) showed exact parity with sequential execution and lower total elapsed time from shared runtime startup. They were small synthetic tests, not production throughput or SLA claims.
+
 ## What verification establishes
 
 An evidence pack includes its normalized definition, a versioned calculation fingerprint, the selected analytical input's SHA-256, typed result claims with evidence IDs, and a canonical content digest. An independent Fraction-based check derives rates and decomposition from the aggregate counts; the verifier rejects inconsistent fields and a changed digest.

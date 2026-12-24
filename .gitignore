@@ -30,3 +30,5 @@ web/playwright-report/
 # Operator-configured data/exports may contain sensitive aggregate information.
 *.evidence-pack.json
 *.registry.local.json
+
+*.evidence-bundle.json
