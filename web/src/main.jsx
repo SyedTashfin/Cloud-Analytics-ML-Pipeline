@@ -171,11 +171,19 @@ function RegistryEvidence({pack}){
     </section>
   </div>;
 }
+function reportAnnouncement(report,label){
+  if(!report)return '';
+  const c=report.evidence.find(x=>x.kind==='comparison');
+  if(report.status!=='verified'||c?.status!=='verified')return label+'. Comparison withheld. '+reason(report.reason||c?.reason);
+  return label+'. Verified comparison: '+pct(c.before.rate)+' before, '+pct(c.after.rate)+' after, '+pp(c.delta_pp)+'.';
+}
+function SkipLink(){return <a className="skip-link" href="#main-content" onClick={e=>{e.preventDefault();document.getElementById('main-content')?.focus();}}>Skip to investigation</a>}
 function RegistryWorkspace({definitions,replay,onBack}){
   const [selected,setSelected]=useState(definitions[0]?.id||''),[packEnvelope,setPackEnvelope]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[tab,setTab]=useState('Overview');
   const definition=definitions.find(d=>d.id===selected);
   const pack=packEnvelope?.pack??null;
   const tabRefs=useRef({});
+  useEffect(()=>{document.getElementById('main-content')?.focus({preventScroll:true});},[]);
   const tabs=['Overview','Evidence'];
   const selectedPeriods=pack?.result.periods||definition?.periods||(definition?.source==='synthetic'?replay?.runs.baseline[definition.fixture_id]?.periods:null);
   const quality=pack?.result.evidence[0];
@@ -195,10 +203,12 @@ function RegistryWorkspace({definitions,replay,onBack}){
     finally{setBusy(false);}
   }
   return <div className="app registry-app">
+    <SkipLink/>
     <header className="top"><div className="brand"><Mark/>Metric Evidence</div><span className="execution">Local workspace</span><button className="workspace-switch" onClick={onBack} disabled={busy}>Recorded demo <Icon name="external"/></button><a className="github" href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline" target="_blank" rel="noreferrer">GitHub <Icon name="external"/></a></header>
     <div className="workspace">
       <aside className="sidebar"><h2>Saved investigations</h2><p className="registry-side-note">Approved by the local operator</p><nav aria-label="Saved investigations" className="nav-section">{definitions.map(d=><button key={d.id} className={'case-button registry-item'+(selected===d.id?' selected':'')} aria-current={selected===d.id?'true':undefined} disabled={busy} onClick={()=>choose(d.id)}><span>{investigationLabel(d.id)}</span><small>{sourceLabel(d.source)}</small></button>)}</nav><div className="sidebar-footer">Local registry · Read-only</div></aside>
-      <main className="main registry-main">
+      <main className="main registry-main" id="main-content" tabIndex={-1}>
+        <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">{reportAnnouncement(pack?.result,selected||'Saved investigation')}</p>
         <label className="mobile-case"><span className="sr-only">Saved investigation</span><select aria-label="Saved investigation" value={selected} disabled={busy||!definition} onChange={e=>choose(e.target.value)}>{definitions.length?definitions.map(d=><option key={d.id} value={d.id}>{investigationLabel(d.id)}</option>):<option value="">No approved investigations</option>}</select></label>
         <header className="page-heading registry-heading"><div><h1>{definition?investigationLabel(definition.id):'Saved investigations'}</h1><p>Session conversion by daypart · Deterministic investigation</p></div><div className="registry-actions"><button className="control primary" disabled={!definition||busy} onClick={run}>{busy?'Running…':'Run investigation'}</button>{pack&&<button className="control" onClick={()=>downloadPack(packEnvelope)}>Download JSON</button>}</div></header>
         <div className="registry-notice"><strong>Local-only workspace.</strong> The server reads only operator-approved definitions. No source rows are uploaded or displayed. Evidence packs contain aggregate counts that may still be sensitive; download deliberately.</div>
@@ -207,6 +217,7 @@ function RegistryWorkspace({definitions,replay,onBack}){
           {selectedPeriods?<div className="periods"><div><span>Before</span><span className="date-box"><Icon name="calendar"/>{dateRange(selectedPeriods.before,true)}</span></div><div><span>After</span><span className="date-box"><Icon name="calendar"/>{dateRange(selectedPeriods.after,true)}</span></div></div>:<span className="subtle">Date windows will appear in the evidence pack.</span>}
         </div>}
         <div className="tab-rail"><div className="tabs" role="tablist" aria-label="Saved investigation report">{tabs.map(t=><button key={t} id={'registry-tab-'+t} role="tab" ref={el=>tabRefs.current[t]=el} aria-selected={tab===t} aria-controls={'registry-panel-'+t} tabIndex={tab===t?0:-1} disabled={!pack&&t==='Evidence'} onClick={()=>selectTab(t)} onKeyDown={e=>{if(pack)keyTab(e,t)}}>{t}</button>)}</div>{quality&&<div className="quality-indicator"><span>Data quality</span><span className={'status '+(quality.valid?'valid':'withheld')}><Icon name={quality.valid?'check':'warning'}/>{quality.valid?'Valid':'Invalid'}</span></div>}</div>
+        {tabs.filter(t=>t!==tab||!pack).map(t=><div hidden role="tabpanel" key={t} id={'registry-panel-'+t} aria-labelledby={'registry-tab-'+t}/>)}
         {error&&<div role="alert" className="error">{error}</div>}
         {busy&&<div role="status" className="run-status">Running the selected approved investigation locally. No previous results are shown while it runs.</div>}
         {pack?<div role="tabpanel" className="tab-content" aria-labelledby={'registry-tab-'+tab} id={'registry-panel-'+tab} tabIndex={0}>{tab==='Overview'?<><Overview report={pack.result} showEvidence={()=>selectTab('Evidence',true)}/><section className="panel registry-digest"><h2>Evidence pack fingerprint</h2><code>{pack.pack_sha256}</code><p className="subtle">Content consistency, not source authenticity. See Evidence for input and calculation fingerprints.</p></section></>:<RegistryEvidence pack={pack}/>}</div>:<section className="panel registry-ready" aria-live="polite">
@@ -219,7 +230,7 @@ function RegistryWorkspace({definitions,replay,onBack}){
 }
 function App(){
  const [replay,setReplay]=useState(null),[error,setError]=useState(''),[caseId,setCaseId]=useState('v2-05'),[mode,setMode]=useState('multi'),[local,setLocal]=useState(false),[live,setLive]=useState(null),[busy,setBusy]=useState(false),[tab,setTab]=useState('Overview'),[registry,setRegistry]=useState(null),[workspace,setWorkspace]=useState('replay');
- const tabRefs=useRef({});
+ const tabRefs=useRef({}),workspaceSwitchRef=useRef(null);
  useEffect(()=>{
   let cancelled=false;
   fetch(import.meta.env.BASE_URL+'replay.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Replay file unavailable');return r.json()}).then(d=>{if(!cancelled)setReplay(d)}).catch(()=>{if(!cancelled)setError('The recorded evidence could not be loaded. Please reload the page.')});
@@ -245,12 +256,14 @@ function App(){
  const scenarios=replay?.scenarios||[];
  const valid=scenarios.filter(x=>x.expected_status==='verified'),invalid=scenarios.filter(x=>x.expected_status==='abstained');
  function caseList(items){return items.map(x=><button key={x.case_id} disabled={busy} className={'case-button'+(x.case_id===caseId?' selected':'')} aria-current={x.case_id===caseId?'true':undefined} onClick={()=>changeCase(x.case_id)}>{caseText[x.case_id]||x.label}</button>)}
- if(workspace==='registry'&&registry!==null)return <RegistryWorkspace definitions={registry} replay={replay} onBack={()=>setWorkspace('replay')}/>;
+ if(workspace==='registry'&&registry!==null)return <RegistryWorkspace definitions={registry} replay={replay} onBack={()=>{setWorkspace('replay');requestAnimationFrame(()=>workspaceSwitchRef.current?.focus());}}/>;
  return <div className={'app'+(registry!==null?' registry-enabled':'')}>
-   <header className="top"><div className="brand"><Mark/>Metric Evidence</div><span className="execution">{live?'Local run':'Recorded demo'}</span>{registry!==null&&<button className="workspace-switch" disabled={busy} onClick={()=>setWorkspace('registry')}>Saved investigations <Icon name="external"/></button>}<a className="github" href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline" target="_blank" rel="noreferrer">GitHub <Icon name="external"/></a></header>
+   <SkipLink/>
+   <header className="top"><div className="brand"><Mark/>Metric Evidence</div><span className="execution">{live?'Local run':'Recorded demo'}</span>{registry!==null&&<button className="workspace-switch" ref={workspaceSwitchRef} disabled={busy} onClick={()=>setWorkspace('registry')}>Saved investigations <Icon name="external"/></button>}<a className="github" href="https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline" target="_blank" rel="noreferrer">GitHub <Icon name="external"/></a></header>
    <div className="workspace">
    <aside className="sidebar"><h2>Investigations</h2><nav aria-label="Investigation scenarios"><div className="nav-section">{caseList(valid)}</div><h3>Data quality</h3><div className="nav-section">{caseList(invalid)}</div></nav><div className="sidebar-footer">Synthetic clickstream · v2</div></aside>
-   <main className="main">
+   <main className="main" id="main-content" tabIndex={-1}>
+     <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">{reportAnnouncement(report,(caseText[caseId]||caseId)+', '+modeText[mode])}</p>
      <label className="mobile-case"><span className="sr-only">Case</span><select aria-label="Case" value={caseId} onChange={e=>changeCase(e.target.value)} disabled={busy||!replay}>{scenarios.map(x=><option key={x.case_id} value={x.case_id}>{caseText[x.case_id]||x.label}</option>)}</select></label>
      <header className="page-heading"><h1>Conversion investigation</h1><p>Understand what changed in conversion and inspect the evidence.</p></header>
      <div className="toolbar">
@@ -259,6 +272,7 @@ function App(){
       {local&&<div className="local-actions"><button className="control primary" disabled={busy||!report} onClick={runLive}>{busy?'Running…':'Run locally'}</button>{live&&<button className="text-button" onClick={()=>setLive(null)}>Recorded replay</button>}</div>}
      </div>
      <div className="tab-rail"><div className="tabs" role="tablist" aria-label="Investigation report">{tabs.map(t=><button key={t} id={'tab-'+t} role="tab" ref={el=>tabRefs.current[t]=el} aria-selected={tab===t} aria-controls={'panel-'+t} tabIndex={tab===t?0:-1} onClick={()=>selectTab(t)} onKeyDown={e=>tabKey(e,t)}>{t}</button>)}</div>{quality&&<div className="quality-indicator"><span>Data quality</span><span className={'status '+(quality.valid?'valid':'withheld')}><Icon name={quality.valid?'check':'warning'}/>{quality.valid?'Valid':'Invalid'}</span></div>}</div>
+     {tabs.filter(t=>t!==tab||!report).map(t=><div hidden role="tabpanel" key={t} id={'panel-'+t} aria-labelledby={'tab-'+t}/>)}
      {error&&<div role="alert" className="error">{error}</div>}
      {busy&&<div role="status" className="run-status">Local investigation running; showing the previous result until it completes.</div>}
      {report?<div className="tab-content" role="tabpanel" aria-labelledby={'tab-'+tab} id={'panel-'+tab} tabIndex={0}>{tab==='Overview'?<Overview report={report} showEvidence={()=>selectTab('Evidence',true)}/>:tab==='Evidence'?<Evidence report={report}/>:<Benchmark replay={replay}/>}</div>:!error&&<p className="loading" role="status">Loading recorded evidence…</p>}

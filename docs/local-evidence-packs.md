@@ -104,6 +104,14 @@ After installing the optional MCP/Spark runtime and building the web app, run `p
 
 ## Local review server
 
+The registry HTTP runtime requires the MCP dependency lock even for frozen synthetic cases. The pure-Python CLI preview does not. Install the optional environment before enabling the saved workspace; for actual Parquet data, also install the Spark lock with Java 17.
+
+```sh
+python3.11 -m venv .venv-investigation-mcp
+. .venv-investigation-mcp/bin/activate
+python -m pip install --require-hashes -r requirements.investigation-mcp.txt -r requirements.investigation-spark.txt
+```
+
 Build the web app, then explicitly enable the registry on the existing loopback-only server:
 
 ```sh
@@ -115,6 +123,17 @@ python scripts/serve_investigation.py --registry examples/registry.frozen.json
 Open the printed local URL, select **Saved investigations**, choose an approved definition and explicitly click **Run investigation**. Review the counts and evidence fingerprints; **Download JSON** is a deliberate local browser action that preserves the exact validated server bytes. The browser does not independently authenticate the source.
 
 The server is bound to 127.0.0.1 and never needs a paid model for registry comparisons. The public website serves the recorded synthetic benchmark only. No local registry, source, or real-data pack is uploaded by these commands.
+
+## Create a readable stakeholder handoff
+
+The deterministic renderer checks an existing pack offline before producing a bounded Markdown report. It never recalculates from Parquet or invokes a model. It includes counts, rates, percentage-point components, evidence references, and the pack digest; a withheld result discloses a fixed reason and no conversion or small-cell figures.
+
+```sh
+python scripts/render_evidence_report.py .investigation-runs/decline.evidence-pack.json \
+  --output .investigation-runs/decline.md
+```
+
+See the [verified synthetic report](../reports/evidence-packs/synthetic/conversion-decline.md) and [withheld report](../reports/evidence-packs/synthetic/duplicate-session.md). The report is still sensitive aggregate information and not proof of source authenticity. Export is private and no-overwrite, and nothing is sent automatically.
 
 ## What verification establishes
 
