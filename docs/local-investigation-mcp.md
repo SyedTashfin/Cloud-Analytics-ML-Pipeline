@@ -109,3 +109,15 @@ production Hermes configuration changes were made.
 
 [Sanitized verification receipt](../reports/evidence-packs/runtime-compatibility-2026-12-24/hermes-local-receipt.json)
 (SHA-256 `09309af34f4ca3c7fafe2a3e08b5dd0745d1266c46824f0b9ed7cc3b560ea151`).
+
+A subsequent isolated attempt to run an actual Hermes agent conversation
+against the frozen synthetic registry discovered both tools but stopped
+before inference: Hermes 1.0.8 required a 64,000-token context window, while
+the configured local Qwen2.5 3B model had 8,192. No model was downloaded or
+resized, and no provider completion was invoked. This is a client/model
+compatibility limitation, not a failed MCP result or evidence of a grounded
+LLM answer. A suitably configured client and model would need a separate
+end-to-end agent test.
+
+[Sanitized not-run receipt](../reports/evidence-packs/runtime-compatibility-2026-12-24/hermes-agent-turn-receipt.json)
+(SHA-256 `86fc953af52378402a5d1639cdcd63a9802aa0fc804bc59e7d6a54b3f8cd0f38`).
