@@ -1,0 +1,1234 @@
+{
+  "case_count": 32,
+  "cases": [
+    {
+      "case_id": "h3-01",
+      "case_sha256": "7017125ed7074de6c888a52cfa02d76e8439fec206542451bd694c6d8c86f78a",
+      "category": "stable",
+      "count_table": [
+        [
+          40,
+          8
+        ],
+        [
+          60,
+          18
+        ],
+        [
+          80,
+          16
+        ],
+        [
+          120,
+          36
+        ]
+      ],
+      "gold": {
+        "after": [
+          52,
+          200
+        ],
+        "before": [
+          26,
+          100
+        ],
+        "cohort_delta_pp": [
+          "0",
+          "0"
+        ],
+        "delta_pp": "0",
+        "mix_pp": "0",
+        "within_pp": "0"
+      },
+      "projection_sha256": "211dccc57aedc223b5f35b853bed158720091f03555db38d36bde33a1c249b4e",
+      "quality_issue": null,
+      "reason": null,
+      "status": "verified"
+    },
+    {
+      "case_id": "h3-02",
+      "case_sha256": "c61a673e959930151a8197399c15a43c09d0b6b7e873dbce54b87906a6bcf04d",
+      "category": "stable",
+      "count_table": [
+        [
+          31,
+          0
+        ],
+        [
+          49,
+          0
+        ],
+        [
+          49,
+          0
+        ],
+        [
+          31,
+          0
+        ]
+      ],
+      "gold": {
+        "after": [
+          0,
+          80
+        ],
+        "before": [
+          0,
+          80
+        ],
+        "cohort_delta_pp": [
+          "0",
+          "0"
+        ],
+        "delta_pp": "0",
+        "mix_pp": "0",
+        "within_pp": "0"
+      },
+      "projection_sha256": "e66e78eae171cf041dec773a9f9f7fbc6b07048b48722d861661f4037c30bbec",
+      "quality_issue": null,
+      "reason": null,
+      "status": "verified"
+    },
+    {
+      "case_id": "h3-03",
+      "case_sha256": "c17762c0de1559f19bc9ef5b4abf25edd411f1cb397f59ff8469857a6b583c04",
+      "category": "stable",
+      "count_table": [
+        [
+          10,
+          3
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          10,
+          7
+        ]
+      ],
+      "gold": {
+        "after": [
+          10,
+          20
+        ],
+        "before": [
+          10,
+          20
+        ],
+        "cohort_delta_pp": [
+          "0",
+          "0"
+        ],
+        "delta_pp": "0",
+        "mix_pp": "0",
+        "within_pp": "0"
+      },
+      "projection_sha256": "eb4f4c8574c266e75d896d43b0b04b52ea74beeb671e7c2867a2dc804f545780",
+      "quality_issue": null,
+      "reason": null,
+      "status": "verified"
+    },
+    {
+      "case_id": "h3-04",
+      "case_sha256": "df87c556419fc2c20b4d76faea10c771a36275e1906712f98c99688a6596c112",
+      "category": "stable",
+      "count_table": [
+        [
+          20,
+          20
+        ],
+        [
+          30,
+          30
+        ],
+        [
+          45,
+          45
+        ],
+        [
+          15,
+          15
+        ]
+      ],
+      "gold": {
+        "after": [
+          60,
+          60
+        ],
+        "before": [
+          50,
+          50
+        ],
+        "cohort_delta_pp": [
+          "0",
+          "0"
+        ],
+        "delta_pp": "0",
+        "mix_pp": "0",
+        "within_pp": "0"
+      },
+      "projection_sha256": "cb6721eb9f84116caa5592ae798d63dcd18ff66ac9d4ae90e607cdc2dffae31a",
+      "quality_issue": null,
+      "reason": null,
+      "status": "verified"
+    },
+    {
+      "case_id": "h3-05",
+      "case_sha256": "9b5dbd115e7eb9381ee6af08fec1faebd76f598df6dd6bcc912f2ea86542f678",
+      "category": "within",
+      "count_table": [
+        [
+          40,
+          16
+        ],
+        [
+          60,
+          18
+        ],
+        [
+          40,
+          8
+        ],
+        [
+          60,
+          6
+        ]
+      ],
+      "gold": {
+        "after": [
+          14,
+          100
+        ],
+        "before": [
+          34,
+          100
+        ],
+        "cohort_delta_pp": [
+          "-20",
+          "-20"
+        ],
+        "delta_pp": "-20",
+        "mix_pp": "0",
+        "within_pp": "-20"
+      },
+      "projection_sha256": "fa5d35a2f9b1c6e7a3d1089a190b828043193efb794b3e89f2e7baf5328cbdba",
+      "quality_issue": null,
+      "reason": null,
+      "status": "verified"
+    },
+    {
+      "case_id": "h3-06",
+      "case_sha256": "c6c1f98766518e974fe1b6b0039053ef7f21ecf000915cfcd1dd9fcf3ce74fa9",
+      "category": "within",
+      "count_table": [
+        [
+          60,
+          6
+        ],
+        [
+          40,
+          8
+        ],
+        [
+          60,
+          18
+        ],
+        [
+          40,
+          16
+        ]
+      ],
+      "gold": {
+        "after": [
+          34,
+          100
+        ],
+        "before": [
+          14,
+          100
+        ],
+        "cohort_delta_pp": [
+          "20",
+          "20"
+        ],
+        "delta_pp": "20",
+        "mix_pp": "0",
+        "within_pp": "20"
+      },
+      "projection_sha256": "71254b221c16c242f3b9877ed3d03024f60b64bb51a6a4fd65eb62786aa8e241",
+      "quality_issue": null,
+      "reason": null,
+      "status": "verified"
+    },
+    {
+      "case_id": "h3-07",
+      "case_sha256": "fff82cdf5ab22f8199d71d4f9c9bd1672b30cc41c7af3facd399e038db83cdcc",
+      "category": "within",
+      "count_table": [
+        [
+          25,
+          15
+        ],
+        [
+          35,
+          14
+        ],
+        [
+          50,
+          20
+        ],
+        [
+          70,
+          14
+        ]
+      ],
+      "gold": {
+        "after": [
+          34,
+          120
+        ],
+        "before": [
+          29,
+          60
+        ],
+        "cohort_delta_pp": [
+          "-20",
+          "-20"
+        ],
+        "delta_pp": "-20",
+        "mix_pp": "0",
+        "within_pp": "-20"
+      },
+      "projection_sha256": "4a976224fdf2ec6d2d8b54075195e457fe775fe9becc46f5cddae026ef758f83",
+      "quality_issue": null,
+      "reason": null,
+      "status": "verified"
+    },
+    {
+      "case_id": "h3-08",
+      "case_sha256": "2524c39d90060f5c922e60bcc58e95a7a72205a53507d8b909c1e9ef5aa37177",
+      "category": "within",
+      "count_table": [
+        [
+          18,
+          0
+        ],
+        [
+          42,
+          4
+        ],
+        [
+          36,
+          9
+        ],
+        [
+          84,
+          18
+        ]
+      ],
+      "gold": {
+        "after": [
+          27,
+          120
+        ],
+        "before": [
+          4,
+          60
+        ],
+        "cohort_delta_pp": [
+          "25",
+          "250/21"
+        ],
+        "delta_pp": "95/6",
+        "mix_pp": "0",
+        "within_pp": "95/6"
+      },
+      "projection_sha256": "ded31c6d717713d753e9518af363bd2f5ab8981efc3d6683102b4a79f3d881cf",
+      "quality_issue": null,
+      "reason": null,
+      "status": "verified"
+    },
+    {
+      "case_id": "h3-09",
+      "case_sha256": "a31b731f24e76d6e1f9f301215404769781d1bcb6289bc90ac0d18667f736734",
+      "category": "mix",
+      "count_table": [
+        [
+          40,
+          20
+        ],
+        [
+          60,
+          6
+        ],
+        [
+          80,
+          40
+        ],
+        [
+          20,
+          2
+        ]
+      ],
+      "gold": {
+        "after": [
+          42,
+          100
+        ],
+        "before": [
+          26,
+          100
+        ],
+        "cohort_delta_pp": [
+          "0",
+          "0"
+        ],
+        "delta_pp": "16",
+        "mix_pp": "16",
+        "within_pp": "0"
+      },
+      "projection_sha256": "19f3e6a498719de76db47dfd3744cb093987d2c0da5b8574bcb1b13826e4b06f",
+      "quality_issue": null,
+      "reason": null,
+      "status": "verified"
+    },
+    {
+      "case_id": "h3-10",
+      "case_sha256": "e943e0c72c93630dcb2501258e6b768a002b126bb3b1c1e17158f3c35817f905",
+      "category": "mix",
+      "count_table": [
+        [
+          75,
+          15
+        ],
+        [
+          25,
+          15
+        ],
+        [
+          25,
+          5
+        ],
+        [
+          75,
+          45
+        ]
+      ],
+      "gold": {
+        "after": [
+          50,
+          100
+        ],
+        "before": [
+          30,
+          100
+        ],
+        "cohort_delta_pp": [
+          "0",
+          "0"
+        ],
+        "delta_pp": "20",
+        "mix_pp": "20",
+        "within_pp": "0"
+      },
+      "projection_sha256": "8f770646a199a19262e79f6fdec2e0978a6e6498ff683396e022343cde80b91b",
+      "quality_issue": null,
+      "reason": null,
+      "status": "verified"
+    },
+    {
+      "case_id": "h3-11",
+      "case_sha256": "bb2ffe8bd1eddfef60d2f3ce776e46c33a7c6c0098a16e56af0da6fbdfa8c399",
+      "category": "mix",
+      "count_table": [
+        [
+          20,
+          16
+        ],
+        [
+          80,
+          8
+        ],
+        [
+          60,
+          48
+        ],
+        [
+          40,
+          4
+        ]
+      ],
+      "gold": {
+        "after": [
+          52,
+          100
+        ],
+        "before": [
+          24,
+          100
+        ],
+        "cohort_delta_pp": [
+          "0",
+          "0"
+        ],
+        "delta_pp": "28",
+        "mix_pp": "28",
+        "within_pp": "0"
+      },
+      "projection_sha256": "44c229db03ccbb8e38e54a6b686dfc24cf5cc582859bbef968190f8dd0c3660f",
+      "quality_issue": null,
+      "reason": null,
+      "status": "verified"
+    },
+    {
+      "case_id": "h3-12",
+      "case_sha256": "433f71b1da090571f4243802a01fd6f7c94a7a667c0b5e6a71b784c33737f3bf",
+      "category": "mix",
+      "count_table": [
+        [
+          40,
+          4
+        ],
+        [
+          60,
+          48
+        ],
+        [
+          80,
+          8
+        ],
+        [
+          20,
+          16
+        ]
+      ],
+      "gold": {
+        "after": [
+          24,
+          100
+        ],
+        "before": [
+          52,
+          100
+        ],
+        "cohort_delta_pp": [
+          "0",
+          "0"
+        ],
+        "delta_pp": "-28",
+        "mix_pp": "-28",
+        "within_pp": "0"
+      },
+      "projection_sha256": "3cf18778040e29b20a3f4b21477f283d3e7d730e6c1f1c36f0569df6b135e04e",
+      "quality_issue": null,
+      "reason": null,
+      "status": "verified"
+    },
+    {
+      "case_id": "h3-13",
+      "case_sha256": "ae5938645ddb245763b0a86f1ebe29a6e629dcaac22dbd5dc992139dcd5f8905",
+      "category": "opposing",
+      "count_table": [
+        [
+          50,
+          10
+        ],
+        [
+          50,
+          30
+        ],
+        [
+          50,
+          20
+        ],
+        [
+          50,
+          20
+        ]
+      ],
+      "gold": {
+        "after": [
+          40,
+          100
+        ],
+        "before": [
+          40,
+          100
+        ],
+        "cohort_delta_pp": [
+          "20",
+          "-20"
+        ],
+        "delta_pp": "0",
+        "mix_pp": "0",
+        "within_pp": "0"
+      },
+      "projection_sha256": "bba05de90bc8c354e4e5235ba1e845fd36f1aafb0a41affc9d787311daa70be3",
+      "quality_issue": null,
+      "reason": null,
+      "status": "verified"
+    },
+    {
+      "case_id": "h3-14",
+      "case_sha256": "3bcf994d62fbaa8473311da42541967eddb7a64f0f2cdf7ba4806124427ca02d",
+      "category": "opposing",
+      "count_table": [
+        [
+          20,
+          16
+        ],
+        [
+          80,
+          16
+        ],
+        [
+          80,
+          56
+        ],
+        [
+          20,
+          2
+        ]
+      ],
+      "gold": {
+        "after": [
+          58,
+          100
+        ],
+        "before": [
+          32,
+          100
+        ],
+        "cohort_delta_pp": [
+          "-10",
+          "-10"
+        ],
+        "delta_pp": "26",
+        "mix_pp": "36",
+        "within_pp": "-10"
+      },
+      "projection_sha256": "c7bd794e7d472d256d7fe8064f343116cc260a6477318fe107a32212eee4a95b",
+      "quality_issue": null,
+      "reason": null,
+      "status": "verified"
+    },
+    {
+      "case_id": "h3-15",
+      "case_sha256": "07d37c8717fdbc703977a27f32e2b6fabd5242adf15d86623754448327c9dbd0",
+      "category": "opposing",
+      "count_table": [
+        [
+          80,
+          48
+        ],
+        [
+          20,
+          2
+        ],
+        [
+          20,
+          14
+        ],
+        [
+          80,
+          16
+        ]
+      ],
+      "gold": {
+        "after": [
+          30,
+          100
+        ],
+        "before": [
+          50,
+          100
+        ],
+        "cohort_delta_pp": [
+          "10",
+          "10"
+        ],
+        "delta_pp": "-20",
+        "mix_pp": "-30",
+        "within_pp": "10"
+      },
+      "projection_sha256": "7b498e7f9aae882e06d2ff444c0566be5101e5a643924dc9daade695ba00297a",
+      "quality_issue": null,
+      "reason": null,
+      "status": "verified"
+    },
+    {
+      "case_id": "h3-16",
+      "case_sha256": "bf8816f3495e760670af305dc26203f92b48542053220dff0616d2e1a04cd45e",
+      "category": "opposing",
+      "count_table": [
+        [
+          30,
+          6
+        ],
+        [
+          70,
+          35
+        ],
+        [
+          30,
+          15
+        ],
+        [
+          70,
+          21
+        ]
+      ],
+      "gold": {
+        "after": [
+          36,
+          100
+        ],
+        "before": [
+          41,
+          100
+        ],
+        "cohort_delta_pp": [
+          "30",
+          "-20"
+        ],
+        "delta_pp": "-5",
+        "mix_pp": "0",
+        "within_pp": "-5"
+      },
+      "projection_sha256": "bdc6e078d3bd10420db5437a4cc8ff1568bb5dcfff796c73a6879daa29b6756a",
+      "quality_issue": null,
+      "reason": null,
+      "status": "verified"
+    },
+    {
+      "case_id": "h3-17",
+      "case_sha256": "73bbaae03b679a96e28932d390ed46d09355b472650cfdd5270942d5e891ea8d",
+      "category": "combined",
+      "count_table": [
+        [
+          40,
+          8
+        ],
+        [
+          20,
+          10
+        ],
+        [
+          30,
+          9
+        ],
+        [
+          50,
+          10
+        ]
+      ],
+      "gold": {
+        "after": [
+          19,
+          80
+        ],
+        "before": [
+          18,
+          60
+        ],
+        "cohort_delta_pp": [
+          "10",
+          "-30"
+        ],
+        "delta_pp": "-25/4",
+        "mix_pp": "35/12",
+        "within_pp": "-55/6"
+      },
+      "projection_sha256": "e9a98bb0834f3cc8cdc7f162fce804d02c5238fa0111d932de95385845730429",
+      "quality_issue": null,
+      "reason": null,
+      "status": "verified"
+    },
+    {
+      "case_id": "h3-18",
+      "case_sha256": "9d3942c8b275e3faec8f4316e242342d404eecceeba623b84f32290c507011f2",
+      "category": "combined",
+      "count_table": [
+        [
+          21,
+          14
+        ],
+        [
+          39,
+          6
+        ],
+        [
+          55,
+          22
+        ],
+        [
+          25,
+          2
+        ]
+      ],
+      "gold": {
+        "after": [
+          24,
+          80
+        ],
+        "before": [
+          20,
+          60
+        ],
+        "cohort_delta_pp": [
+          "-80/3",
+          "-96/13"
+        ],
+        "delta_pp": "-10/3",
+        "mix_pp": "1827/130",
+        "within_pp": "-6781/390"
+      },
+      "projection_sha256": "3a994c0950ee92b38db729b998dcc9fb531733c0541e31471841e5cb381c6e6c",
+      "quality_issue": null,
+      "reason": null,
+      "status": "verified"
+    },
+    {
+      "case_id": "h3-19",
+      "case_sha256": "382a87e98694b5e2bb8f21603064bb51f379224b50f3e5db0ab1e43dce2e4ac5",
+      "category": "combined",
+      "count_table": [
+        [
+          10,
+          3
+        ],
+        [
+          90,
+          72
+        ],
+        [
+          90,
+          36
+        ],
+        [
+          10,
+          9
+        ]
+      ],
+      "gold": {
+        "after": [
+          45,
+          100
+        ],
+        "before": [
+          75,
+          100
+        ],
+        "cohort_delta_pp": [
+          "10",
+          "10"
+        ],
+        "delta_pp": "-30",
+        "mix_pp": "-40",
+        "within_pp": "10"
+      },
+      "projection_sha256": "7671b2bfc10b83bfffef0447871b30a313858a979ffe11335810636933ca92b4",
+      "quality_issue": null,
+      "reason": null,
+      "status": "verified"
+    },
+    {
+      "case_id": "h3-20",
+      "case_sha256": "fbf76a13a7b898075fcab2d452afc576bd2a0c483b4cf9965d59534a2c762405",
+      "category": "combined",
+      "count_table": [
+        [
+          70,
+          21
+        ],
+        [
+          30,
+          3
+        ],
+        [
+          25,
+          11
+        ],
+        [
+          75,
+          15
+        ]
+      ],
+      "gold": {
+        "after": [
+          26,
+          100
+        ],
+        "before": [
+          24,
+          100
+        ],
+        "cohort_delta_pp": [
+          "14",
+          "10"
+        ],
+        "delta_pp": "2",
+        "mix_pp": "-99/10",
+        "within_pp": "119/10"
+      },
+      "projection_sha256": "722b9698b06107126d91a24ca29e835c986b217209a6a679d5836cd654f63092",
+      "quality_issue": null,
+      "reason": null,
+      "status": "verified"
+    },
+    {
+      "case_id": "h3-21",
+      "case_sha256": "0f28e6f2d5203a6aaa890f2c969787e5da8960efce80846197111e1b3f071a35",
+      "category": "sparse",
+      "count_table": [
+        [
+          23,
+          8
+        ],
+        [
+          31,
+          11
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "gold": null,
+      "projection_sha256": "bc2e3df606a50fe3a1096543ed8545c55e171964be1157a9ed4f25551f6381cc",
+      "quality_issue": null,
+      "reason": "insufficient_sessions",
+      "status": "abstained"
+    },
+    {
+      "case_id": "h3-22",
+      "case_sha256": "b91853f96982b81ac0c60d8d3f2dde5e33fbac7f0d3f23ba13ca4c1aac9ea267",
+      "category": "sparse",
+      "count_table": [
+        [
+          9,
+          2
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          15,
+          3
+        ],
+        [
+          21,
+          8
+        ]
+      ],
+      "gold": null,
+      "projection_sha256": "895130d85b12527eb103419f19abfaf80ce1c7e580ca52380746d33cc0f887cd",
+      "quality_issue": null,
+      "reason": "insufficient_sessions",
+      "status": "abstained"
+    },
+    {
+      "case_id": "h3-23",
+      "case_sha256": "b623148a1e5305eaeadf14ecd031a65a2601893e9cfb484c955946a05ce2b903",
+      "category": "sparse",
+      "count_table": [
+        [
+          3,
+          1
+        ],
+        [
+          31,
+          10
+        ],
+        [
+          25,
+          8
+        ],
+        [
+          30,
+          9
+        ]
+      ],
+      "gold": null,
+      "projection_sha256": "62137c505883e6f9b7c2efd32f240273728c82f9cdb26f4b62a0a232f4fb90fc",
+      "quality_issue": null,
+      "reason": "insufficient_sessions",
+      "status": "abstained"
+    },
+    {
+      "case_id": "h3-24",
+      "case_sha256": "4e694991b66f08a9c3a72822240074206f962a84fa09038a5178c2ebb6d60202",
+      "category": "duplicate",
+      "count_table": [
+        [
+          24,
+          5
+        ],
+        [
+          38,
+          9
+        ],
+        [
+          26,
+          6
+        ],
+        [
+          36,
+          14
+        ]
+      ],
+      "gold": null,
+      "projection_sha256": "a82678a2bae908f765792d3bed1fa77747ea27363f167178aa891d5e55401626",
+      "quality_issue": "duplicate_session",
+      "reason": "invalid_data",
+      "status": "abstained"
+    },
+    {
+      "case_id": "h3-25",
+      "case_sha256": "d0c13493c3dd49c1106021313abc3fd6e1c6e46d29480a3f54632fdda6272c09",
+      "category": "duplicate",
+      "count_table": [
+        [
+          32,
+          7
+        ],
+        [
+          28,
+          8
+        ],
+        [
+          35,
+          16
+        ],
+        [
+          25,
+          6
+        ]
+      ],
+      "gold": null,
+      "projection_sha256": "21a1df1e74f0d7e3d523517eb3b7edfd8a158bb04a3b08b0f3e42bc22e96a398",
+      "quality_issue": "duplicate_session",
+      "reason": "invalid_data",
+      "status": "abstained"
+    },
+    {
+      "case_id": "h3-26",
+      "case_sha256": "84d1958207c76ae09b9d6c3e68adea8cf2ba9e1a0403dd5d3ce571570ae8ca7b",
+      "category": "duplicate",
+      "count_table": [
+        [
+          40,
+          12
+        ],
+        [
+          20,
+          5
+        ],
+        [
+          33,
+          6
+        ],
+        [
+          27,
+          9
+        ]
+      ],
+      "gold": null,
+      "projection_sha256": "c243631a2361f23ad97a0d9e94c452c24583a40160f6f8782c13e95ad88087ea",
+      "quality_issue": "duplicate_session",
+      "reason": "invalid_data",
+      "status": "abstained"
+    },
+    {
+      "case_id": "h3-27",
+      "case_sha256": "a230a2471ba98d8faf3912501bc91f07cbf1aae85e0ae23e1af3daa0ebad5508",
+      "category": "label",
+      "count_table": [
+        [
+          15,
+          5
+        ],
+        [
+          35,
+          10
+        ],
+        [
+          25,
+          8
+        ],
+        [
+          25,
+          4
+        ]
+      ],
+      "gold": null,
+      "projection_sha256": "2765f7b14de67921d7f9e0f4d73b4ae6f25db706732c0eb7b8123deff77fce8d",
+      "quality_issue": "purchase_label_mismatch",
+      "reason": "invalid_data",
+      "status": "abstained"
+    },
+    {
+      "case_id": "h3-28",
+      "case_sha256": "ae2ec06b5fb0bf9d636bf9e41d983bac88b57ccfd9c9557abfddef97a6b3e3e7",
+      "category": "label",
+      "count_table": [
+        [
+          23,
+          4
+        ],
+        [
+          27,
+          11
+        ],
+        [
+          17,
+          3
+        ],
+        [
+          33,
+          6
+        ]
+      ],
+      "gold": null,
+      "projection_sha256": "e60770a565ef802f7bff4a55bb83e9d7a04d7f448ff38c46bae69cbe34bc19c3",
+      "quality_issue": "invalid_purchase_label",
+      "reason": "invalid_data",
+      "status": "abstained"
+    },
+    {
+      "case_id": "h3-29",
+      "case_sha256": "9f8b1feb559922e1291d7a3192289a3de17c1c7a844616e85cb398f3eec51fe9",
+      "category": "label",
+      "count_table": [
+        [
+          34,
+          12
+        ],
+        [
+          16,
+          8
+        ],
+        [
+          29,
+          11
+        ],
+        [
+          21,
+          9
+        ]
+      ],
+      "gold": null,
+      "projection_sha256": "c021c5723fa0571edf5bb3bdf616f585594a61216e0da3abfaa639c8cf9a2312",
+      "quality_issue": "invalid_purchase_label",
+      "reason": "invalid_data",
+      "status": "abstained"
+    },
+    {
+      "case_id": "h3-30",
+      "case_sha256": "7d73bc90bf56e90d25fdc56d42808a132285145ff96d9ce4e26a8c7119071c10",
+      "category": "date",
+      "count_table": [
+        [
+          31,
+          7
+        ],
+        [
+          29,
+          5
+        ],
+        [
+          26,
+          8
+        ],
+        [
+          34,
+          9
+        ]
+      ],
+      "gold": null,
+      "projection_sha256": "9bbd1e5b8e4869d741275a6ba1be5e8c726caf44c138c0d209574650d669cbf6",
+      "quality_issue": "invalid_session_date",
+      "reason": "invalid_data",
+      "status": "abstained"
+    },
+    {
+      "case_id": "h3-31",
+      "case_sha256": "9e6487c075d72332adffd890e51492cc432745d31f266ac4f5712075277a3d4a",
+      "category": "date",
+      "count_table": [
+        [
+          27,
+          10
+        ],
+        [
+          19,
+          5
+        ],
+        [
+          21,
+          9
+        ],
+        [
+          25,
+          8
+        ]
+      ],
+      "gold": null,
+      "projection_sha256": "25eb5b18ff09a51d92ba46d4ddb9b7e80777d666c33b7a747206aeea36c5ee97",
+      "quality_issue": "outside_periods",
+      "reason": "invalid_data",
+      "status": "abstained"
+    },
+    {
+      "case_id": "h3-32",
+      "case_sha256": "0d7162f0a3c30fcaddd2971cc91350bfaf44e86dbb6e726745c29e1b8055dcd4",
+      "category": "date",
+      "count_table": [
+        [
+          26,
+          8
+        ],
+        [
+          37,
+          9
+        ],
+        [
+          33,
+          12
+        ],
+        [
+          30,
+          11
+        ]
+      ],
+      "gold": null,
+      "projection_sha256": "d12d65d5dcdb190ef2b89cb7d0caaa0105196d671a823932b7b83ce3a3d480b3",
+      "quality_issue": "invalid_periods",
+      "reason": "invalid_data",
+      "status": "abstained"
+    }
+  ],
+  "category_counts": {
+    "combined": 4,
+    "date": 3,
+    "duplicate": 3,
+    "label": 3,
+    "mix": 4,
+    "opposing": 4,
+    "sparse": 3,
+    "stable": 4,
+    "within": 4
+  },
+  "fixture_sha256": "1e8c9d7898f9ef4ecda43fb50775e955d0e02f73eb497c8224cef3b80af8c4cf",
+  "seed": 20261224
+}
