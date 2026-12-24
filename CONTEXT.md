@@ -1,4 +1,6 @@
-# Project Context: E-Commerce Clickstream (PySpark)
+# Historical project context: E-Commerce Clickstream (PySpark)
+
+This document describes the original ML pipeline, not the current default Metric Evidence investigation workflow. Start with [README](README.md) and [the local investigation guide](docs/local-evidence-packs.md) for the current product.
 
 ## Purpose
 This repository is a reproducible clickstream analytics pipeline built on PySpark.
