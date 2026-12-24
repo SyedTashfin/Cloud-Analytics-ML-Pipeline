@@ -40,6 +40,7 @@ function pair(before,after){
   line.append(first,arrow,second);return line;
 }
 function fraction(n,d){return String(n)+'/'+String(d)}
+function signedPp(n){return (n<0?'−':n>0?'+':'')+String(Math.round(Math.abs(n)*100)/100)}
 function render(name){
   selected=name;generation++;
   const entry=examples[name], {answer,previous,receipt,pack}=entry, c=pack.result.evidence.find(e=>e.kind==='comparison');
@@ -62,7 +63,7 @@ function render(name){
     reason.append(title,detail);output.append(reason);
   }else{
     output.append(pair(fraction(c.before.numerator,c.before.denominator),fraction(c.after.numerator,c.after.denominator)));
-    const delta=document.createElement('p');delta.className='verified-delta';delta.textContent=Math.round(c.delta_pp)+' percentage points (−10 within-daypart, −9 traffic mix)';output.append(delta);
+    const delta=document.createElement('p');delta.className='verified-delta';delta.textContent=Math.round(c.delta_pp)+' percentage points ('+signedPp(c.within_pp)+' within-daypart, '+signedPp(c.mix_pp)+' traffic mix)';output.append(delta);
   }
   setText('verified-explanation',invalid?'The consumer stops publication, renders the fixed evidence-backed refusal and makes zero model calls. The old fabricated answer is not used as a source.':'The consumer reconstructs mandatory facts from the verified pack and renders deterministic arithmetic, not model-generated numbers. Zero model calls.');
   setText('verified-report',entry.report);

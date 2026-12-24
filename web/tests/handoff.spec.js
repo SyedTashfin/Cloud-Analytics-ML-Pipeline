@@ -10,6 +10,7 @@ const oldCase=id=>raw.cases.find(c=>c.case_id===id);
 const receipt=state=>JSON.parse(fixture(state,'receipt.json'));
 const pack=state=>JSON.parse(fixture(state,'pack.json'));
 const answer=id=>JSON.parse(oldCase(id).final_response);
+const signedPp=n=>(n<0?'−':n>0?'+':'')+String(Math.round(Math.abs(n)*100)/100);
 
 async function expectDownload(page,link,bytes){
  const [d]=await Promise.all([page.waitForEvent('download'),page.locator(link).click()]);
@@ -52,6 +53,8 @@ test('landing links to actual recorded failure; both outcomes reproduce exact sa
  const c=pack('verified').result.evidence.find(e=>e.kind==='comparison');
  await expect(page.locator('#verified-output .number-pair')).toHaveText(c.before.numerator+'/'+c.before.denominator+'→'+c.after.numerator+'/'+c.after.denominator);
  await expect(page.locator('.verified-delta')).toContainText(Math.round(c.delta_pp)+' percentage points');
+ await expect(page.locator('.verified-delta')).toContainText(signedPp(c.within_pp)+' within-daypart');
+ await expect(page.locator('.verified-delta')).toContainText(signedPp(c.mix_pp)+' traffic mix');
  await expect(page.locator('#historic-explanation')).toContainText('rounding mismatch');
  await expect(page.locator('#receipt-status')).toHaveText(pack('verified').result.status);
  await inspect(page,'verified','conversion-decline');

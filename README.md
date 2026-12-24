@@ -79,6 +79,8 @@ Hermes Agent v1.0.8 discovered and directly invoked both tools in an isolated pr
 
 ## Verified agent handoff
 
+[Compare the actual recorded model answer and verified handoff](https://syedtashfin.github.io/Cloud-Analytics-ML-Pipeline/handoff.html).
+
 The [local reference consumer](docs/agent-handoff.md) turns structured evidence into a private, independently recomposable report. Invalid model intent falls back to deterministic facts; withheld comparisons disclose no conversion numbers in the report. The optional fixed loopback model is synthetic-only. This is a technical reference integration, not an unrestricted agent guarantee or proof of customer adoption.
 
 ## How it works
