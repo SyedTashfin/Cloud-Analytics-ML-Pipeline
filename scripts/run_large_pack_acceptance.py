@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+from importlib.metadata import version
+import platform
 import json
 import os
 from pathlib import Path
@@ -133,6 +135,14 @@ def match(pack, expected):
 
 def run(output):
     require(not output.exists() and not output.is_symlink(), "output_exists")
+    # The receipt binds not just lock bytes but the actual installed runtime.
+    lock = (ROOT / "requirements.investigation-spark.txt").read_text(encoding="utf-8")
+    pinned = {line.split("==", 1)[0]: line.split("==", 1)[1].split()[0]
+              for line in lock.splitlines() if line.startswith(("pyspark==", "py4j=="))}
+    require(set(pinned) == {"pyspark", "py4j"}
+            and all(version(name) == expected for name, expected in pinned.items()), "runtime_lock_mismatch")
+    runtime = {"python": platform.python_version(), "system": platform.system(),
+               "architecture": platform.machine(), "spark": version("pyspark"), "py4j": version("py4j")}
     with tempfile.TemporaryDirectory(prefix="large-pack-acceptance-") as directory:
         project = Path(directory)
         commit, hashes = copy_source(project)
@@ -167,7 +177,7 @@ def run(output):
         require(changed["pack_sha256"] != digest, "mutation_not_detected")
         receipt = {
             "schema_version": 1, "status": "passed", "synthetic": True,
-            "source_commit": commit, "source_sha256": hashes,
+            "source_commit": commit, "source_sha256": hashes, "environment": runtime,
             "reproduction": "python scripts/run_large_pack_acceptance.py --output-dir NEW_DIRECTORY",
             "seed": SEED, "sessions": N, "registry": registry,
             "pack_sha256": digest, "artifact_sha256": _sha(raw), "artifact_bytes": len(raw),
