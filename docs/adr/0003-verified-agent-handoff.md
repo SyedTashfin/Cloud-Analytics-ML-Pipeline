@@ -1,6 +1,6 @@
 # ADR 0003 — Verified agent handoff
 
-**Status:** proposed for v0.2; implementation gated by practitioner feedback.  
+**Status:** bounded reference consumer implemented for technical evaluation; expansion and product-fit claims remain gated by practitioner feedback.
 **Decision date:** 2026-12-24.  
 **Scope:** one local consumer integration; no new model, data source, server, hosted inference, or production Hermes configuration.
 
@@ -60,7 +60,7 @@ The existing native MCP server remains read-only. No model can choose files, raw
 5. **Publish locally.** On accepted intent, resolve claim references to typed numbers from the pack and render a fixed summary, policy caveats, optional details and source references. On invalid/timeout model output, use the existing no-model report; surface that fallback to the operator. On integrity or transport failure there is no report, no metric and no fallback to cached figures. An abstained result is a legitimate result, not a failure of transport. No automatic mail, Slack, external API, cache bypass, or remote write.
 6. **Review.** An operator can export the already-verified report and private metadata-only receipt via the existing atomic no-overwrite approach; a later verification process binds the report bytes to pack digest, template/version and selected references. A digest receipt is not a signature. Authentication requires a trusted channel or separate trust mechanism.
 
-### Proposed intent schema (illustrative, not implemented)
+### Intent schema (reference implementation)
 
 ```json
 {
@@ -86,7 +86,7 @@ Record only a local run ID, pack digest, calculation version, asserted verificat
 
 Any failed pack check terminates as `PACK_REFUSED`, a cancellation terminates without an output, and a model timeout uses the deterministic path only if a verified immutable pack already exists. At most one model call, 15-second model deadline, no retry; preserve the existing 90-second comparison timeout and 64-KiB evidence pack cap. User cancellation interrupts the child and prevents any new report write. No parallel runs in the first reference app. A transport retry or regeneration must be a new user-requested run—no silent fallback to a previous run. Publish no partial artifact; durability uncertainty is surfaced rather than silently retried.
 
-## Implementation seams (proposed)
+## Implementation seams
 
 - **Unchanged:** `scripts/serve_investigation_mcp.py`, v1/v2 pack semantics, calculations, existing release artifacts, CLI/HTTP/registry behavior.
 - **Reuse:** `src/clickstream/investigation/packs.py` verification; `registry.py` canonical/definition checks; `scripts/investigation_pack.py` bounded parsing and private atomic export; `scripts/render_evidence_report.py` deterministic baseline. Do not change their public contracts to fit the new client.
@@ -125,4 +125,6 @@ Use the [existing 15-minute synthetic pilot](../product-hypothesis.md) as the fi
 3. Would a deterministic report plus optional controlled presentation help, or is their existing dashboard sufficient?
 4. Is the blocker lack of a compatible trusted export rather than answer assurance?
 
-Proceed with the consumer gate implementation only if at least one practitioner asks to repeat this workflow and two independent operators can explain the synthetic verification. If the actual blocker is an export mismatch, record the definition, granularity and freshness requirement and design one adapter only; upstream source authorization, source identity and completeness remain explicit. If no practical improvement is identified, retain v0.1 and stop. A single pilot is not product-market fit.
+Proceed with a broader consumer deployment only if at least one practitioner asks to repeat this workflow and two independent operators can explain the synthetic verification. If the actual blocker is an export mismatch, record the definition, granularity and freshness requirement and design one adapter only; upstream source authorization, source identity and completeness remain explicit. If no practical improvement is identified, retain v0.1 and stop. A single pilot is not product-market fit.
+
+The [local reference consumer guide](../agent-handoff.md) documents the implemented CLI. The reference keeps receipts deterministic and private, with no timestamps or claimed model provenance; optional live inference is synthetic-only. Source recheck is an explicit CLI operation, distinct from the artifact’s offline verification label. A full production integration is outside the present release.

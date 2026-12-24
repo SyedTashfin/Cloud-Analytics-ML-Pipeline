@@ -29,7 +29,10 @@ jobs:
           java-version: '17'
       - run: python -m pip install --require-hashes -r requirements.investigation-mcp.txt -r requirements.investigation-spark.txt -r requirements.investigation-acceptance.txt
       - run: python -m ruff check scripts/serve_investigation_mcp.py scripts/run_investigation_pack_worker.py scripts/investigation_pack.py scripts/run_evidence_pack_acceptance.py scripts/import_normalized_events.py scripts/run_local_registry_demo.py scripts/run_normalized_scale_study.py scripts/render_evidence_report.py scripts/generate_investigation_schemas.py tests/test_investigation_mcp.py tests/test_registry_mcp.py tests/test_registry_web.py tests/test_investigation_pack_cli.py tests/test_evidence_pack_acceptance.py tests/test_normalized_events.py tests/test_normalized_event_import.py tests/test_local_registry_demo.py tests/test_normalized_scale_study.py tests/test_evidence_report.py tests/test_investigation_schemas.py
-      - run: python -m pytest -q tests/test_investigation_mcp.py tests/test_registry_mcp.py tests/test_registry_web.py tests/test_investigation_pack_cli.py tests/test_evidence_pack_acceptance.py tests/test_normalized_events.py tests/test_normalized_event_import.py tests/test_local_registry_demo.py tests/test_normalized_scale_study.py tests/test_evidence_report.py tests/test_investigation_schemas.py
+      - name: Require full handoff integration and schema dependencies
+        run: python -c 'import mcp, jsonschema'
+      - run: python -m pytest -q tests/test_investigation_mcp.py tests/test_registry_mcp.py tests/test_registry_web.py tests/test_investigation_pack_cli.py tests/test_evidence_pack_acceptance.py tests/test_normalized_events.py tests/test_normalized_event_import.py tests/test_local_registry_demo.py tests/test_normalized_scale_study.py tests/test_evidence_report.py tests/test_investigation_schemas.py tests/test_agent_handoff_acceptance.py
+      - run: python -m ruff check scripts/agent_handoff.py src/clickstream/investigation/handoff.py tests/test_agent_handoff_acceptance.py
       - run: python scripts/generate_investigation_schemas.py --check
       - name: Verify published synthetic packs against the frozen source
         run: |
