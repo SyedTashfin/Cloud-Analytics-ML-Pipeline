@@ -24,8 +24,9 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install --require-hashes -r requirements.investigation.txt
-      - run: python -m ruff check src/clickstream/investigation tests scripts/run_investigation_benchmark.py scripts/investigate_conversion.py scripts/serve_investigation.py scripts/export_investigation_replay.py scripts/investigation_batch.py scripts/run_investigation_batch_worker.py scripts/run_registry_batch_study.py
+      - run: python -m ruff check src/clickstream/investigation tests scripts/run_investigation_benchmark.py scripts/investigate_conversion.py scripts/serve_investigation.py scripts/export_investigation_replay.py scripts/investigation_batch.py scripts/run_investigation_batch_worker.py scripts/run_registry_batch_study.py scripts/run_agent_holdout.py scripts/audit_release_evidence.py
       - run: python -m pytest -q tests
+      - run: python scripts/audit_release_evidence.py
       - run: python -m compileall -q src/clickstream/investigation
       - name: Scripted end-to-end evidence benchmark (no model calls)
         run: |
