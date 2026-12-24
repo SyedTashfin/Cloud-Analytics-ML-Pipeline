@@ -26,7 +26,9 @@ MODEL_ID = "qwen2.5:3b-instruct"
 
 def _error(case_id: str, role: str, reason: str, elapsed: float) -> dict[str, Any]:
     return {"case_id": case_id, "role": role, "status": "error", "reason_code": reason,
-            "claims": [], "evidence_ids": [], "model_calls": None, "prompt_tokens": None,
+            "claims": [], "evidence_ids": [], "selected_evidence_ids": [], "raw_decision": None,
+            "claim_origin": "tool_projected", "final_transport": None, "tool_trace": [],
+            "model_calls": None, "prompt_tokens": None,
             "completion_tokens": None, "elapsed_seconds": elapsed, "raw_output": None}
 
 
@@ -49,7 +51,8 @@ def _kill_group(process: subprocess.Popen) -> None:
 
 def _worker_result_valid(result: Any, case_id: str, role: str, budget: int) -> bool:
     keys = {"case_id", "role", "status", "reason_code", "claims", "evidence_ids", "model_calls",
-            "prompt_tokens", "completion_tokens", "elapsed_seconds", "raw_output"}
+            "prompt_tokens", "completion_tokens", "elapsed_seconds", "raw_output",
+            "selected_evidence_ids", "raw_decision", "claim_origin", "final_transport", "tool_trace"}
     if not isinstance(result, dict) or set(result) != keys:
         return False
     if result["case_id"] != case_id or result["role"] != role or result["status"] not in {"ok", "abstain", "error"}:
@@ -59,6 +62,14 @@ def _worker_result_valid(result: Any, case_id: str, role: str, budget: int) -> b
     if not isinstance(result["claims"], list) or len(result["claims"]) > 32:
         return False
     if not isinstance(result["evidence_ids"], list) or len(result["evidence_ids"]) > 8 or not all(isinstance(x, str) for x in result["evidence_ids"]):
+        return False
+    if result["claim_origin"] != "tool_projected" or result["final_transport"] not in {None, "structured_text"}:
+        return False
+    if not isinstance(result["selected_evidence_ids"], list) or not all(isinstance(x, str) for x in result["selected_evidence_ids"]) or not set(result["selected_evidence_ids"]).issubset(result["evidence_ids"]):
+        return False
+    if not isinstance(result["tool_trace"], list) or len(result["tool_trace"]) > 2:
+        return False
+    if result["raw_decision"] is not None and not isinstance(result["raw_decision"], dict):
         return False
     if type(result["model_calls"]) is not int or not 0 <= result["model_calls"] <= budget:
         return False
@@ -121,6 +132,10 @@ def evaluate_workers(packet: dict[str, Any], baseline: dict[str, Any], workers: 
     published: list[Any] = []
     claim_map: dict[tuple[str, str], Any] = {}
     for worker in workers:
+        if worker["claim_origin"] != "tool_projected" or worker["final_transport"] != "structured_text" or not worker["raw_decision"] or worker["raw_decision"].get("decision") != "ready":
+            return "abstained", [], "unsupported_decision"
+        if set(worker["selected_evidence_ids"]) != {claim["evidence_id"] for claim in worker["claims"] if isinstance(claim, dict) and isinstance(claim.get("evidence_id"), str)}:
+            return "abstained", [], "selection_projection_mismatch"
         if not validate_packet_claims(packet, worker["claims"])["valid"]:
             return "abstained", [], "unsupported_worker_claim"
         if any(claim["evidence_id"] not in worker["evidence_ids"] for claim in worker["claims"]):
@@ -185,6 +200,8 @@ def run_case(case: dict[str, Any], mode: str = "single", model_id: str = MODEL_I
     status, claims, reason = evaluate_workers(packet, baseline, workers)
     return {"case_id": packet["case_id"], "mode": mode, "status": status, "claims": claims,
             "raw_claims": [claim for worker in workers for claim in worker["claims"]], "reason": reason,
+            "projected_claims": [claim for worker in workers for claim in worker["claims"]],
+            "claim_origin": "tool_projected", "selection_protocol": "v2_structured_reference",
             "workers": workers, "model_calls": _total(workers, "model_calls"),
             "prompt_tokens": _total(workers, "prompt_tokens"), "completion_tokens": _total(workers, "completion_tokens"),
             "elapsed_seconds": monotonic() - started, "execution": "scripted" if scripted else "local_model",

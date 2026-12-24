@@ -108,14 +108,16 @@ def _main() -> int:
         # Logs cannot be conflated with transport data or leak into reports.
         with open("/dev/null", "w", encoding="utf-8") as quiet, contextlib.redirect_stdout(quiet), contextlib.redirect_stderr(quiet):
             from .agents import ScriptedModel, execute_worker, local_model, ROLES
-            if role not in ROLES or not 1 <= budget <= 12:
+            if role not in ROLES or not 2 <= budget <= 12:
                 raise ValueError("worker role or budget")
             model = ScriptedModel(role) if scripted else local_model(model_id, seed)
             result = execute_worker(packet, role, model, budget)
     except Exception:
         # Do not echo arbitrary exception messages/prompts/credentials into reports.
         result = {"case_id": case_id, "role": role, "status": "error", "reason_code": "worker_input_or_runtime_error",
-                  "claims": [], "evidence_ids": [], "model_calls": 0, "prompt_tokens": None,
+                  "claims": [], "evidence_ids": [], "selected_evidence_ids": [], "raw_decision": None,
+                  "claim_origin": "tool_projected", "final_transport": None, "tool_trace": [],
+                  "model_calls": 0, "prompt_tokens": None,
                   "completion_tokens": None, "elapsed_seconds": monotonic() - start, "raw_output": None}
     try:
         encoded = json.dumps(result, ensure_ascii=True, separators=(",", ":"), allow_nan=False).encode("utf-8")

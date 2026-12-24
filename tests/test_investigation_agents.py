@@ -100,23 +100,48 @@ def test_unauthorized_tool_and_budget():
     model = _UnsafeModel("python_interpreter", {"code": "print(2+2)"})
     worker = execute_worker(packet, "analyst", model, 2)
     assert worker["status"] == "error"
-    assert worker["model_calls"] == model.calls == 2
+    assert worker["model_calls"] == model.calls == 1
     assert worker["evidence_ids"] == []
+
+
+class _BadDecisionModel(ScriptedModel):
+    def __init__(self, selection):
+        super().__init__("single")
+        self.selection = selection
+
+    def generate(self, messages, stop_sequences=None, response_format=None, tools_to_call_from=None, **kwargs):
+        if tools_to_call_from:
+            return super().generate(messages, tools_to_call_from=tools_to_call_from)
+        import json
+        return ChatMessage(role=MessageRole.ASSISTANT, content=json.dumps({
+            "decision": "ready", "evidence_ids": self.selection, "reason_code": "evidence_ready"}))
 
 
 def test_unobserved_alias_does_not_get_corrected():
     packet = evidence_packet(frozen_cases()[0])
-    model = _UnsafeModel("final_answer", {"answer": '{"status":"ok","claims":[{"evidence_id":"E01","field":"valid","value":true}],"reason_code":"evidence_ready"}'})
+    model = _BadDecisionModel(["E99"])
     result = execute_worker(packet, "verification", model, 2)
-    assert result["status"] == "error" and result["reason_code"] == "unobserved_evidence"
-    assert result["claims"][0]["evidence_id"] == "E01"
+    assert result["status"] == "error" and result["reason_code"] == "incomplete_or_unobserved_selection"
+    assert result["claims"] == [] and result["selected_evidence_ids"] == []
+    assert result["raw_decision"]["evidence_ids"] == ["E99"]
     assert result["raw_output"] is not None
 
 
+def test_omitted_evidence_is_never_filled():
+    packet = evidence_packet(frozen_cases()[0])
+    result = execute_worker(packet, "single", _BadDecisionModel(["E08"]), 6)
+    assert result["status"] == "error"
+    assert all(c["evidence_id"].startswith("comparison:") for c in result["claims"])
+    assert len(result["claims"]) == 12
+    assert len(result["selected_evidence_ids"]) == 1
+    assert result["claim_origin"] == "tool_projected"
+
+
 def test_malformed_model_answer_fails_closed():
-    assert _parse_answer('{"status":[],"claims":[],"reason_code":"evidence_ready"}')[0] == "error"
-    assert _parse_answer('{"status":"ok","claims":[NaN],"reason_code":"evidence_ready"}')[0] == "error"
-    assert _parse_answer('{"status":"abstain","claims":[1],"reason_code":"quality_issue"}')[0] == "error"
+    assert _parse_answer('{"decision":[],"evidence_ids":[],"reason_code":"evidence_ready"}')[0] is None
+    assert _parse_answer('{"decision":"ready","evidence_ids":[NaN],"reason_code":"evidence_ready"}')[0] is None
+    assert _parse_answer('{"decision":"abstain","evidence_ids":["E01"],"reason_code":"evidence_ready"}')[1] == "inconsistent_decision_status"
+    assert _parse_answer('{"decision":"ready","decision":"abstain","evidence_ids":["E01"],"reason_code":"evidence_ready"}')[0] is None
 
 
 def test_transport_env_whitelist_and_packet_shape(monkeypatch, tmp_path):
