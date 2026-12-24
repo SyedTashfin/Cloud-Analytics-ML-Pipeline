@@ -3,6 +3,16 @@ import { readFileSync } from 'node:fs';
 const replay=JSON.parse(readFileSync(new URL('../public/replay.json',import.meta.url),'utf8'));
 const labels=['Stable conversion','Cohort reversal','Offsetting effects','Conversion improvement','Conversion decline','Zero conversion','Traffic-mix decline','Minimum sample','Missing after period','Duplicate session','Purchase count mismatch','Outside date windows'];
 const modeLabel={baseline:'Baseline',single:'Single analyst',multi:'Specialist pair'};
+async function expectNoOverflow(page,width,context){
+  const diagnostics=await page.evaluate(()=>{
+    const viewport=document.documentElement.clientWidth;
+    const offending=[...document.querySelectorAll('body *')].filter(el=>{
+      const r=el.getBoundingClientRect();return r.width>0&&(r.right>viewport+1||r.left< -1)&&!el.classList.contains('sr-only');
+    }).slice(0,12).map(el=>({tag:el.tagName,className:typeof el.className==='string'?el.className:'svg',text:el.textContent?.slice(0,60),right:Math.round(el.getBoundingClientRect().right)}));
+    return {width:document.documentElement.scrollWidth,offending};
+  });
+  expect(diagnostics.width,context+' '+JSON.stringify(diagnostics.offending)).toBe(width);
+}
 async function selectCase(page,scenario){const i=replay.scenarios.findIndex(x=>x.case_id===scenario.case_id);await page.getByRole('button',{name:labels[i],exact:true}).click();}
 async function selectMode(page,mode){await page.getByRole('button',{name:modeLabel[mode],exact:true}).click();}
 test('default replay renders actual four-stage waterfall and source evidence',async({page})=>{
@@ -68,14 +78,14 @@ test('all 36 combinations at 320px and 390px have no horizontal overflow; mobile
       await selectMode(page,mode);
       for(const scenario of replay.scenarios){
         await page.getByRole('combobox',{name:'Case'}).selectOption(scenario.case_id);
-        expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
+        await expectNoOverflow(page,width,mode+' '+scenario.case_id);
       }
     }
     await page.getByRole('combobox',{name:'Case'}).selectOption('v2-05');
     await page.getByRole('tab',{name:'Evidence'}).click();
-    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
+    await expectNoOverflow(page,width,'mobile report tab');
     await page.getByRole('tab',{name:'Benchmark'}).click();
-    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
+    await expectNoOverflow(page,width,'mobile report tab');
   }
 });
 test('explicit local capability detection, live execution, replay switch',async({page})=>{
@@ -106,4 +116,19 @@ test('missing replay displays a failure, not fabricated demo values',async({page
   await page.goto('/');
   await expect(page.getByRole('alert')).toContainText('could not be loaded');
   await expect(page.locator('.metric-line,.waterfall,.cohort-table')).toHaveCount(0);
+});
+
+test('narrow viewport tolerates wider system fallback fonts',async({page})=>{
+  await page.setViewportSize({width:320,height:844});
+  await page.goto('/');
+  await expect(page.getByRole('heading',{name:'Conversion change'})).toBeVisible();
+  await page.addStyleTag({content:'html, body {font-family: Verdana, Arial, sans-serif !important;} button,select {font-family: Verdana, Arial, sans-serif !important;}'});
+  for(const selection of replay.scenarios){
+    await page.getByRole('combobox',{name:'Case'}).selectOption(selection.case_id);
+    await expectNoOverflow(page,320,'wide-font '+selection.case_id);
+  }
+  await page.getByRole('tab',{name:'Evidence'}).click();
+  await expectNoOverflow(page,320,'wide-font Evidence');
+  await page.getByRole('tab',{name:'Benchmark'}).click();
+  await expectNoOverflow(page,320,'wide-font Benchmark');
 });

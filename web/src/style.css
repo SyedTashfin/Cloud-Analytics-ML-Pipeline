@@ -151,3 +151,30 @@ code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;
  .chart-note{font-size:12px}
  .chart-category{font-size:11px}
 }
+/* Native controls and font metrics differ on macOS and Linux. Allow flex/grid
+   children to use the available width rather than their min-content width. */
+@media(max-width:760px){
+  .top{min-width:0}
+  .brand,.execution{min-width:0;flex:0 1 auto;white-space:normal}
+  .brand{overflow-wrap:normal;line-height:1.15}
+  .execution{overflow-wrap:normal;line-height:1.25}
+  .github{flex:0 0 auto;white-space:nowrap}
+  .mobile-case,.mobile-case select,.mode-control,.segmented,.segmented button,.periods>div,.date-box,.tabs,.tabs button,.quality-indicator{min-width:0}
+  .segmented{flex:1 1 0}
+  .segmented button{flex:1 1 0;overflow-wrap:anywhere}
+  .periods{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .date-box{overflow-wrap:anywhere}
+  .tab-rail{min-width:0}
+  .quality-indicator{flex-shrink:0}
+  .panel-header>*,.source-counts>*,.measure>*,.run-footer>*{min-width:0;overflow-wrap:anywhere}
+  .chart-category,.chart-value{overflow-wrap:anywhere;white-space:normal}
+  .cohort-table th,.cohort-table td,.benchmark-table th,.benchmark-table td{overflow-wrap:anywhere}
+  .fact-grid>div{min-width:0}
+}
+@media(max-width:360px){
+  .top{gap:7px}
+  .execution{padding-left:7px}
+  .brand{gap:5px}
+  .mark{width:20px;height:20px}
+  .github{gap:0}
+}
