@@ -4,47 +4,47 @@
 .handoff-intro h1{font-size:clamp(28px,3vw,39px);font-weight:650;line-height:1.13;letter-spacing:-.043em;margin-bottom:10px}
 .handoff-intro>p{font-size:15px;color:var(--muted);max-width:800px;line-height:1.55;margin-bottom:9px}
 .handoff-intro .recorded-note{font-size:12px;margin-bottom:0}
-.handoff-demo{border:1px solid var(--line);border-radius:5px;background:#fff;overflow:hidden}
+.handoff-demo{border:1px solid var(--line);border-radius:5px;background:#111;overflow:hidden}
 .experiment-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 20px}
 .experiment-heading h2{font-size:17px;font-weight:650;letter-spacing:-.02em;margin:0}
-.case-switch{border:1px solid #cdd5de;display:flex;padding:2px;margin:0;gap:2px;flex-shrink:0;border-radius:4px;background:#f2f4f6}
+.case-switch{border:1px solid #313131;display:flex;padding:2px;margin:0;gap:2px;flex-shrink:0;border-radius:4px;background:#171717}
 .case-switch label{position:relative;display:flex;align-items:center;gap:6px;min-height:34px;padding:6px 11px;font-size:13px;font-weight:550;cursor:pointer;border-radius:2px;white-space:nowrap}
 .case-switch input{accent-color:var(--purple-dark);margin:0}
-.case-switch label:has(input:checked){background:#fff;box-shadow:0 1px 3px #20252d16;color:#20252d;font-weight:650}
-.case-switch label:has(input:focus-visible){outline:2px solid #315d94;outline-offset:2px}
-.tool-result{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#f5f7f9;border-block:1px solid var(--line);padding:13px 20px}
-.mini-label{font-size:12px;font-weight:550;color:#59626d}
+.case-switch label:has(input:checked){background:#111;box-shadow:0 1px 3px #00000022;color:#f1efed;font-weight:650}
+.case-switch label:has(input:focus-visible){outline:2px solid #ec8a55;outline-offset:2px}
+.tool-result{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#171717;border-block:1px solid var(--line);padding:13px 20px}
+.mini-label{font-size:12px;font-weight:550;color:#a6a4a0}
 .tool-result strong{font-size:17px;font-weight:650;letter-spacing:-.02em;display:block;margin:4px 0 2px}
 .tool-result p{color:var(--muted);font-size:13px;line-height:1.5;margin:0}
-.tool-tag{font-family:ui-monospace,monospace;font-size:12px;flex:none;color:#59626d}
+.tool-tag{font-family:ui-monospace,monospace;font-size:12px;flex:none;color:#a6a4a0}
 .results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .result{padding:18px 20px;min-width:0}
 .result+.result{border-left:1px solid var(--line)}
 .result-top{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
 .result-status{font-size:12px;font-weight:650;line-height:1.35}
-.warning,.hash-mismatch{color:#a03931}
-.safe,.hash-match{color:#256647}
+.warning,.hash-mismatch{color:#f19182}
+.safe,.hash-match{color:#75d3a4}
 .result h3{font-size:18px;margin:12px 0 3px;line-height:1.2;font-weight:650;letter-spacing:-.02em}
 .result-model{font-size:12px;color:var(--muted);margin:0 0 17px}
 .number-pair{display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.035em;font-size:clamp(25px,2.4vw,36px);line-height:1.15}
 .number-pair strong{font-weight:650}
-.number-pair>span{font-size:.65em;color:#697581;font-weight:400}
-.invented .number-pair{color:#a03931}
-.safe-refusal{border-left:2px solid #357052;background:#f1f6f2;padding:10px 12px;min-height:48px;color:#24563b}
+.number-pair>span{font-size:.65em;color:#9a9792;font-weight:400}
+.invented .number-pair{color:#f19182}
+.safe-refusal{border-left:2px solid #5fb587;background:#14231c;padding:10px 12px;min-height:48px;color:#9ddec0}
 .safe-refusal strong{display:block;font-size:16px;line-height:1.25;font-weight:650}
 .safe-refusal span{display:block;font-size:12px;margin-top:4px;line-height:1.45;overflow-wrap:anywhere}
 .verified-delta{font-size:12px;color:var(--muted);margin:5px 0 0;line-height:1.4}
 .result-explanation{font-size:13px;line-height:1.55;color:var(--muted);margin:14px 0}
 .evidence-details{border-top:1px solid var(--line);padding-top:10px}
 .evidence-details summary{font-weight:600;font-size:13px;cursor:pointer;color:var(--purple-dark);min-height:28px;line-height:1.5}
-.evidence-details summary:focus-visible{outline:2px solid #315d94;outline-offset:2px}
-.evidence-details pre{background:#f5f7f9;border:1px solid var(--line);color:#20252d;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;padding:11px;max-height:440px;overflow:auto;tab-size:2}
-.experiment-conclusion{padding:12px 20px;font-size:13px;line-height:1.55;margin:0;background:#f5f7f9;border-top:1px solid var(--line);font-weight:550}
+.evidence-details summary:focus-visible{outline:2px solid #ec8a55;outline-offset:2px}
+.evidence-details pre{background:#171717;border:1px solid var(--line);color:#f1efed;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;padding:11px;max-height:440px;overflow:auto;tab-size:2}
+.experiment-conclusion{padding:12px 20px;font-size:13px;line-height:1.55;margin:0;background:#171717;border-top:1px solid var(--line);font-weight:550}
 .receipt-section{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:30px;padding:27px 0 25px;border-bottom:1px solid var(--line)}
 .receipt-copy h2{font-size:19px;font-weight:650;letter-spacing:-.025em;margin:0 0 8px}
 .receipt-copy p{font-size:14px;line-height:1.55;color:var(--muted);margin-bottom:10px}
 .receipt-copy .receipt-note{font-size:12px;margin-bottom:0}
-.receipt-panel{background:#fff;border:1px solid var(--line);border-radius:4px;padding:13px 16px;min-width:0}
+.receipt-panel{background:#111;border:1px solid var(--line);border-radius:4px;padding:13px 16px;min-width:0}
 .receipt-panel dl{margin:0}
 .receipt-panel dl>div{display:grid;grid-template-columns:130px 1fr;gap:7px;border-bottom:1px solid var(--line);padding:7px 0;font-size:13px;line-height:1.4}
 .receipt-panel dt{color:var(--muted)}
@@ -52,7 +52,7 @@
 .receipt-panel code{font-size:11px;overflow-wrap:anywhere;font-weight:500}
 .check-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:13px}
 .check-row button{cursor:pointer;font:inherit;font-weight:600;font-size:13px}
-.check-row button:focus-visible{outline:2px solid #315d94;outline-offset:3px}
+.check-row button:focus-visible{outline:2px solid #ec8a55;outline-offset:3px}
 .check-row button:disabled{opacity:.55;cursor:not-allowed}
 .check-row span{font-size:12px;font-weight:600;line-height:1.4}
 .download-row{margin-top:11px;padding-top:8px;border-top:1px solid var(--line);display:flex;gap:12px;flex-wrap:wrap}
@@ -94,3 +94,34 @@
  .handoff-sources{padding-top:19px}
 }
 @media(max-width:360px){.tool-result{flex-direction:column}.number-pair{font-size:28px;gap:9px}.handoff-intro h1{font-size:27px}}
+
+/* The public handoff is a technical comparison console, not a feature grid. */
+.handoff-main{padding:68px 0 34px}
+.handoff-intro{max-width:780px;padding-bottom:29px}
+.handoff-intro h1{font-size:clamp(34px,4vw,48px);font-weight:500;line-height:1.08;letter-spacing:-.04em;margin-bottom:15px}
+.handoff-intro>p{max-width:650px;font-size:15px;line-height:1.55}
+.handoff-demo{background:#111;border-color:#2a2a2a;border-radius:6px;box-shadow:0 10px 28px #0005}
+.experiment-heading{padding:12px 17px;background:#171717;border-bottom:1px solid #292929}
+.experiment-heading h2{font-size:15px;font-weight:550;letter-spacing:0}
+.case-switch{background:#101010;border-color:#292929}
+.case-switch label:has(input:checked){background:#282828;color:#f1efed}
+.tool-result{padding:12px 17px;background:#141414;border-top:0}
+.tool-result strong{font-weight:550}
+.result{padding:19px 17px}
+.result h3,.receipt-copy h2,.handoff-sources h2{font-weight:550}
+.number-pair{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:33px;letter-spacing:-.035em}
+.number-pair strong{font-weight:550}
+.experiment-conclusion{padding:12px 17px}
+.safe-refusal{background:#14231c;color:#9ddec0}
+.receipt-section{padding:35px 0 30px}
+.receipt-panel{background:#111}
+.receipt-panel code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+@media(max-width:760px){
+ .handoff-main{padding-top:35px}
+ .handoff-intro h1{font-size:34px}
+ .handoff-intro{padding-bottom:22px}
+ .result,.experiment-heading,.tool-result{padding:13px}
+ .number-pair{font-size:29px}
+ .receipt-section{padding-block:24px}
+}
+@media(max-width:360px){.handoff-intro h1{font-size:31px}.number-pair{font-size:27px}}
