@@ -70,7 +70,7 @@ test('changing saved definition clears previous metrics and no auto-run; abstain
  await expect(page.locator('.metric-line,.waterfall,.cohort-table')).toHaveCount(0);
  await expect(page.getByText(withheld.pack_sha256,{exact:true})).toBeVisible();
  expect(requests).toEqual([{investigation_id:'conversion-decline'},{investigation_id:'duplicate-session'}]);
- await page.getByRole('button',{name:'approved-local-session-comparison Local session features'}).click();
+ await page.getByRole('button',{name:'Approved local session comparison Local session features'}).click();
  await expect(page.getByText('Local session features',{exact:true}).last()).toBeVisible();
  await expect(page.getByText('18–24 Apr, 2026',{exact:true})).toBeVisible();
  await expect(page.getByRole('button',{name:'Download JSON'})).toHaveCount(0);
