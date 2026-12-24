@@ -48,6 +48,7 @@ jobs:
           path: |
             web/test-results/**/landing-*.png
             web/test-results/**/handoff-*.png
+            web/test-results/**/workbench-*.png
           retention-days: 7
           if-no-files-found: warn
       - name: Real browser against opt-in local registry

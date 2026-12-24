@@ -18,6 +18,11 @@ test('front door uses actual evidence, offers exact download and routes into rea
   await expect(page.locator('.artifact-change')).toHaveText(pp(comparison.delta_pp));
   await expect(page.locator('.chart')).toContainText(pp(comparison.within_pp));
   await expect(page.locator('.chart')).toContainText(pp(comparison.mix_pp));
+  for(const cohort of comparison.cohorts){
+    const row=page.locator('#preview-cohorts tr').filter({hasText:cohort.cohort.toUpperCase()});
+    await expect(row).toContainText(cohort.before.numerator+'/'+cohort.before.denominator);
+    await expect(row).toContainText(cohort.after.numerator+'/'+cohort.after.denominator);
+  }
   await expect(page.locator('.evidence-artifact')).toContainText('Recorded synthetic example');
   const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('link',{name:'Download evidence'}).click()]);
   expect(readFileSync(await download.path())).toEqual(sampleBytes);
