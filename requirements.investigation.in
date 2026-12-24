@@ -1,4 +1,4 @@
 # Isolated from the legacy Spark/Streamlit environment.
 smolagents[openai]==1.26.0
-pytest==9.0.2
+pytest==9.0.3
 ruff==0.14.10

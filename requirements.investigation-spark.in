@@ -1,2 +1,4 @@
-# Additional dependency for the optional Spark adapter integration test.
-pyspark==3.5.1
+# Additional dependencies for the optional local Spark adapter.
+# Keep Py4J aligned with the upstream 3.5.10 bundled Python library.
+py4j==0.10.9.7
+pyspark==3.5.10
