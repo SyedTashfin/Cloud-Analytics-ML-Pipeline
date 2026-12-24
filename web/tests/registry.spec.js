@@ -17,7 +17,7 @@ async function setup(page,{respond}={}){
    if(respond)return respond(route,payload);
    return route.fulfill({body:payload.investigation_id===verified.definition.id?verifiedRaw:withheldRaw,contentType:'application/json'});
  });
- await page.goto('/');
+ await page.goto('/workbench.html');
  await expect(page.getByRole('button',{name:'Saved investigations'})).toBeVisible();
  return requests;
 }
@@ -112,9 +112,12 @@ test('public static host does not attempt registry discovery or show registry co
    const response=await route.fetch({url:origin+url.pathname});
    return route.fulfill({response});
  });
- await page.goto('http://metric-evidence.test/');
+ await page.goto('http://metric-evidence.test/workbench.html');
  await expect(page.getByRole('heading',{name:'Conversion change'})).toBeVisible();
  await expect(page.getByRole('button',{name:'Saved investigations'})).toHaveCount(0);
+ expect(requests.some(url=>url.includes('/api/'))).toBe(false);
+ await page.getByRole('link',{name:'Metric Evidence home'}).click();
+ await expect(page.getByRole('heading',{name:'Conversion dropped. What changed?'})).toBeVisible();
  expect(requests.some(url=>url.includes('/api/'))).toBe(false);
 });
 

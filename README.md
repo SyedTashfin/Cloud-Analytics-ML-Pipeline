@@ -6,7 +6,7 @@
 
 Metric Evidence investigates session conversion between approved periods. It separates changes within dayparts from changes in traffic composition, shows underlying counts, and withholds findings when the comparison is invalid. The output is a portable evidence pack that an analyst or another AI agent can check without asking a language model to calculate the numbers.
 
-[Open the recorded workbench](https://syedtashfin.github.io/Cloud-Analytics-ML-Pipeline/) · [Verified example](reports/evidence-packs/synthetic/conversion-decline.json) · [Withheld example](reports/evidence-packs/synthetic/duplicate-session.json) · [Operator guide](docs/local-evidence-packs.md)
+[Product overview](https://syedtashfin.github.io/Cloud-Analytics-ML-Pipeline/) · [Open the recorded workbench](https://syedtashfin.github.io/Cloud-Analytics-ML-Pipeline/workbench.html) · [Verified example](reports/evidence-packs/synthetic/conversion-decline.json) · [Withheld example](reports/evidence-packs/synthetic/duplicate-session.json) · [Operator guide](docs/local-evidence-packs.md)
 
 The public site replays recorded synthetic results. It does not accept uploads or execute models. The working investigation runtime is local; it complements your existing BI by verifying selected exports, rather than replacing your dashboards.
 

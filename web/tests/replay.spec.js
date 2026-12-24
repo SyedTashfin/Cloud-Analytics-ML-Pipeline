@@ -16,7 +16,7 @@ async function expectNoOverflow(page,width,context){
 async function selectCase(page,scenario){const i=replay.scenarios.findIndex(x=>x.case_id===scenario.case_id);await page.getByRole('button',{name:labels[i],exact:true}).click();}
 async function selectMode(page,mode){await page.getByRole('button',{name:modeLabel[mode],exact:true}).click();}
 test('default replay renders actual four-stage waterfall and source evidence',async({page})=>{
-  await page.goto('/');
+  await page.goto('/workbench.html');
   await expect(page.getByRole('heading',{name:'Conversion change'})).toBeVisible();
   await expect(page.locator('.metric').nth(0)).toHaveText('41%');
   await expect(page.locator('.metric').nth(1)).toHaveText('22%');
@@ -44,7 +44,7 @@ test('default replay renders actual four-stage waterfall and source evidence',as
   await expect(page.locator('.claim-list')).toContainText('before.numerator');
 });
 test('all replay cases and modes render recorded status and counts; abstention hides metrics',async({page})=>{
-  await page.goto('/');
+  await page.goto('/workbench.html');
   await expect(page.getByRole('heading',{name:'Conversion change'})).toBeVisible();
   for(const mode of ['baseline','single','multi']){
     await selectMode(page,mode);
@@ -65,7 +65,7 @@ test('all replay cases and modes render recorded status and counts; abstention h
   }
 });
 test('benchmark tab displays actual recorded tradeoff, keyboard tabs work',async({page})=>{
-  await page.goto('/');
+  await page.goto('/workbench.html');
   await page.getByRole('tab',{name:'Overview'}).focus();
   await page.keyboard.press('End');
   await expect(page.getByRole('tab',{name:'Benchmark'})).toHaveAttribute('aria-selected','true');
@@ -79,7 +79,7 @@ test('benchmark tab displays actual recorded tradeoff, keyboard tabs work',async
 test('all 36 combinations at 320px and 390px have no horizontal overflow; mobile controls are usable',async({page})=>{
   for(const width of [320,390]){
     await page.setViewportSize({width,height:844});
-    await page.goto('/');
+    await page.goto('/workbench.html');
     await expect(page.getByRole('heading',{name:'Conversion change'})).toBeVisible();
     for(const mode of ['baseline','single','multi']){
       await selectMode(page,mode);
@@ -102,7 +102,7 @@ test('explicit local capability detection, live execution, replay switch',async(
     expect(route.request().postDataJSON()).toEqual({case_id:'v2-05',mode:'multi'});
     return route.fulfill({json:{...recorded,execution:'local_live'}});
   });
-  await page.goto('/');
+  await page.goto('/workbench.html');
   await selectMode(page,'multi');
   await page.getByRole('button',{name:'Run locally'}).click();
   await expect(page.getByText('Local run',{exact:true})).toBeVisible();
@@ -113,7 +113,7 @@ test('explicit local capability detection, live execution, replay switch',async(
 test('failed local run preserves recorded report',async({page})=>{
   await page.route('**/api/scenarios',route=>route.fulfill({json:{local_available:true,scenarios:replay.scenarios,modes:['baseline','single','multi']}}));
   await page.route('**/api/run',route=>route.fulfill({status:500,json:{error:'investigation_failed'}}));
-  await page.goto('/');
+  await page.goto('/workbench.html');
   await page.getByRole('button',{name:'Run locally'}).click();
   await expect(page.getByRole('alert')).toContainText('Local run did not complete');
   await expect(page.getByText('Recorded demo',{exact:true})).toBeVisible();
@@ -121,14 +121,14 @@ test('failed local run preserves recorded report',async({page})=>{
 });
 test('missing replay displays a failure, not fabricated demo values',async({page})=>{
   await page.route('**/replay.json',route=>route.fulfill({status:404}));
-  await page.goto('/');
+  await page.goto('/workbench.html');
   await expect(page.getByRole('alert')).toContainText('could not be loaded');
   await expect(page.locator('.metric-line,.waterfall,.cohort-table')).toHaveCount(0);
 });
 
 test('narrow viewport tolerates wider system fallback fonts',async({page})=>{
   await page.setViewportSize({width:320,height:844});
-  await page.goto('/');
+  await page.goto('/workbench.html');
   await expect(page.getByRole('heading',{name:'Conversion change'})).toBeVisible();
   await page.addStyleTag({content:'html, body {font-family: Verdana, Arial, sans-serif !important;} button,select {font-family: Verdana, Arial, sans-serif !important;}'});
   for(const selection of replay.scenarios){

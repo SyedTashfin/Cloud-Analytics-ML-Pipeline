@@ -4,7 +4,7 @@
 
 Metric Evidence compare deux périodes autorisées, mesure le taux de conversion des sessions et distingue les variations au sein des créneaux AM/PM de celles liées à la répartition des visites entre ces créneaux. Le résultat est un dossier de preuves vérifiable par un analyste ou un agent IA. Les calculs ne nécessitent aucun modèle. Une comparaison invalide est refusée plutôt que complétée par une estimation.
 
-[Rejouer une analyse enregistrée](https://syedtashfin.github.io/Cloud-Analytics-ML-Pipeline/) · [Exemple JSON vérifié](reports/evidence-packs/synthetic/conversion-decline.json) · [Guide technique (EN)](README.md)
+[Présentation du produit](https://syedtashfin.github.io/Cloud-Analytics-ML-Pipeline/) · [Rejouer une analyse enregistrée](https://syedtashfin.github.io/Cloud-Analytics-ML-Pipeline/workbench.html) · [Exemple JSON vérifié](reports/evidence-packs/synthetic/conversion-decline.json) · [Guide technique (EN)](README.md)
 
 La démonstration publique utilise des données synthétiques enregistrées ; elle n'accepte aucun fichier et n'exécute aucun modèle. Les données réelles restent dans l'environnement local de l'opérateur. Ce projet complète les outils d'analytics existants, sans les remplacer.
 
