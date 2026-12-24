@@ -69,6 +69,9 @@ their archived JSON outputs.
 | V2 model selection | `study/v2-agent-selection-2026-12-24` / `a56a310` |
 | Preregistered holdout source | `study/agent-selection-2026-12-24` / `aa15269` |
 | Sequential vs batch source | `study/batch-2026-12-24` / `a4f4099` |
+| Larger Parquet and historical v2 CLI acceptance | `study/spark-large-profile-2026-12-24` / `54659d5` (original study and diversity ancestors) |
+| Patched native runtime acceptance | `study/patched-native-2026-12-24` / `e8a8a2c` |
+| Corrected v2 acceptance on patched runtime | `study/large-profile-verified-2026-12-24` / `bab7a5f` |
 
 The exact report-recorded source hashes for acceptance, normalized scale and V2
 were checked against their historical source commits (30, 18 and 9 hashes
@@ -86,6 +89,10 @@ These values must not be reinterpreted as candidate runtime hashes.
 The exact 317,942,231-byte PySpark 3.5.10 public source distribution was retrieved in a disposable cloud environment, verified against the official SHA-256 above, and inspected for bundled Maven metadata without executing it or installing it on the operator's machine. The scan identified 196 of 252 JARs, matching the historical scan coverage. Exact-version OSV checks returned advisories for 18 identified packages (versus 23 in the measured 3.5.1 distribution). Spark core/network 3.5.10 had no direct hits, and Avro 1.11.5 removed the old 1.11.2 findings. This is narrower than a full distribution security assessment: 56 JARs were not matched, shaded code and reachability were not proven, and packages with advisories remain.
 
 For example, Aircompressor 0.27 retains [CVE-2025-67721](https://github.com/advisories/GHSA-vx9q-rhv9-3jvg) concerning malformed compressed data; Jackson and commons-compress have residual published advisories ([Jackson core](https://github.com/advisories/GHSA-72hv-8253-57qq), [Jackson databind](https://github.com/advisories/GHSA-3pjw-73gf-8qr5), [commons-compress](https://github.com/advisories/GHSA-4265-ccf5-phj5)). Keep the trusted-input local-only boundary; the dependency change reduces known exposure, but does not make untrusted Parquet safe or establish production readiness. No package or user data was sent to an inference provider.
+
+## Compatibility results
+
+[Actual Linux CI](https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline/actions/runs/51497186607) passed the hash-checked candidate runtime and exact equality with historical packs. [Native macOS acceptance](../reports/evidence-packs/runtime-compatibility-2026-12-24/) installed Spark 3.5.10 in a fresh isolated environment, independently reproduced all three CLI/MCP/HTTP comparisons (nine packs total) and the mutated-source refusal. These are compatibility checks, not rerun historical timing studies.
 
 ## Compatibility validation gate
 
