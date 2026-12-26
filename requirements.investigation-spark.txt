@@ -7,6 +7,6 @@ py4j==0.10.9.7 \
     # via
     #   -r requirements.investigation-spark.in
     #   pyspark
-pyspark==3.5.10 \
-    --hash=sha256:a1c89c22bd4ed5954441aa4bfc83227ba6a483a4b216785ee90d02e2a2b57017
+pyspark==3.5.8 \
+    --hash=sha256:54cca0767b21b40e3953ad1d30f8601c53abf9cbda763653289cdcfcac52313c
     # via -r requirements.investigation-spark.in
