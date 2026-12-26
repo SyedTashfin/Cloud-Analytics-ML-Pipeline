@@ -6,5 +6,5 @@ scikit-learn==1.4.2
 matplotlib==3.8.3
 pyyaml==6.0.1
 tqdm==4.66.2
-streamlit==1.37.0
+streamlit==1.54.0
 plotly==5.22.0
