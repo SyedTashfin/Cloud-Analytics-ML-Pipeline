@@ -2,6 +2,8 @@
 
 [Présentation et démarrage en français](README.fr.md)
 
+[![Analytics investigation](https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline/actions/workflows/investigation.yml/badge.svg?branch=main)](https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline/actions/workflows/investigation.yml) [![MCP integration](https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline/actions/workflows/investigation-mcp.yml/badge.svg?branch=main)](https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline/actions/workflows/investigation-mcp.yml) [![Recorded workbench](https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline/actions/workflows/workbench.yml/badge.svg?branch=main)](https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline/actions/workflows/workbench.yml)
+
 **A conversion rate changed. Can you verify the number before deciding what to do?**
 
 Metric Evidence investigates session conversion between approved periods. It separates changes within dayparts from changes in traffic composition, shows underlying counts, and withholds findings when the comparison is invalid. The output is a portable evidence pack that an analyst or another AI agent can check without asking a language model to calculate the numbers.

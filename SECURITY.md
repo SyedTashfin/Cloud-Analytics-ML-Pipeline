@@ -15,6 +15,12 @@ See the [design decision and threat model](docs/adr/0002-reusable-local-evidence
 
 The archived benchmark runtime used PySpark 3.5.1. Published advisories include [Spark RPC encryption defaults (CVE-2025-55039)](https://github.com/advisories/GHSA-6p6v-m64v-jx8q) and [Spark History Server cross-site scripting (CVE-2026-32773)](https://github.com/advisories/GHSA-9437-39hj-3c93). Bundled codecs and serialization dependencies also have reported vulnerabilities; a dependency hash is not a vulnerability assessment. The product binds its Spark driver to loopback and does not start a History Server or expose a distributed Spark cluster, but these narrow deployment choices do not establish that the dependency graph is vulnerability-free. Use only a trusted, operator-produced local Parquet/CSV export. Do not feed untrusted files, accept remote uploads, or use the archived runtime as a production service. Historical measurements are preserved at their measured source versions; the current patch-level dependency lock and required compatibility checks are described in [runtime compatibility](docs/runtime-compatibility.md).
 
+## Repository checks
+
+Pull requests run the pinned GitHub dependency review action against newly added or changed dependencies and fail on reported high or critical vulnerabilities. The workbench also runs `npm audit --audit-level=high`. These checks complement the repository's dependency alerts; they neither clear existing advisories nor inspect every JAR embedded in Spark. The [runtime compatibility notes](docs/runtime-compatibility.md#dependency-monitoring) retain the existing dependency risk and historical-runtime distinction.
+
+CI checkout steps do not persist repository credentials to Git configuration. Test jobs have read-only repository permissions; only the main-branch static Pages publication job receives Pages and identity-token write permissions. No model key or dataset is needed.
+
 ## Reporting a vulnerability
 
 Use GitHub's [private vulnerability reporting](https://github.com/SyedTashfin/Cloud-Analytics-ML-Pipeline/security/advisories/new) for suspected security issues. Include the affected commit or release and a minimal synthetic reproduction. Do not post private datasets, real access tokens, personal identifiers, or sensitive exploit details in public issues. Ordinary non-sensitive bugs can be reported through the issue tracker.
